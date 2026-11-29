@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="周健豪的个人简历与室内设计作品经历。">
+  <title>周健豪 — 室内设计师</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f3ed;
+      --ink: #20231f;
+      --muted: #777a72;
+      --line: #deddd5;
+      --accent: #c35a3d;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Noto Serif CJK SC", serif;
+      --sans: "Avenir Next", "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    .topbar {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 21px 5.5vw;
+      background: linear-gradient(var(--paper), rgb(245 243 237 / 0%));
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 17px;
+      letter-spacing: .12em;
+      text-decoration: none;
+    }
+
+    .topbar nav { display: flex; gap: clamp(14px, 3vw, 42px); }
+    .topbar nav a {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .topbar nav a:hover { color: var(--accent); }
+
+    .progress-track {
+      position: fixed;
+      z-index: 30;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: transparent;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 0;
+      background: var(--accent);
+      transform-origin: top;
+    }
+
+    main { overflow: clip; }
+
+    .chapter {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      align-items: center;
+      padding: 120px 11vw 96px;
+      border-bottom: 1px solid var(--line);
+      isolation: isolate;
+    }
+
+    .chapter-content {
+      width: min(100%, 1050px);
+      margin-inline: auto;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .chapter.is-revealed .chapter-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chapter-intro {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding: 100px 24px;
+      background: var(--paper);
+      text-align: center;
+      transition: opacity .55s ease, visibility .55s ease;
+    }
+    .chapter.is-revealed .chapter-intro {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-index {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: .24em;
+    }
+    .intro-index::before, .intro-index::after {
+      width: 34px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+    .intro-title {
+      margin: 23px 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(39px, 7vw, 82px);
+      font-weight: 400;
+      letter-spacing: .1em;
+      clip-path: inset(0 100% 0 0);
+    }
+    .chapter.is-playing .intro-title { animation: title-reveal .8s cubic-bezier(.76, 0, .24, 1) forwards; }
+    .intro-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .2em;
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .chapter.is-playing .intro-subtitle {
+      animation: subtitle-reveal .5s ease .42s forwards;
+    }
+    .intro-rule {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+    .chapter.is-playing .intro-rule { animation: rule-reveal 1.2s ease forwards; }
+
+    @keyframes title-reveal { to { clip-path: inset(0 0 0 0); } }
+    @keyframes subtitle-reveal { to { opacity: 1; transform: translateY(0); } }
+    @keyframes rule-reveal { to { width: 100%; } }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero-name {
+      margin-bottom: 10px;
+      font-family: var(--serif);
+      font-size: clamp(64px, 12vw, 150px);
+      font-weight: 400;
+      letter-spacing: .08em;
+      line-height: 1.15;
+    }
+    .hero-role {
+      margin-bottom: 34px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: clamp(19px, 2.4vw, 27px);
+      letter-spacing: .2em;
+    }
+    .hero-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-note { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; line-height: 2; }
+    .contact-link {
+      color: var(--ink);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 6px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 45px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 6vw, 67px);
+      font-weight: 400;
+      letter-spacing: .08em;
+    }
+    .section-heading > span { color: var(--muted); font-size: 11px; letter-spacing: .14em; }
+
+    .experience-card {
+      display: grid;
+      grid-template-columns: minmax(160px, .75fr) 1.5fr;
+      gap: 9vw;
+      padding: 30px 0 40px;
+      border-top: 1px solid var(--line);
+    }
+    .date { color: var(--accent); font-size: 11px; letter-spacing: .1em; }
+    .company { margin: 12px 0 7px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
+    .position { color: var(--muted); font-size: 13px; }
+    .body-copy { max-width: 610px; color: #565950; font-size: 14px; line-height: 2; }
+    .body-copy p:last-child { margin-bottom: 0; }
+    .achievement {
+      display: flex;
+      align-items: baseline;
+      gap: 15px;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .achievement strong { color: var(--accent); font-family: var(--serif); font-size: 43px; font-weight: 400; }
+
+    .education-list { border-top: 1px solid var(--line); }
+    .education-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 25px;
+      padding: 23px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .education-item time { padding-top: 5px; color: var(--accent); font-size: 11px; letter-spacing: .08em; }
+    .education-item h3 { margin-bottom: 7px; font-family: var(--serif); font-size: 21px; font-weight: 400; }
+    .education-item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .honors { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .tag {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      color: #5f625a;
+      font-size: 11px;
+    }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .project-card {
+      min-height: 190px;
+      padding: 27px;
+      background: var(--paper);
+      transition: background .25s ease;
+    }
+    .project-card:hover { background: #eeece4; }
+    .project-card .project-no { color: var(--accent); font-size: 10px; letter-spacing: .16em; }
+    .project-card h3 { margin: 17px 0 10px; font-family: var(--serif); font-size: 20px; font-weight: 400; line-height: 1.55; }
+    .project-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .project-result { display: inline-block; margin-top: 15px; color: var(--accent); font-size: 10px; letter-spacing: .1em; }
+
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; }
+    .skill-group { padding-top: 22px; border-top: 1px solid var(--line); }
+    .skill-group h3 { margin-bottom: 22px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
+    .skill-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-cloud .tag { padding: 11px 15px; }
+    .closing {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      margin-top: 75px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-decoration: none;
+      transform: translateX(-50%);
+    }
+    .scroll-cue::after {
+      display: block;
+      width: 1px;
+      height: 25px;
+      margin: 10px auto 0;
+      background: var(--accent);
+      content: "";
+    }
+
+    @media (max-width: 700px) {
+      .topbar { padding: 17px 6vw; }
+      .topbar nav { gap: 12px; }
+      .topbar nav a { font-size: 9px; letter-spacing: .04em; }
+      .chapter { min-height: 100svh; padding: 105px 7vw 78px; }
+      .hero-name { font-size: clamp(62px, 17vw, 105px); }
+      .hero-bottom, .closing { align-items: flex-start; flex-direction: column; }
+      .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 30px; }
+      .experience-card { grid-template-columns: 1fr; gap: 22px; }
+      .education-item { grid-template-columns: 100px 1fr; gap: 12px; }
+      .education-item h3 { font-size: 18px; }
+      .project-grid, .skills-layout { grid-template-columns: 1fr; }
+      .project-card { min-height: auto; }
+      .skills-layout { gap: 32px; }
+      .closing { margin-top: 45px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="周健豪，返回首页">周健豪</a>
+    <nav aria-label="页面导航">
+      <a href="#experience">经历</a>
+      <a href="#education">教育</a>
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="chapter" id="home" data-title="设计始于理解" data-subtitle="把每一次沟通，转化为空间的可能">
+      <div class="chapter-intro" aria-hidden="true">
+        <span class="intro-index">01 / INTRODUCTION</span>
+        <p class="intro-title">设计始于理解</p>
+        <span class="intro-subtitle">把每一次沟通，转化为空间的可能</span>
+        <span class="intro-rule"></span>
+      </div>
+      <div class="chapter-content">
+        <p class="eyebrow">INTERIOR DESIGNER · PORTFOLIO / CV</p>
+        <h1 class="hero-name">周健豪</h1>
+        <p class="hero-role">室内设计师</p>
+        <div class="hero-bottom">
+          <p class="hero-note">从需求沟通到空间落地，专注饮品店与商业空间设计。<br>让每一个想法，都成为真实可体验的场所。</p>
+          <a class="contact-link" href="mailto:jianhaozhou930@gmail.com">jianhaozhou930@gmail.com ↗</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#experience">SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="chapter" id="experience" data-title="从构想到落地" data-subtitle="WORK EXPERIENCE · 2026">
+      <div class="chapter-intro" aria-hidden="true">
+        <span class="intro-index">02 / EXPERIENCE</span>
+        <p class="intro-title">从构想到落地</p>
+        <span class="intro-subtitle">WORK EXPERIENCE · 2026</span>
+        <span class="intro-rule"></span>
+      </div>
+      <div class="chapter-content">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 — EXPERIENCE</p><h2>工作经历</h2></div>
+          <span>专业实践 / PROFESSIONAL PRACTICE</span>
+        </div>
+        <article class="experience-card">
+          <div>
+            <time class="date">2026.03 — 2026.07</time>
+            <h3 class="company">广州合纵信息发展有限公司</h3>
+            <span class="position">室内设计师</span>
+          </div>
+          <div class="body-copy">
+            <p>与客户沟通设计需求，结合现场实际情况进行饮品店平面规划、3D 建模与效果图渲染，并根据客户反馈持续微调方案。</p>
+            <div class="achievement"><strong>46</strong><span>个饮品店设计项目全部落地</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter" id="education" data-title="持续学习与成长" data-subtitle="EDUCATION · LEADERSHIP · RECOGNITION">
+      <div class="chapter-intro" aria-hidden="true">
+        <span class="intro-index">03 / EDUCATION</span>
+        <p class="intro-title">持续学习与成长</p>
+        <span class="intro-subtitle">EDUCATION · LEADERSHIP · RECOGNITION</span>
+        <span class="intro-rule"></span>
+      </div>
+      <div class="chapter-content">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 — EDUCATION</p><h2>教育背景</h2></div>
+          <span>求知 / LEARNING</span>
+        </div>
+        <div class="education-list">
+          <article class="education-item">
+            <time>2026 — 2027</time>
+            <div><h3>Arts and Technology for Business（ATB）</h3><p>香港岭南大学 · 硕士在读</p></div>
+          </article>
+          <article class="education-item">
+            <time>2021 — 2025</time>
+            <div><h3>环境设计（室内方向）</h3><p>广州软件学院 · 学士</p></div>
+          </article>
+          <article class="education-item">
+            <time>2021 — 2025</time>
+            <div><h3>校园参与</h3><p>班级生活委员（2021—2022） · 班长（2022—2025） · 广软 BIM 工作室（2023—2024） · 学生自我管理服务工作站（2021—2022）</p></div>
+          </article>
+        </div>
+        <div class="honors" aria-label="荣誉奖项">
+          <span class="tag">系部优秀学生骨干 · 2023—2024</span>
+          <span class="tag">学生奖学金二等奖 · 2024—2025</span>
+          <span class="tag">优秀毕业设计</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="projects" data-title="让空间讲述故事" data-subtitle="SELECTED PROJECTS · DESIGN &amp; IMPLEMENTATION">
+      <div class="chapter-intro" aria-hidden="true">
+        <span class="intro-index">04 / PROJECTS</span>
+        <p class="intro-title">让空间讲述故事</p>
+        <span class="intro-subtitle">SELECTED PROJECTS · DESIGN &amp; IMPLEMENTATION</span>
+        <span class="intro-rule"></span>
+      </div>
+      <div class="chapter-content">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 — SELECTED WORK</p><h2>项目经历</h2></div>
+          <span>竞赛研究 / 空间实践</span>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <span class="project-no">01 / EXHIBITION DESIGN</span>
+            <h3>第十三届 NCDA 未来设计师·全国高校数字艺术设计大赛</h3>
+            <p>以现代科技与互动展览呈现碉楼建筑风格、特色与使用功能，让观众轻松了解碉楼文化。</p>
+            <span class="project-result">省赛二等奖</span>
+          </article>
+          <article class="project-card">
+            <span class="project-no">02 / URBAN RENEWAL</span>
+            <h3>第四届 ICAD 国际当代青年美术设计大赛</h3>
+            <p>参与广州市从化区太平商业步行街优化改造设计。</p>
+            <span class="project-result">银奖</span>
+          </article>
+          <article class="project-card">
+            <span class="project-no">03 / BIM COMPETITION</span>
+            <h3>第六届“BIM 建模大师”杯全国建筑信息模型大赛</h3>
+            <p>围绕房建、轨道交通、市政与装配式等方向展开建模竞赛。</p>
+            <span class="project-result">二等奖</span>
+          </article>
+          <article class="project-card">
+            <span class="project-no">04 / ARCHITECTURAL MODELING</span>
+            <h3>小别墅 BIM 建模大赛</h3>
+            <p>运用 Revit 根据项目平面图完成建筑信息模型搭建。</p>
+            <span class="project-result">一等奖</span>
+          </article>
+          <article class="project-card">
+            <span class="project-no">05 / COMMERCIAL INTERIOR</span>
+            <h3>家具厂展厅与办公区设计</h3>
+            <p>根据甲方要求重新规划原始平面，完成空间建模与效果图渲染。</p>
+            <span class="project-result">项目落地</span>
+          </article>
+          <article class="project-card">
+            <span class="project-no">06 / CAMPUS RENOVATION</span>
+            <h3>校园教学楼架空层广场改造</h3>
+            <p>为校园公共空间翻新改造，建模还原现场并呈现设计效果。</p>
+            <span class="project-result">项目落地</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="skills" data-title="以专业连接细节" data-subtitle="TOOLS · CERTIFICATIONS · LANGUAGES">
+      <div class="chapter-intro" aria-hidden="true">
+        <span class="intro-index">05 / CAPABILITIES</span>
+        <p class="intro-title">以专业连接细节</p>
+        <span class="intro-subtitle">TOOLS · CERTIFICATIONS · LANGUAGES</span>
+        <span class="intro-rule"></span>
+      </div>
+      <div class="chapter-content">
+        <div class="section-heading">
+          <div><p class="eyebrow">04 — CAPABILITIES</p><h2>技能与资质</h2></div>
+          <span>工具 / 语言 / 证书</span>
+        </div>
+        <div class="skills-layout">
+          <article class="skill-group">
+            <h3>设计工具</h3>
+            <div class="skill-cloud">
+              <span class="tag">AutoCAD</span><span class="tag">SketchUp</span><span class="tag">Enscape</span>
+              <span class="tag">D5 Render</span><span class="tag">3ds Max</span><span class="tag">Revit</span>
+              <span class="tag">Lumion</span><span class="tag">酷家乐</span><span class="tag">Photoshop</span>
+              <span class="tag">PowerPoint</span><span class="tag">Word</span><span class="tag">Excel</span>
+            </div>
+          </article>
+          <article class="skill-group">
+            <h3>证书与语言</h3>
+            <div class="skill-cloud">
+              <span class="tag">BIM 一级证书</span><span class="tag">计算机一级证书</span>
+              <span class="tag">IELTS 5.5</span><span class="tag">普通话二级乙等</span><span class="tag">精通粤语</span>
+            </div>
+          </article>
+        </div>
+        <div class="closing">
+          <span>周健豪 · 室内设计师</span>
+          <a class="contact-link" href="mailto:jianhaozhou930@gmail.com">jianhaozhou930@gmail.com ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+      var progressBar = document.querySelector(".progress-bar");
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var timers = new WeakMap();
+
+      function playIntro(chapter) {
+        if (chapter.classList.contains("is-revealed") || timers.has(chapter)) return;
+        chapter.classList.add("is-playing");
+        if (reducedMotion) {
+          chapter.classList.add("is-revealed");
+          return;
+        }
+        var timer = window.setTimeout(function () {
+          chapter.classList.add("is-revealed");
+          timers.delete(chapter);
+        }, 1450);
+        timers.set(chapter, timer);
+      }
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) playIntro(entry.target);
+          });
+        }, { threshold: 0.25 });
+        chapters.forEach(function (chapter) { observer.observe(chapter); });
+      } else {
+        chapters.forEach(playIntro);
+      }
+
+      function updateProgress() {
+        var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        var progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+        progressBar.style.height = progress + "%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    }());
+  </script>
+</body>
+</html>
