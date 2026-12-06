@@ -3,601 +3,310 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="周健豪的个人简历与室内设计作品经历。">
-  <title>周健豪 — 室内设计师</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f5f3ed;
-      --ink: #20231f;
-      --muted: #777a72;
-      --line: #deddd5;
-      --accent: #c35a3d;
-      --serif: "Iowan Old Style", "Palatino Linotype", "Noto Serif CJK SC", serif;
-      --sans: "Avenir Next", "Segoe UI", "Microsoft YaHei", sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; }
-
-    .topbar {
-      position: fixed;
-      z-index: 20;
-      inset: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 21px 5.5vw;
-      background: linear-gradient(var(--paper), rgb(245 243 237 / 0%));
-    }
-
-    .brand {
-      font-family: var(--serif);
-      font-size: 17px;
-      letter-spacing: .12em;
-      text-decoration: none;
-    }
-
-    .topbar nav { display: flex; gap: clamp(14px, 3vw, 42px); }
-    .topbar nav a {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .13em;
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-    .topbar nav a:hover { color: var(--accent); }
-
-    .progress-track {
-      position: fixed;
-      z-index: 30;
-      inset: 0 auto 0 0;
-      width: 3px;
-      background: transparent;
-    }
-    .progress-bar {
-      width: 100%;
-      height: 0;
-      background: var(--accent);
-      transform-origin: top;
-    }
-
-    main { overflow: clip; }
-
-    .chapter {
-      position: relative;
-      display: grid;
-      min-height: 100svh;
-      align-items: center;
-      padding: 120px 11vw 96px;
-      border-bottom: 1px solid var(--line);
-      isolation: isolate;
-    }
-
-    .chapter-content {
-      width: min(100%, 1050px);
-      margin-inline: auto;
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity .65s ease, transform .65s ease;
-    }
-    .chapter.is-revealed .chapter-content {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .chapter-intro {
-      position: absolute;
-      z-index: 2;
-      inset: 0;
-      display: grid;
-      align-content: center;
-      justify-items: center;
-      padding: 100px 24px;
-      background: var(--paper);
-      text-align: center;
-      transition: opacity .55s ease, visibility .55s ease;
-    }
-    .chapter.is-revealed .chapter-intro {
-      visibility: hidden;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .intro-index {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--accent);
-      font-size: 10px;
-      letter-spacing: .24em;
-    }
-    .intro-index::before, .intro-index::after {
-      width: 34px;
-      height: 1px;
-      background: currentColor;
-      content: "";
-    }
-    .intro-title {
-      margin: 23px 0 12px;
-      font-family: var(--serif);
-      font-size: clamp(39px, 7vw, 82px);
-      font-weight: 400;
-      letter-spacing: .1em;
-      clip-path: inset(0 100% 0 0);
-    }
-    .chapter.is-playing .intro-title { animation: title-reveal .8s cubic-bezier(.76, 0, .24, 1) forwards; }
-    .intro-subtitle {
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: .2em;
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    .chapter.is-playing .intro-subtitle {
-      animation: subtitle-reveal .5s ease .42s forwards;
-    }
-    .intro-rule {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-    }
-    .chapter.is-playing .intro-rule { animation: rule-reveal 1.2s ease forwards; }
-
-    @keyframes title-reveal { to { clip-path: inset(0 0 0 0); } }
-    @keyframes subtitle-reveal { to { opacity: 1; transform: translateY(0); } }
-    @keyframes rule-reveal { to { width: 100%; } }
-
-    .eyebrow {
-      margin: 0 0 18px;
-      color: var(--accent);
-      font-size: 10px;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3, p { margin-top: 0; }
-    .hero-name {
-      margin-bottom: 10px;
-      font-family: var(--serif);
-      font-size: clamp(64px, 12vw, 150px);
-      font-weight: 400;
-      letter-spacing: .08em;
-      line-height: 1.15;
-    }
-    .hero-role {
-      margin-bottom: 34px;
-      color: var(--muted);
-      font-family: var(--serif);
-      font-size: clamp(19px, 2.4vw, 27px);
-      letter-spacing: .2em;
-    }
-    .hero-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-    .hero-note { max-width: 430px; margin: 0; color: var(--muted); font-size: 13px; line-height: 2; }
-    .contact-link {
-      color: var(--ink);
-      font-size: 12px;
-      letter-spacing: .08em;
-      text-decoration-color: var(--accent);
-      text-underline-offset: 6px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 45px;
-    }
-    .section-heading h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(38px, 6vw, 67px);
-      font-weight: 400;
-      letter-spacing: .08em;
-    }
-    .section-heading > span { color: var(--muted); font-size: 11px; letter-spacing: .14em; }
-
-    .experience-card {
-      display: grid;
-      grid-template-columns: minmax(160px, .75fr) 1.5fr;
-      gap: 9vw;
-      padding: 30px 0 40px;
-      border-top: 1px solid var(--line);
-    }
-
-    .scroll-scene.chapter {
-      display: block;
-      height: 200svh;
-      min-height: 0;
-      padding: 0;
-      overflow: clip;
-    }
-    .scroll-scene .chapter-intro {
-      position: sticky;
-      inset: auto;
-      top: 0;
-      height: 100svh;
-      margin-bottom: -100svh;
-      padding: 100px 24px;
-    }
-    .scene-sticky {
-      position: sticky;
-      top: 0;
-      display: grid;
-      width: 100%;
-      height: 100svh;
-      align-items: center;
-      overflow: hidden;
-      isolation: isolate;
-    }
-    .scene-backdrop {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      overflow: hidden;
-      background: #e9e4d9;
-      opacity: var(--backdrop-opacity, 1);
-      pointer-events: none;
-    }
-    .scene-backdrop::before {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(94vw, 980px);
-      aspect-ratio: 1;
-      border: 1px solid rgb(75 83 68 / 18%);
-      border-radius: 50%;
-      box-shadow: 0 0 0 48px rgb(75 83 68 / 3%), 0 0 0 110px rgb(75 83 68 / 3%);
-      content: "";
-      transform: translate(-50%, -50%);
-    }
-    .scene-backdrop::after {
-      position: absolute;
-      right: 8vw;
-      bottom: 8vh;
-      left: 8vw;
-      height: 1px;
-      background: rgb(75 83 68 / 20%);
-      content: "";
-    }
-    .scene-label {
-      position: absolute;
-      right: 8vw;
-      bottom: 11vh;
-      color: #777a72;
-      font-size: 10px;
-      letter-spacing: .24em;
-    }
-    .scene-character {
-      position: absolute;
-      z-index: 1;
-      top: 50%;
-      left: 50%;
-      width: auto;
-      height: min(72svh, 620px);
-      overflow: visible;
-      transform: translate(-50%, -50%) translate(var(--figure-x, 0), var(--figure-y, 0)) scale(var(--figure-scale, 1));
-      transform-origin: center;
-      will-change: transform;
-      pointer-events: none;
-    }
-    .scroll-scene .scene-content {
-      position: relative;
-      z-index: 2;
-      width: auto;
-      margin: 0;
-      padding: 0;
-      opacity: var(--content-opacity, 0);
-      transform: translateY(var(--content-offset, 22px));
-      transition: none;
-    }
-    .scroll-scene.is-revealed .scene-content {
-      opacity: var(--content-opacity, 0);
-      transform: translateY(var(--content-offset, 22px));
-    }
-    .scene-content-wrap {
-      position: absolute;
-      top: 50%;
-      right: 8vw;
-      left: clamp(235px, 29vw, 370px);
-      transform: translateY(-50%);
-      pointer-events: var(--content-pointer-events, none);
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    .scene-content-wrap::-webkit-scrollbar { display: none; }
-    #experience .section-heading { margin-bottom: 35px; }
-    #experience .experience-card { gap: clamp(24px, 5vw, 72px); }
-    #experience .section-heading > span { max-width: 180px; text-align: right; }
-    #education .scene-backdrop { background: #e5e9e3; }
-    #education .scene-label { color: #68776d; }
-    #education .section-heading { margin-bottom: 28px; }
-    #education .education-item { padding: 17px 0; }
-    #education .honors { gap: 8px; margin-top: 16px; }
-    #education .scene-character { height: min(72svh, 620px); }
-    #projects .scene-backdrop { background: #e9e2dd; }
-    #projects .scene-label { color: #8a6658; }
-    #projects .scene-character { height: min(72svh, 620px); }
-    #projects .scene-content-wrap {
-      top: 50%;
-      bottom: auto;
-      max-height: calc(100svh - 160px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-    #projects .section-heading { margin-bottom: 24px; }
-    #projects .project-card { min-height: 155px; padding: 20px; }
-    #projects .project-card h3 { margin-top: 13px; font-size: 18px; }
-    #skills .scene-backdrop { background: #e6e5e9; }
-    #skills .scene-label { color: #716d7b; }
-    #skills .scene-character { height: min(72svh, 620px); }
-    #skills .scene-content-wrap {
-      top: 50%;
-      bottom: auto;
-      max-height: calc(100svh - 160px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-    #skills .section-heading { margin-bottom: 24px; }
-    #skills .closing { margin-top: 42px; }
-
-    .date { color: var(--accent); font-size: 11px; letter-spacing: .1em; }
-    .company { margin: 12px 0 7px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
-    .position { color: var(--muted); font-size: 13px; }
-    .body-copy { max-width: 610px; color: #565950; font-size: 14px; line-height: 2; }
-    .body-copy p:last-child { margin-bottom: 0; }
-    .achievement {
-      display: flex;
-      align-items: baseline;
-      gap: 15px;
-      margin-top: 20px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-    .achievement strong { color: var(--accent); font-family: var(--serif); font-size: 43px; font-weight: 400; }
-
-    .education-list { border-top: 1px solid var(--line); }
-    .education-item {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 25px;
-      padding: 23px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .education-item time { padding-top: 5px; color: var(--accent); font-size: 11px; letter-spacing: .08em; }
-    .education-item h3 { margin-bottom: 7px; font-family: var(--serif); font-size: 21px; font-weight: 400; }
-    .education-item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-    .honors { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
-    .tag {
-      padding: 9px 13px;
-      border: 1px solid var(--line);
-      color: #5f625a;
-      font-size: 11px;
-    }
-
-    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .project-card {
-      min-height: 190px;
-      padding: 27px;
-      background: var(--paper);
-      transition: background .25s ease;
-    }
-    .project-card:hover { background: #eeece4; }
-    .project-card .project-no { color: var(--accent); font-size: 10px; letter-spacing: .16em; }
-    .project-card h3 { margin: 17px 0 10px; font-family: var(--serif); font-size: 20px; font-weight: 400; line-height: 1.55; }
-    .project-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
-    .project-result { display: inline-block; margin-top: 15px; color: var(--accent); font-size: 10px; letter-spacing: .1em; }
-
-    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 8vw; }
-    .skill-group { padding-top: 22px; border-top: 1px solid var(--line); }
-    .skill-group h3 { margin-bottom: 22px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
-    .skill-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skill-cloud .tag { padding: 11px 15px; }
-    .closing {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-      margin-top: 75px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.9;
-    }
-
-    .scroll-cue {
-      position: absolute;
-      bottom: 30px;
-      left: 50%;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: .2em;
-      text-decoration: none;
-      transform: translateX(-50%);
-    }
-    .scroll-cue::after {
-      display: block;
-      width: 1px;
-      height: 25px;
-      margin: 10px auto 0;
-      background: var(--accent);
-      content: "";
-    }
-
-    @media (max-width: 700px) {
-      .topbar { padding: 17px 6vw; }
-      .topbar nav { gap: 12px; }
-      .topbar nav a { font-size: 9px; letter-spacing: .04em; }
-      .chapter { min-height: 100svh; padding: 105px 7vw 78px; }
-      .scroll-scene.chapter { height: 180svh; }
-      .scroll-scene .chapter-intro { height: 100svh; margin-bottom: -100svh; }
-      .scene-content-wrap {
-        top: auto;
-        right: 7vw;
-        bottom: 8svh;
-        left: 7vw;
-        transform: none;
-      }
-      .scene-backdrop::after { right: 7vw; bottom: 4vh; left: 7vw; }
-      .scene-label { right: 7vw; bottom: 5vh; font-size: 8px; }
-      #experience .section-heading { margin-bottom: 24px; }
-      #experience .section-heading > span { display: none; }
-      #experience .experience-card { gap: 15px; padding: 20px 0; }
-      #experience .scene-character { height: min(72svh, 520px); }
-      #experience .scene-content-wrap { bottom: 2svh; }
-      #education .scene-content-wrap { bottom: 2svh; }
-      #education .scene-character { height: min(72svh, 520px); }
-      #projects .scene-content-wrap {
-        top: auto;
-        bottom: 2svh;
-        max-height: calc(100svh - 245px);
-      }
-      #projects .scene-character { height: min(72svh, 520px); }
-      #skills .scene-content-wrap {
-        top: auto;
-        bottom: 2svh;
-        max-height: calc(100svh - 245px);
-      }
-      #skills .scene-character { height: min(72svh, 520px); }
-      .hero-name { font-size: clamp(62px, 17vw, 105px); }
-      .hero-bottom, .closing { align-items: flex-start; flex-direction: column; }
-      .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 30px; }
-      .experience-card { grid-template-columns: 1fr; gap: 22px; }
-      .education-item { grid-template-columns: 100px 1fr; gap: 12px; }
-      .education-item h3 { font-size: 18px; }
-      .project-grid, .skills-layout { grid-template-columns: 1fr; }
-      .project-card { min-height: auto; }
-      .skills-layout { gap: 32px; }
-      .closing { margin-top: 45px; }
-    }
-
-    @media (max-width: 700px) and (max-height: 740px) {
-      #education .scene-content-wrap, #projects .scene-content-wrap, #skills .scene-content-wrap {
-        bottom: 6svh;
-        max-height: calc(100svh - 245px);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+  <meta name="theme-color" content="#f6f3ec">
+  <meta name="description" content="周健豪 — 室内设计师个人简历与空间设计实践。专注饮品店与商业空间全案设计，46个饮品店项目全部落地，香港岭南大学 ATB 硕士在读。">
+  <meta property="og:title" content="周健豪 — 室内设计师 | 个人简历">
+  <meta property="og:description" content="从需求沟通到空间落地，46个商业饮品店落地经验、多项国家级/国际空间与 BIM 设计大奖。">
+  <meta property="og:type" content="website">
+  <title>周健豪 — 室内设计师 | Portfolio CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="周健豪，返回首页">周健豪</a>
-    <nav aria-label="页面导航">
-      <a href="#experience">经历</a>
-      <a href="#education">教育</a>
-      <a href="#projects">项目</a>
-      <a href="#skills">技能</a>
+  <!-- Continuous Ambient Atmosphere & Subtle Architectural Paper Grain -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--one"></div>
+    <div class="ambient-glow ambient-glow--two"></div>
+    <div class="paper-grain"></div>
+    <div class="drafting-axis"></div>
+  </div>
+
+  <!-- Top Reading Progress Line -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Sticky Translucent Architectural Header -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#home" aria-label="周健豪，返回首页">
+      <span class="brand-name">周健豪</span>
+      <span class="brand-role">INTERIOR DESIGNER</span>
+    </a>
+
+    <nav class="main-nav" aria-label="页面导航">
+      <a href="#home" data-nav="home" class="is-active">概览</a>
+      <a href="#experience" data-nav="experience">经历</a>
+      <a href="#education" data-nav="education">教育</a>
+      <a href="#projects" data-nav="projects">项目</a>
+      <a href="#skills" data-nav="skills">技能</a>
+      <a href="#contact" data-nav="contact">联系</a>
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
     </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-ghost btn-copy-email" data-copy-email="jianhaozhou930@gmail.com" aria-label="复制联系邮箱">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span>复制邮箱</span>
+      </button>
+      <button type="button" class="btn-solid btn-print" data-print-cv aria-label="导出或打印 PDF 简历">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="9" rx="1.5"/><path d="M7 15h10v6H7z"/></svg>
+        <span>导出 PDF</span>
+      </button>
+    </div>
+
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobileDrawer">
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
-  <main>
-    <section class="chapter" id="home" data-title="设计始于理解" data-subtitle="把每一次沟通，转化为空间的可能">
-      <div class="chapter-intro" aria-hidden="true">
-        <span class="intro-index">01 / INTRODUCTION</span>
-        <p class="intro-title">设计始于理解</p>
-        <span class="intro-subtitle">把每一次沟通，转化为空间的可能</span>
-        <span class="intro-rule"></span>
-      </div>
-      <div class="chapter-content">
-        <p class="eyebrow">INTERIOR DESIGNER · PORTFOLIO / CV</p>
-        <h1 class="hero-name">周健豪</h1>
-        <p class="hero-role">室内设计师</p>
-        <div class="hero-bottom">
-          <p class="hero-note">从需求沟通到空间落地，专注饮品店与商业空间设计。<br>让每一个想法，都成为真实可体验的场所。</p>
-          <a class="contact-link" href="mailto:jianhaozhou930@gmail.com">jianhaozhou930@gmail.com ↗</a>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <a href="#home" data-mobile-link><span>00</span> 概览与定位</a>
+      <a href="#experience" data-mobile-link><span>01</span> 工作经历</a>
+      <a href="#education" data-mobile-link><span>02</span> 教育背景</a>
+      <a href="#projects" data-mobile-link><span>03</span> 项目经历</a>
+      <a href="#skills" data-mobile-link><span>04</span> 技能与资质</a>
+      <a href="#contact" data-mobile-link><span>05</span> 联系洽谈</a>
+    </nav>
+    <div class="mobile-drawer-actions">
+      <button type="button" class="btn-ghost" data-copy-email="jianhaozhou930@gmail.com">复制邮箱：jianhaozhou930@gmail.com</button>
+      <button type="button" class="btn-solid" data-print-cv>导出 / 打印 A4 简历</button>
+    </div>
+  </div>
+
+  <!-- Right Architectural Chapter Index Rail -->
+  <aside class="chapter-rail" aria-label="章节快速索引">
+    <a href="#home" class="rail-dot is-active" data-rail="home" aria-label="概览">
+      <span class="rail-num">00</span>
+      <span class="rail-tip">概览</span>
+    </a>
+    <a href="#experience" class="rail-dot" data-rail="experience" aria-label="工作经历">
+      <span class="rail-num">01</span>
+      <span class="rail-tip">工作经历</span>
+    </a>
+    <a href="#education" class="rail-dot" data-rail="education" aria-label="教育背景">
+      <span class="rail-num">02</span>
+      <span class="rail-tip">教育背景</span>
+    </a>
+    <a href="#projects" class="rail-dot" data-rail="projects" aria-label="项目经历">
+      <span class="rail-num">03</span>
+      <span class="rail-tip">项目经历</span>
+    </a>
+    <a href="#skills" class="rail-dot" data-rail="skills" aria-label="技能与资质">
+      <span class="rail-num">04</span>
+      <span class="rail-tip">技能与资质</span>
+    </a>
+    <a href="#contact" class="rail-dot" data-rail="contact" aria-label="联系">
+      <span class="rail-num">05</span>
+      <span class="rail-tip">联系洽谈</span>
+    </a>
+  </aside>
+
+  <main id="mainContent">
+    <!-- ==================== 00 / HERO ==================== -->
+    <section class="section hero-section" id="home" data-bg="246,243,236" data-section="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="status-badge reveal">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>求职意向 · 室内设计师 / 商业空间全案设计</span>
+            </div>
+
+            <p class="eyebrow reveal" style="--delay: .06s">INTERIOR DESIGNER · PORTFOLIO / CURRICULUM VITAE</p>
+
+            <h1 class="hero-name reveal" style="--delay: .12s">
+              周健豪
+              <span class="hero-en">JIANHAO ZHOU</span>
+            </h1>
+
+            <p class="hero-role reveal" style="--delay: .18s">室内设计师 · 商业空间与体验营造</p>
+
+            <p class="hero-lead reveal" style="--delay: .24s">
+              从需求沟通、现场踏勘到平面规划、3D 建模与效果图渲染落地，专注饮品店与商业空间设计。结合艺术与商业科技跨学科视野，让每一个空间构想都成为真实可体验的场所。
+            </p>
+
+            <div class="hero-actions reveal" style="--delay: .3s">
+              <a class="btn-primary" href="mailto:jianhaozhou930@gmail.com">
+                <span>发送面试邀约</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+              <a class="btn-outline" href="#projects">
+                <span>浏览项目实践</span>
+              </a>
+              <button type="button" class="btn-text" data-copy-email="jianhaozhou930@gmail.com">
+                jianhaozhou930@gmail.com
+              </button>
+            </div>
+          </div>
+
+          <figure class="hero-plate reveal" style="--delay: .16s">
+            <div class="plate-motion" data-parallax="0.14">
+              <div class="plate-frame" data-lightbox-src="./assets/illus-hero.png" data-lightbox-caption="PLATE 00 · 设计始于理解 — 商业空间光影与尺度构想">
+                <span class="plate-corner plate-corner--tl" aria-hidden="true"></span>
+                <span class="plate-corner plate-corner--tr" aria-hidden="true"></span>
+                <span class="plate-corner plate-corner--bl" aria-hidden="true"></span>
+                <span class="plate-corner plate-corner--br" aria-hidden="true"></span>
+                <img
+                  class="plate-img"
+                  src="./assets/illus-hero.png"
+                  alt="暖木拱门与日光穿透商业茶饮空间的建筑水彩手绘插画"
+                  width="760"
+                  height="1018"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+                <span class="plate-zoom-hint" aria-hidden="true">查看原图 ↗</span>
+              </div>
+              <figcaption class="plate-caption">
+                <span>PLATE 00 / INTRODUCTION</span>
+                <span>设计始于理解 · 把每一次沟通转化为空间的可能</span>
+              </figcaption>
+            </div>
+          </figure>
         </div>
+
+        <!-- Recruiter Quick-Scan Metrics Strip -->
+        <div class="metrics-strip reveal" style="--delay: .36s" aria-label="核心求职亮点">
+          <div class="metric-item">
+            <strong class="metric-num"><span data-count="46">46</span><em>+</em></strong>
+            <span class="metric-label">落地商业空间项目</span>
+            <span class="metric-sub">饮品店全案规划与渲染交付</span>
+          </div>
+          <div class="metric-item">
+            <strong class="metric-num"><span data-count="4">4</span><em>项</em></strong>
+            <span class="metric-label">专业设计竞赛获奖</span>
+            <span class="metric-sub">含国家级一等奖、国际银奖及省赛奖项</span>
+          </div>
+          <div class="metric-item">
+            <strong class="metric-num">ATB</strong>
+            <span class="metric-label">香港岭南大学硕士在读</span>
+            <span class="metric-sub">环境设计（室内）× 艺术商业科技</span>
+          </div>
+          <div class="metric-item">
+            <strong class="metric-num">粤/普/英</strong>
+            <span class="metric-label">三语专业沟通能力</span>
+            <span class="metric-sub">精通粤语 · 普通话二乙 · IELTS 5.5</span>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#experience" aria-label="向下滚动浏览工作经历">
+          <span class="scroll-cue-text">SCROLL TO EXPLORE</span>
+          <span class="scroll-cue-line" aria-hidden="true"></span>
+        </a>
       </div>
-      <a class="scroll-cue" href="#experience">SCROLL TO EXPLORE</a>
     </section>
 
-    <section class="chapter scroll-scene" id="experience" data-title="从构想到落地" data-subtitle="WORK EXPERIENCE · 2026">
-      <div class="chapter-intro" aria-hidden="true">
-        <span class="intro-index">02 / EXPERIENCE</span>
-        <p class="intro-title">从构想到落地</p>
-        <span class="intro-subtitle">WORK EXPERIENCE · 2026</span>
-        <span class="intro-rule"></span>
+    <!-- ==================== BRIDGE 01 ==================== -->
+    <div class="chapter-bridge" aria-hidden="true" data-bridge>
+      <div class="container bridge-inner">
+        <span class="bridge-index">01 / WORK EXPERIENCE</span>
+        <p class="bridge-quote">从构想到落地</p>
+        <span class="bridge-sub">PEOPLE · PLACE · PURPOSE</span>
       </div>
-      <div class="scene-sticky">
-        <div class="scene-backdrop" aria-hidden="true">
-          <span class="scene-label">PEOPLE · PLACE · PURPOSE</span>
-        </div>
-        <svg class="scene-character" viewBox="0 0 400 620" role="img" aria-label="手拿文件夹的卡通上班族">
-          <ellipse cx="201" cy="586" rx="104" ry="17" fill="#41483d" opacity=".12"/>
-          <path d="M151 529l-10 42c-2 9 2 15 11 15h48c8 0 11-7 7-14l-25-48z" fill="#313c37"/>
-          <path d="M222 525l-7 47c-1 8 4 14 12 14h49c9 0 12-8 6-14l-39-51z" fill="#313c37"/>
-          <path d="M145 562l-5 15c-2 5 1 9 7 9h52c8 0 12-5 8-11l-7-10zM220 566l-5 12c-2 5 1 8 7 8h52c8 0 11-5 7-10l-8-10z" fill="#252c29"/>
-          <path d="M145 362c-12 44-15 101-9 169 1 12 10 18 21 18h93c12 0 19-8 18-20l-8-167z" fill="#667361"/>
-          <path d="M155 371l-11 60 17 111M249 371l12 65-10 105" fill="none" stroke="#85907c" stroke-width="3" opacity=".7"/>
-          <path d="M159 228c-26 5-39 24-43 50l-15 105c-2 14 7 24 20 24 11 0 18-7 21-18l20-76z" fill="#667361"/>
-          <path d="M240 228c24 5 37 22 43 47l22 86c4 14-3 25-16 28-11 2-20-4-24-15l-31-68z" fill="#596653"/>
-          <path d="M100 359c4-8 10-13 18-13 8 0 13 5 17 12l8 13c4 7 1 15-6 18-7 3-13 1-17-5l-16-3c-9-2-12-13-4-22zM281 350c-4-7-3-15 3-19 7-5 15-2 19 5l8 15c8 1 14 8 11 16-2 8-11 12-18 7l-19-11z" fill="#e2ad87"/>
-          <path d="M174 193h52v53c0 12-11 21-25 21s-27-9-27-21z" fill="#e2ad87"/>
-          <path d="M145 138c0-38 24-63 56-63 35 0 58 26 58 63v38c0 35-25 60-58 60-31 0-56-26-56-60z" fill="#edbd98"/>
-          <path d="M143 147c-7-38-1-70 22-87 16-12 40-17 63-9 24 8 39 29 38 59-1 15-5 25-9 35l-7-35c-19 4-42-5-58-19-10 19-25 31-48 38z" fill="#343a35"/>
-          <path d="M148 143c4-24 13-38 26-49 14 18 39 29 73 28 3 12 6 25 6 39" fill="none" stroke="#343a35" stroke-width="12" stroke-linecap="round"/>
-          <path d="M171 157h11M218 157h11" stroke="#343a35" stroke-width="4" stroke-linecap="round"/>
-          <path d="M191 169l-4 18 10 2" fill="none" stroke="#c68e6d" stroke-width="3" stroke-linecap="round"/>
-          <path d="M183 200c10 7 20 7 30 0" fill="none" stroke="#9d5a4a" stroke-width="3" stroke-linecap="round"/>
-          <path d="M155 231l44 34 43-34c13 7 21 18 25 32l-25 91h-84l-24-91c3-14 10-25 21-32z" fill="#74816d"/>
-          <path d="M181 239l18 25 18-25-8 66h-20z" fill="#f3eee3"/>
-          <path d="M199 264l-8 10 8 48 9-48z" fill="#c35a3d"/>
-          <path d="M166 271l-14 60 20 13 17-64M233 271l17 62-19 13-19-66" fill="none" stroke="#55614f" stroke-width="4" opacity=".75"/>
-          <path d="M103 340c18-9 33-5 45 12l12 17c5 7 2 16-6 19-8 3-14 0-18-7l-13-6c-13 4-25-1-29-11-4-9 0-19 9-24z" fill="#e6b38d"/>
-          <path d="M241 338c13-14 30-17 44-4l21 20c7 7 7 15 0 21-7 6-15 4-20-2l-19-10-17 11c-8 5-17 1-19-8-2-8 2-14 10-18z" fill="#e6b38d"/>
-          <path d="M168 300h113c5 0 9 4 9 9v74c0 5-4 9-9 9H168c-5 0-9-4-9-9v-74c0-5 4-9 9-9z" fill="#c98256" stroke="#a86443" stroke-width="3"/>
-          <path d="M177 300v-10c0-5 4-9 9-9h78c5 0 9 4 9 9v10" fill="none" stroke="#a86443" stroke-width="7" stroke-linecap="round"/>
-          <path d="M195 319h67M195 332h51" stroke="#f0d7b6" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-          <path d="M182 365c0-7 6-13 13-13h6v25h-6c-7 0-13-5-13-12z" fill="#e0aa81"/>
-          <circle cx="185" cy="365" r="5" fill="#e0aa81"/>
-        </svg>
-        <div class="scene-content-wrap" tabindex="-1">
-          <div class="chapter-content scene-content">
-            <div class="section-heading">
-              <div><p class="eyebrow">01 — EXPERIENCE</p><h2>工作经历</h2></div>
-              <span>专业实践 / PROFESSIONAL PRACTICE</span>
-            </div>
-            <article class="experience-card">
-              <div>
-                <time class="date">2026.03 — 2026.07</time>
-                <h3 class="company">广州合纵信息发展有限公司</h3>
-                <span class="position">室内设计师</span>
+    </div>
+
+    <!-- ==================== 01 / EXPERIENCE ==================== -->
+    <section class="section split-section" id="experience" data-bg="242,236,226" data-section="experience">
+      <div class="container">
+        <div class="split-layout split-layout--art-left">
+          <aside class="split-visual">
+            <figure class="editorial-plate reveal">
+              <div class="plate-motion" data-parallax="0.16">
+                <div class="plate-frame" data-lightbox-src="./assets/illus-experience.png" data-lightbox-caption="PLATE 01 · 商业饮品空间轴测剖面 — 吧台动线、材质肌理与落地图景">
+                  <span class="plate-corner plate-corner--tl" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--tr" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--bl" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--br" aria-hidden="true"></span>
+                  <img
+                    class="plate-img"
+                    src="./assets/illus-experience.png"
+                    alt="现代精品茶饮店商业空间轴测剖面水彩插画，呈现暖木与陶砖弧形吧台及平面动线"
+                    width="760"
+                    height="1018"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="plate-zoom-hint" aria-hidden="true">查看原图 ↗</span>
+                </div>
+                <figcaption class="plate-caption">
+                  <span>PLATE 01 / COMMERCIAL AXONOMETRIC</span>
+                  <span>商业饮品空间 · 动线规划与落地实践</span>
+                </figcaption>
               </div>
-              <div class="body-copy">
-                <p>与客户沟通设计需求，结合现场实际情况进行饮品店平面规划、3D 建模与效果图渲染，并根据客户反馈持续微调方案。</p>
-                <div class="achievement"><strong>46</strong><span>个饮品店设计项目全部落地</span></div>
+            </figure>
+          </aside>
+
+          <div class="split-body">
+            <header class="section-heading reveal">
+              <div>
+                <p class="eyebrow">01 — EXPERIENCE</p>
+                <h2>工作经历</h2>
+              </div>
+              <span class="heading-meta">专业实践 / PROFESSIONAL PRACTICE</span>
+            </header>
+
+            <article class="exp-sheet reveal" style="--delay: .08s">
+              <div class="exp-header">
+                <div>
+                  <time class="meta-date">2026.03 — 2026.07</time>
+                  <h3 class="exp-company">广州合纵信息发展有限公司</h3>
+                  <p class="exp-position">室内设计师 · 商业空间与连锁饮品店方向</p>
+                </div>
+                <div class="exp-kpi" aria-label="46个饮品店设计项目全部落地">
+                  <div class="exp-kpi-number"><span data-count="46">46</span></div>
+                  <div class="exp-kpi-desc">
+                    <strong>个饮品店设计项目</strong>
+                    <span>全部完成方案深化并落地</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="exp-summary">
+                独立承接并推进高频率商业饮品门店空间设计任务，面向客户实际经营需求与现场条件，贯通前期需求对接、平面布局规划、三维建模、效果图渲染与反馈迭代全流程。
+              </p>
+
+              <div class="workflow-grid" aria-label="核心工作流程与职责">
+                <div class="workflow-step reveal" style="--delay: .12s">
+                  <span class="step-no">01</span>
+                  <div>
+                    <h4>需求沟通与场地结合</h4>
+                    <p>直接与客户沟通品牌调性与功能诉求，结合现场原始尺寸与既有条件明确可落地的空间规划方案。</p>
+                  </div>
+                </div>
+                <div class="workflow-step reveal" style="--delay: .18s">
+                  <span class="step-no">02</span>
+                  <div>
+                    <h4>饮品店平面与动线规划</h4>
+                    <p>统筹吧台操作动线、点单取餐节点与客座空间比例，平衡商业坪效与顾客停留体验。</p>
+                  </div>
+                </div>
+                <div class="workflow-step reveal" style="--delay: .24s">
+                  <span class="step-no">03</span>
+                  <div>
+                    <h4>3D 空间建模与效果渲染</h4>
+                    <p>运用 SketchUp、3ds Max 及 D5 Render / Enscape 输出精准空间模型与高质感商业效果图，助力客户快速定稿。</p>
+                  </div>
+                </div>
+                <div class="workflow-step reveal" style="--delay: .30s">
+                  <span class="step-no">04</span>
+                  <div>
+                    <h4>多轮反馈微调与交付落地</h4>
+                    <p>高效响应客户与施工侧调整意见，持续打磨材质、灯光与立面细节，累计保障 46 个项目顺利落地。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tag-row reveal" style="--delay: .34s">
+                <span class="pill-tag">商业饮品空间</span>
+                <span class="pill-tag">客户需求沟通</span>
+                <span class="pill-tag">平面动线规划</span>
+                <span class="pill-tag">3D 建模与渲染</span>
+                <span class="pill-tag">高频全案落地</span>
               </div>
             </article>
           </div>
@@ -605,169 +314,278 @@
       </div>
     </section>
 
-    <section class="chapter scroll-scene" id="education" data-title="持续学习与成长" data-subtitle="EDUCATION · LEADERSHIP · RECOGNITION">
-      <div class="chapter-intro" aria-hidden="true">
-        <span class="intro-index">03 / EDUCATION</span>
-        <p class="intro-title">持续学习与成长</p>
-        <span class="intro-subtitle">EDUCATION · LEADERSHIP · RECOGNITION</span>
-        <span class="intro-rule"></span>
+    <!-- ==================== BRIDGE 02 ==================== -->
+    <div class="chapter-bridge" aria-hidden="true" data-bridge>
+      <div class="container bridge-inner">
+        <span class="bridge-index">02 / EDUCATION &amp; LEADERSHIP</span>
+        <p class="bridge-quote">持续学习与成长</p>
+        <span class="bridge-sub">LEARN · GROW · EXPLORE</span>
       </div>
-      <div class="scene-sticky">
-        <div class="scene-backdrop" aria-hidden="true">
-          <span class="scene-label">LEARN · GROW · EXPLORE</span>
-        </div>
-        <svg class="scene-character" viewBox="0 0 400 620" role="img" aria-label="背着书包的卡通学生">
-          <ellipse cx="201" cy="586" rx="104" ry="17" fill="#41483d" opacity=".12"/>
-          <path d="M151 515l-9 54c-1 9 4 15 13 15h39c9 0 13-6 10-14l-21-55z" fill="#445264"/>
-          <path d="M222 514l-4 55c0 9 5 15 14 15h40c9 0 13-7 8-15l-34-53z" fill="#39495c"/>
-          <path d="M148 565l-7 13c-3 5 0 9 7 9h48c8 0 12-5 8-11l-7-11zM220 566l-5 12c-2 5 1 9 8 9h48c8 0 11-5 7-11l-9-10z" fill="#29343f"/>
-          <path d="M125 245c0-23 14-38 37-40h76c29 0 46 20 47 48l6 133c1 16-9 27-25 27H141c-15 0-25-10-24-25z" fill="#5f8178" stroke="#4b6c64" stroke-width="4"/>
-          <path d="M151 249c0-16 10-26 25-26h53c17 0 27 11 28 27v18h-24v-14c0-5-3-8-9-8h-39c-6 0-9 3-9 9v13h-25z" fill="#52766d"/>
-          <path d="M139 307h137v76H139z" fill="#6c8c82" stroke="#4b6c64" stroke-width="3"/>
-          <path d="M170 314v56M244 314v56" stroke="#91aaa0" stroke-width="3" opacity=".8"/>
-          <path d="M145 235c-7 20-10 48-8 73M255 235c9 20 13 48 13 73" fill="none" stroke="#d7a556" stroke-width="15" stroke-linecap="round"/>
-          <path d="M157 344c-10 42-14 102-11 169 1 12 9 18 21 18h73c13 0 21-8 20-20l-7-166z" fill="#d8a85f"/>
-          <path d="M169 356l-12 68M241 356l12 69" fill="none" stroke="#ebc47e" stroke-width="4" opacity=".8"/>
-          <path d="M159 220c-22 4-34 20-39 42l-16 77c-3 14 5 24 18 26 12 2 20-5 23-17l18-62z" fill="#d8a85f"/>
-          <path d="M241 220c23 4 36 21 41 44l15 66c3 14-4 24-17 27-12 2-20-4-24-16l-20-63z" fill="#d1a054"/>
-          <path d="M111 330c8-9 19-9 27 0l17 19c6 7 5 15-2 20-7 5-15 3-20-3l-21-14c-8-6-8-15-1-22zM276 332c-2-9 3-16 11-17 8-2 15 4 16 12l2 15 17 10c8 5 9 14 3 20-6 7-14 7-21 1l-22-17z" fill="#edbd98"/>
-          <path d="M177 185h48v52c0 12-10 20-24 20s-24-9-24-21z" fill="#edbd98"/>
-          <path d="M143 131c0-39 23-65 57-65 34 0 57 27 57 66v34c0 36-25 61-57 61-33 0-57-25-57-61z" fill="#f1c49f"/>
-          <path d="M140 145c-7-35 1-65 24-83 20-16 51-16 72-2 19 13 26 34 24 58-16-2-30-13-39-29-12 21-39 34-75 40z" fill="#34404a"/>
-          <path d="M144 124c-2-17 2-35 12-48M246 126c8-14 10-31 6-43" fill="none" stroke="#34404a" stroke-width="13" stroke-linecap="round"/>
-          <circle cx="163" cy="131" r="13" fill="none" stroke="#455560" stroke-width="3"/>
-          <circle cx="230" cy="131" r="13" fill="none" stroke="#455560" stroke-width="3"/>
-          <path d="M176 131h41M150 131h-6M243 131h6" stroke="#455560" stroke-width="3" stroke-linecap="round"/>
-          <path d="M193 148l-4 18 9 2" fill="none" stroke="#c68e6d" stroke-width="3" stroke-linecap="round"/>
-          <path d="M183 181c10 7 20 7 30 0" fill="none" stroke="#a65c4d" stroke-width="3" stroke-linecap="round"/>
-          <path d="M163 220l36 30 37-30c14 7 23 19 28 35l-25 93h-80l-25-93c5-16 14-28 29-35z" fill="#e2b363"/>
-          <path d="M183 224l16 25 17-25-9 45h-16z" fill="#f5efe3"/>
-          <path d="M143 258c13 13 21 34 24 58M255 258c-10 14-16 32-19 53" fill="none" stroke="#c38f4f" stroke-width="4" stroke-linecap="round"/>
-          <path d="M202 252h67v89h-67z" fill="#d9e1d8" stroke="#60796e" stroke-width="3"/>
-          <path d="M210 265h51M210 276h43M210 289h48" stroke="#899e91" stroke-width="3" stroke-linecap="round"/>
-          <path d="M203 341h67v12h-67z" fill="#c7d4cb"/>
-        </svg>
-        <div class="scene-content-wrap" tabindex="-1">
-          <div class="chapter-content scene-content">
-            <div class="section-heading">
-              <div><p class="eyebrow">02 — EDUCATION</p><h2>教育背景</h2></div>
-              <span>求知 / LEARNING</span>
-            </div>
-            <div class="education-list">
-              <article class="education-item">
-                <time>2026 — 2027</time>
-                <div><h3>Arts and Technology for Business（ATB）</h3><p>香港岭南大学 · 硕士在读</p></div>
+    </div>
+
+    <!-- ==================== 02 / EDUCATION ==================== -->
+    <section class="section split-section" id="education" data-bg="236,240,234" data-section="education">
+      <div class="container">
+        <div class="split-layout split-layout--art-right">
+          <div class="split-body">
+            <header class="section-heading reveal">
+              <div>
+                <p class="eyebrow">02 — EDUCATION</p>
+                <h2>教育背景</h2>
+              </div>
+              <span class="heading-meta">求知与成长 / ACADEMIC &amp; HONORS</span>
+            </header>
+
+            <div class="edu-timeline">
+              <article class="edu-card reveal" style="--delay: .06s">
+                <div class="edu-time">
+                  <time>2026 — 2027</time>
+                  <span class="edu-badge edu-badge--active">硕士在读</span>
+                </div>
+                <div class="edu-detail">
+                  <h3>香港岭南大学 <span class="edu-en">Lingnan University</span></h3>
+                  <p class="edu-major">Arts and Technology for Business（ATB）</p>
+                  <p class="edu-desc">立足跨学科商业与艺术科技融合视野，探索数字化表达、商业策略与空间体验的协同创新。</p>
+                </div>
               </article>
-              <article class="education-item">
-                <time>2021 — 2025</time>
-                <div><h3>环境设计（室内方向）</h3><p>广州软件学院 · 学士</p></div>
-              </article>
-              <article class="education-item">
-                <time>2021 — 2025</time>
-                <div><h3>校园参与</h3><p>班级生活委员（2021—2022） · 班长（2022—2025） · 广软 BIM 工作室（2023—2024） · 学生自我管理服务工作站（2021—2022）</p></div>
+
+              <article class="edu-card reveal" style="--delay: .14s">
+                <div class="edu-time">
+                  <time>2021 — 2025</time>
+                  <span class="edu-badge">本科 · 学士</span>
+                </div>
+                <div class="edu-detail">
+                  <h3>广州软件学院</h3>
+                  <p class="edu-major">环境设计（室内方向）</p>
+                  <p class="edu-desc">系统掌握室内空间设计原理、施工图绘制、BIM 信息建模与空间表现技法，毕业设计获评「优秀毕业设计」。</p>
+                </div>
               </article>
             </div>
-            <div class="honors" aria-label="荣誉奖项">
-              <span class="tag">系部优秀学生骨干 · 2023—2024</span>
-              <span class="tag">学生奖学金二等奖 · 2024—2025</span>
-              <span class="tag">优秀毕业设计</span>
+
+            <div class="sub-block reveal" style="--delay: .2s">
+              <h3 class="sub-block-title">
+                <span>校园实践与领导力</span>
+                <small>2021 — 2025 · LEADERSHIP &amp; STUDIO</small>
+              </h3>
+              <div class="campus-grid">
+                <div class="campus-item">
+                  <time>2022 — 2025</time>
+                  <strong>班长</strong>
+                  <p>连续三年统筹班级日常管理、师生沟通与团队协作组织。</p>
+                </div>
+                <div class="campus-item">
+                  <time>2023 — 2024</time>
+                  <strong>广软 BIM 工作室</strong>
+                  <p>参与 BIM 建筑信息模型技术研习与全国建模竞赛项目实战。</p>
+                </div>
+                <div class="campus-item">
+                  <time>2021 — 2022</time>
+                  <strong>班级生活委员</strong>
+                  <p>负责班级后勤事务落实与同学日常沟通对接。</p>
+                </div>
+                <div class="campus-item">
+                  <time>2021 — 2022</time>
+                  <strong>学生自我管理服务工作站</strong>
+                  <p>参与校园学生公共服务与团队协作执行工作。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-block reveal" style="--delay: .26s">
+              <h3 class="sub-block-title">
+                <span>荣誉与表彰</span>
+                <small>HONORS &amp; RECOGNITION</small>
+              </h3>
+              <div class="honors-grid" aria-label="荣誉奖项">
+                <div class="honor-chip">
+                  <span class="honor-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>优秀毕业设计</strong>
+                    <span>本科毕业设计成果荣誉</span>
+                  </div>
+                </div>
+                <div class="honor-chip">
+                  <span class="honor-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>学生奖学金二等奖</strong>
+                    <span>2024 — 2025 学年</span>
+                  </div>
+                </div>
+                <div class="honor-chip">
+                  <span class="honor-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong>系部优秀学生骨干</strong>
+                    <span>2023 — 2024 学年</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+
+          <aside class="split-visual">
+            <figure class="editorial-plate reveal">
+              <div class="plate-motion" data-parallax="0.16">
+                <div class="plate-frame" data-lightbox-src="./assets/illus-education.png" data-lightbox-caption="PLATE 02 · 空间研习与跨学科探索 — 手绘透视草图、木质与磨砂玻璃体块研究">
+                  <span class="plate-corner plate-corner--tl" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--tr" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--bl" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--br" aria-hidden="true"></span>
+                  <img
+                    class="plate-img"
+                    src="./assets/illus-education.png"
+                    alt="室内建筑设计手绘草图本、建筑典籍、木质与玻璃空间模型、黄铜圆规与比例尺的水彩静物插画"
+                    width="760"
+                    height="1018"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="plate-zoom-hint" aria-hidden="true">查看原图 ↗</span>
+                </div>
+                <figcaption class="plate-caption">
+                  <span>PLATE 02 / ARCHITECTURAL STUDY</span>
+                  <span>设计基础 × 商业科技 · 持续进化的知识结构</span>
+                </figcaption>
+              </div>
+            </figure>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section class="chapter scroll-scene" id="projects" data-title="让空间讲述故事" data-subtitle="SELECTED PROJECTS · DESIGN &amp; IMPLEMENTATION">
-      <div class="chapter-intro" aria-hidden="true">
-        <span class="intro-index">04 / PROJECTS</span>
-        <p class="intro-title">让空间讲述故事</p>
-        <span class="intro-subtitle">SELECTED PROJECTS · DESIGN &amp; IMPLEMENTATION</span>
-        <span class="intro-rule"></span>
+    <!-- ==================== BRIDGE 03 ==================== -->
+    <div class="chapter-bridge" aria-hidden="true" data-bridge>
+      <div class="container bridge-inner">
+        <span class="bridge-index">03 / SELECTED PROJECTS</span>
+        <p class="bridge-quote">让空间讲述故事</p>
+        <span class="bridge-sub">IDEAS · DRAWINGS · BUILT</span>
       </div>
-      <div class="scene-sticky">
-        <div class="scene-backdrop" aria-hidden="true">
-          <span class="scene-label">IDEAS · DRAWINGS · BUILT</span>
-        </div>
-        <svg class="scene-character" viewBox="0 0 520 620" role="img" aria-label="手持设计图纸、展示建筑模型的卡通设计师">
-          <ellipse cx="176" cy="578" rx="96" ry="15" fill="#41483d" opacity=".12"/>
-          <ellipse cx="411" cy="483" rx="91" ry="13" fill="#41483d" opacity=".1"/>
-          <path d="M321 457l91-42 91 40-94 45z" fill="#c6b7a5"/>
-          <path d="M318 457l91 43v18l-91-43z" fill="#a99784"/>
-          <path d="M409 500l94-45v18l-94 45z" fill="#b4a28f"/>
-          <path d="M364 338l50-28 55 25v79l-55 27-50-25z" fill="#dfd5c6" stroke="#847667" stroke-width="3"/>
-          <path d="M414 310l55 25-55 29-50-26z" fill="#f3eadc" stroke="#847667" stroke-width="3"/>
-          <path d="M414 364v77M364 338l50 26 55-29" fill="none" stroke="#9e8d7a" stroke-width="3"/>
-          <path d="M369 333l45-37 52 35-52 29z" fill="#c87959" stroke="#a96249" stroke-width="3"/>
-          <path d="M414 360v82" stroke="#847667" stroke-width="3"/>
-          <path d="M378 355v29l17 9v-29zM431 370v23l20-11v-24z" fill="#8da7a0" stroke="#6b857e" stroke-width="2"/>
-          <path d="M429 408v27l16-8v-28z" fill="#b9825d"/>
-          <path d="M118 519l-7 44c-1 9 4 15 13 15h43c9 0 13-7 9-15l-24-48z" fill="#42515c"/>
-          <path d="M183 517l-1 47c0 9 5 14 14 14h39c9 0 13-7 8-15l-29-49z" fill="#374650"/>
-          <path d="M115 560l-7 14c-3 6 1 10 8 10h49c8 0 11-5 7-11l-7-12zM185 562l-5 12c-2 6 1 10 8 10h46c8 0 11-6 7-11l-9-11z" fill="#283139"/>
-          <path d="M121 367c-9 47-11 96-7 154 1 13 9 20 22 20h82c13 0 20-8 19-21l-9-153z" fill="#526c68"/>
-          <path d="M135 380l-7 69 12 77M209 380l11 66-8 79" fill="none" stroke="#718984" stroke-width="3" opacity=".8"/>
-          <path d="M130 228c-23 4-36 19-42 43l-23 90c-3 13 4 24 17 27 12 3 21-4 25-16l26-70z" fill="#526c68"/>
-          <path d="M207 229c24 4 38 20 45 45l20 68c4 13-3 24-16 28-12 3-21-3-25-15l-26-68z" fill="#48615d"/>
-          <path d="M68 347c6-8 16-10 24-5l20 13c8 5 9 14 4 21-5 7-14 8-21 3l-22-9c-10-4-12-15-5-23zM245 349c-1-9 5-16 14-16 8 0 14 7 14 15v16l17 12c8 6 8 15 1 21-7 6-16 5-22-1l-20-20z" fill="#edbd98"/>
-          <path d="M145 187h44v52c0 12-10 20-23 20s-23-9-23-21z" fill="#edbd98"/>
-          <path d="M116 131c0-38 23-63 56-63 35 0 57 26 57 64v35c0 35-24 60-57 60-32 0-56-25-56-60z" fill="#f0c29e"/>
-          <path d="M112 145c-8-34 0-64 23-82 20-15 49-16 70-3 19 12 28 34 25 57-20-2-36-14-46-29-10 20-34 34-69 41z" fill="#343a3d"/>
-          <path d="M114 121c-3-17 1-32 9-44M218 122c8-13 11-28 8-42" fill="none" stroke="#343a3d" stroke-width="12" stroke-linecap="round"/>
-          <path d="M143 131h11M187 131h11" stroke="#38434a" stroke-width="4" stroke-linecap="round"/>
-          <path d="M168 145l-4 18 9 2" fill="none" stroke="#c68e6d" stroke-width="3" stroke-linecap="round"/>
-          <path d="M158 177c9 7 20 7 29 0" fill="none" stroke="#a65c4d" stroke-width="3" stroke-linecap="round"/>
-          <path d="M128 226l38 30 39-30c14 7 23 19 28 35l-25 91h-84l-25-91c5-16 14-28 29-35z" fill="#6c8179"/>
-          <path d="M150 232l16 24 17-24-9 48h-17z" fill="#f4eee3"/>
-          <path d="M166 256l-8 10 9 42 9-42z" fill="#c35a3d"/>
-          <path d="M129 254c12 13 19 31 22 53M211 252c-10 13-16 30-19 49" fill="none" stroke="#9aafa5" stroke-width="4" stroke-linecap="round"/>
-          <path d="M94 295h110v78H94z" fill="#e1e9e5" stroke="#718983" stroke-width="3"/>
-          <path d="M106 310h70M106 322h54M106 334h62M106 346h42" stroke="#93a9a0" stroke-width="3" stroke-linecap="round"/>
-          <path d="M95 289c-1-7 4-12 10-12h87c7 0 12 5 12 12" fill="none" stroke="#c35a3d" stroke-width="6" stroke-linecap="round"/>
-          <path d="M79 281l-19-24c-4-5-3-11 2-15 5-4 11-2 15 3l22 27" fill="none" stroke="#c35a3d" stroke-width="7" stroke-linecap="round"/>
-          <path d="M244 300l33-35c5-5 12-4 16 1 4 5 3 11-2 16l-32 35" fill="none" stroke="#c35a3d" stroke-width="7" stroke-linecap="round"/>
-        </svg>
-        <div class="scene-content-wrap" tabindex="-1">
-          <div class="chapter-content scene-content">
-            <div class="section-heading">
-              <div><p class="eyebrow">03 — SELECTED WORK</p><h2>项目经历</h2></div>
-              <span>竞赛研究 / 空间实践</span>
+    </div>
+
+    <!-- ==================== 03 / PROJECTS ==================== -->
+    <section class="section split-section" id="projects" data-bg="243,236,230" data-section="projects">
+      <div class="container">
+        <div class="split-layout split-layout--art-left">
+          <aside class="split-visual">
+            <figure class="editorial-plate reveal">
+              <div class="plate-motion" data-parallax="0.15">
+                <div class="plate-frame" data-lightbox-src="./assets/illus-projects.png" data-lightbox-caption="PLATE 03 · 岭南碉楼与下沉庭院展陈空间模型 — 结合 BIM 轴测分解构想">
+                  <span class="plate-corner plate-corner--tl" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--tr" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--bl" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--br" aria-hidden="true"></span>
+                  <img
+                    class="plate-img"
+                    src="./assets/illus-projects.png"
+                    alt="融合岭南碉楼元素与现代阶梯庭院的木质建筑模型，配以展开的图纸卷轴和陶土色 BIM 轴测线框图"
+                    width="760"
+                    height="1018"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="plate-zoom-hint" aria-hidden="true">查看原图 ↗</span>
+                </div>
+                <figcaption class="plate-caption">
+                  <span>PLATE 03 / MAQUETTE &amp; BIM WIREFRAME</span>
+                  <span>展陈更新 · 城市商业改造 · BIM 模型建构</span>
+                </figcaption>
+              </div>
+            </figure>
+          </aside>
+
+          <div class="split-body">
+            <header class="section-heading reveal">
+              <div>
+                <p class="eyebrow">03 — SELECTED WORK</p>
+                <h2>项目经历</h2>
+              </div>
+              <span class="heading-meta">点击卡片查看项目概要 / CLICK FOR DETAILS</span>
+            </header>
+
+            <!-- Interactive Filter Bar -->
+            <div class="project-filters reveal" role="tablist" aria-label="按项目类型筛选">
+              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">全部项目 <span>06</span></button>
+              <button type="button" class="filter-btn" data-filter="built" role="tab" aria-selected="false">实际落地 <span>02</span></button>
+              <button type="button" class="filter-btn" data-filter="spatial" role="tab" aria-selected="false">空间与展陈竞赛 <span>02</span></button>
+              <button type="button" class="filter-btn" data-filter="bim" role="tab" aria-selected="false">BIM 建模竞赛 <span>02</span></button>
             </div>
-            <div class="project-grid">
-              <article class="project-card">
-                <span class="project-no">01 / EXHIBITION DESIGN</span>
+
+            <div class="project-grid" id="projectGrid">
+              <article class="project-card reveal" data-category="spatial" data-project-id="ncda" tabindex="0" role="button" aria-label="查看项目详情：第十三届 NCDA 未来设计师·全国高校数字艺术设计大赛">
+                <div class="project-top">
+                  <span class="project-no">01 / EXHIBITION DESIGN</span>
+                  <span class="project-badge project-badge--award">省赛二等奖</span>
+                </div>
                 <h3>第十三届 NCDA 未来设计师·全国高校数字艺术设计大赛</h3>
                 <p>以现代科技与互动展览呈现碉楼建筑风格、特色与使用功能，让观众轻松了解碉楼文化。</p>
-                <span class="project-result">省赛二等奖</span>
+                <div class="project-foot">
+                  <span class="project-tags">文化展陈 · 互动体验 · 空间叙事</span>
+                  <span class="project-more">详情 ↗</span>
+                </div>
               </article>
-              <article class="project-card">
-                <span class="project-no">02 / URBAN RENEWAL</span>
+
+              <article class="project-card reveal" style="--delay: .05s" data-category="spatial" data-project-id="icad" tabindex="0" role="button" aria-label="查看项目详情：第四届 ICAD 国际当代青年美术设计大赛">
+                <div class="project-top">
+                  <span class="project-no">02 / URBAN RENEWAL</span>
+                  <span class="project-badge project-badge--accent">银奖</span>
+                </div>
                 <h3>第四届 ICAD 国际当代青年美术设计大赛</h3>
-                <p>参与广州市从化区太平商业步行街优化改造设计。</p>
-                <span class="project-result">银奖</span>
+                <p>参与广州市从化区太平商业步行街优化改造设计，围绕街区商业活力与步行体验重塑公共界面。</p>
+                <div class="project-foot">
+                  <span class="project-tags">商业街改造 · 城市更新 · 公共空间</span>
+                  <span class="project-more">详情 ↗</span>
+                </div>
               </article>
-              <article class="project-card">
-                <span class="project-no">03 / BIM COMPETITION</span>
+
+              <article class="project-card reveal" style="--delay: .10s" data-category="bim" data-project-id="bim-master" tabindex="0" role="button" aria-label="查看项目详情：第六届 BIM 建模大师杯全国建筑信息模型大赛">
+                <div class="project-top">
+                  <span class="project-no">03 / BIM COMPETITION</span>
+                  <span class="project-badge project-badge--award">二等奖</span>
+                </div>
                 <h3>第六届“BIM 建模大师”杯全国建筑信息模型大赛</h3>
-                <p>围绕房建、轨道交通、市政与装配式等方向展开建模竞赛。</p>
-                <span class="project-result">二等奖</span>
+                <p>围绕房建、轨道交通、市政与装配式等方向展开建筑信息模型搭建与综合深化竞赛。</p>
+                <div class="project-foot">
+                  <span class="project-tags">Revit · 多专业建模 · 装配式</span>
+                  <span class="project-more">详情 ↗</span>
+                </div>
               </article>
-              <article class="project-card">
-                <span class="project-no">04 / ARCHITECTURAL MODELING</span>
+
+              <article class="project-card reveal" style="--delay: .15s" data-category="bim" data-project-id="villa-bim" tabindex="0" role="button" aria-label="查看项目详情：小别墅 BIM 建模大赛">
+                <div class="project-top">
+                  <span class="project-no">04 / ARCHITECTURAL MODELING</span>
+                  <span class="project-badge project-badge--accent">一等奖</span>
+                </div>
                 <h3>小别墅 BIM 建模大赛</h3>
-                <p>运用 Revit 根据项目平面图完成建筑信息模型搭建。</p>
-                <span class="project-result">一等奖</span>
+                <p>运用 Revit 根据项目平面图完成建筑信息模型搭建，精准还原结构、空间尺度与构件关系。</p>
+                <div class="project-foot">
+                  <span class="project-tags">Revit · 居住建筑 · 精准建模</span>
+                  <span class="project-more">详情 ↗</span>
+                </div>
               </article>
-              <article class="project-card">
-                <span class="project-no">05 / COMMERCIAL INTERIOR</span>
+
+              <article class="project-card reveal" style="--delay: .20s" data-category="built" data-project-id="furniture-showroom" tabindex="0" role="button" aria-label="查看项目详情：家具厂展厅与办公区设计">
+                <div class="project-top">
+                  <span class="project-no">05 / COMMERCIAL INTERIOR</span>
+                  <span class="project-badge project-badge--built">项目落地</span>
+                </div>
                 <h3>家具厂展厅与办公区设计</h3>
-                <p>根据甲方要求重新规划原始平面，完成空间建模与效果图渲染。</p>
-                <span class="project-result">项目落地</span>
+                <p>根据甲方要求重新规划原始平面布局，统筹产品陈列动线与办公功能分区，完成空间建模与效果图渲染。</p>
+                <div class="project-foot">
+                  <span class="project-tags">展厅设计 · 办公空间 · 建模渲染</span>
+                  <span class="project-more">详情 ↗</span>
+                </div>
               </article>
-              <article class="project-card">
-                <span class="project-no">06 / CAMPUS RENOVATION</span>
+
+              <article class="project-card reveal" style="--delay: .25s" data-category="built" data-project-id="campus-plaza" tabindex="0" role="button" aria-label="查看项目详情：校园教学楼架空层广场改造">
+                <div class="project-top">
+                  <span class="project-no">06 / CAMPUS RENOVATION</span>
+                  <span class="project-badge project-badge--built">项目落地</span>
+                </div>
                 <h3>校园教学楼架空层广场改造</h3>
-                <p>为校园公共空间翻新改造，建模还原现场并呈现设计效果。</p>
-                <span class="project-result">项目落地</span>
+                <p>针对校园教学楼架空层公共空间进行翻新改造，建模还原场地现状并呈现焕新后的空间设计效果。</p>
+                <div class="project-foot">
+                  <span class="project-tags">存量改造 · 校园公区 · 现状还原</span>
+                  <span class="project-more">详情 ↗</span>
+                </div>
               </article>
             </div>
           </div>
@@ -775,152 +593,264 @@
       </div>
     </section>
 
-    <section class="chapter scroll-scene" id="skills" data-title="以专业连接细节" data-subtitle="TOOLS · CERTIFICATIONS · LANGUAGES">
-      <div class="chapter-intro" aria-hidden="true">
-        <span class="intro-index">05 / CAPABILITIES</span>
-        <p class="intro-title">以专业连接细节</p>
-        <span class="intro-subtitle">TOOLS · CERTIFICATIONS · LANGUAGES</span>
-        <span class="intro-rule"></span>
+    <!-- ==================== BRIDGE 04 ==================== -->
+    <div class="chapter-bridge" aria-hidden="true" data-bridge>
+      <div class="container bridge-inner">
+        <span class="bridge-index">04 / CAPABILITIES &amp; CREDENTIALS</span>
+        <p class="bridge-quote">以专业连接细节</p>
+        <span class="bridge-sub">TOOLS · CRAFT · CREDENTIALS</span>
       </div>
-      <div class="scene-sticky">
-        <div class="scene-backdrop" aria-hidden="true">
-          <span class="scene-label">TOOLS · CRAFT · CREDENTIALS</span>
+    </div>
+
+    <!-- ==================== 04 / SKILLS ==================== -->
+    <section class="section split-section" id="skills" data-bg="237,239,242" data-section="skills">
+      <div class="container">
+        <div class="split-layout split-layout--art-right">
+          <div class="split-body">
+            <header class="section-heading reveal">
+              <div>
+                <p class="eyebrow">04 — CAPABILITIES</p>
+                <h2>技能与资质</h2>
+              </div>
+              <span class="heading-meta">全流程工具链 / 证书 / 语言</span>
+            </header>
+
+            <!-- Workflow-Structured Software Stack -->
+            <div class="skills-pipeline reveal" style="--delay: .06s">
+              <div class="pipeline-row">
+                <div class="pipeline-label">
+                  <span class="pipeline-idx">A</span>
+                  <div>
+                    <h3>施工图与 BIM 协同</h3>
+                    <small>CAD &amp; BIM MODELING</small>
+                  </div>
+                </div>
+                <div class="skill-pills">
+                  <span class="skill-pill skill-pill--core">AutoCAD</span>
+                  <span class="skill-pill skill-pill--core">Revit</span>
+                </div>
+              </div>
+
+              <div class="pipeline-row">
+                <div class="pipeline-label">
+                  <span class="pipeline-idx">B</span>
+                  <div>
+                    <h3>三维造型与空间方案</h3>
+                    <small>3D SPATIAL MODELING</small>
+                  </div>
+                </div>
+                <div class="skill-pills">
+                  <span class="skill-pill skill-pill--core">SketchUp</span>
+                  <span class="skill-pill skill-pill--core">3ds Max</span>
+                  <span class="skill-pill">酷家乐</span>
+                </div>
+              </div>
+
+              <div class="pipeline-row">
+                <div class="pipeline-label">
+                  <span class="pipeline-idx">C</span>
+                  <div>
+                    <h3>实时渲染与光影表现</h3>
+                    <small>VISUALIZATION &amp; RENDER</small>
+                  </div>
+                </div>
+                <div class="skill-pills">
+                  <span class="skill-pill skill-pill--core">D5 Render</span>
+                  <span class="skill-pill skill-pill--core">Enscape</span>
+                  <span class="skill-pill">Lumion</span>
+                </div>
+              </div>
+
+              <div class="pipeline-row">
+                <div class="pipeline-label">
+                  <span class="pipeline-idx">D</span>
+                  <div>
+                    <h3>平面后期与方案汇报</h3>
+                    <small>POST-PRODUCTION &amp; OFFICE</small>
+                  </div>
+                </div>
+                <div class="skill-pills">
+                  <span class="skill-pill">Photoshop</span>
+                  <span class="skill-pill">PowerPoint</span>
+                  <span class="skill-pill">Word</span>
+                  <span class="skill-pill">Excel</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Certifications & Languages -->
+            <div class="credentials-split reveal" style="--delay: .16s">
+              <article class="cred-card">
+                <h3 class="cred-title">专业资质证书 <span>CERTIFICATIONS</span></h3>
+                <ul class="cred-list">
+                  <li>
+                    <strong>BIM 一级证书</strong>
+                    <span>建筑信息模型专业建模能力认证</span>
+                  </li>
+                  <li>
+                    <strong>计算机一级证书</strong>
+                    <span>信息处理与综合办公技能认证</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article class="cred-card">
+                <h3 class="cred-title">语言与沟通能力 <span>LANGUAGES</span></h3>
+                <ul class="lang-list">
+                  <li>
+                    <div class="lang-head">
+                      <strong>粤语</strong>
+                      <span>精通 · 母语级</span>
+                    </div>
+                    <div class="lang-bar"><span style="--level: 98%"></span></div>
+                  </li>
+                  <li>
+                    <div class="lang-head">
+                      <strong>普通话</strong>
+                      <span>二级乙等</span>
+                    </div>
+                    <div class="lang-bar"><span style="--level: 90%"></span></div>
+                  </li>
+                  <li>
+                    <div class="lang-head">
+                      <strong>英语</strong>
+                      <span>IELTS 5.5</span>
+                    </div>
+                    <div class="lang-bar"><span style="--level: 68%"></span></div>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <aside class="split-visual">
+            <figure class="editorial-plate reveal">
+              <div class="plate-motion" data-parallax="0.16">
+                <div class="plate-frame" data-lightbox-src="./assets/illus-skills.png" data-lightbox-caption="PLATE 04 · 室内设计材质样板与几何建构 — 洞石、木格栅、长虹玻璃、陶砖与亚麻">
+                  <span class="plate-corner plate-corner--tl" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--tr" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--bl" aria-hidden="true"></span>
+                  <span class="plate-corner plate-corner--br" aria-hidden="true"></span>
+                  <img
+                    class="plate-img"
+                    src="./assets/illus-skills.png"
+                    alt="室内设计师材质样板手绘插画：洞石、木格栅、长虹玻璃、红陶砖、鼠尾草亚麻布、绘图笔与黄铜量角器"
+                    width="760"
+                    height="1018"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <span class="plate-zoom-hint" aria-hidden="true">查看原图 ↗</span>
+                </div>
+                <figcaption class="plate-caption">
+                  <span>PLATE 04 / MATERIAL &amp; CRAFT BOARD</span>
+                  <span>材质感知 · 软件表现 · 工程落地的精准协同</span>
+                </figcaption>
+              </div>
+            </figure>
+          </aside>
         </div>
-        <svg class="scene-character" viewBox="0 0 520 620" role="img" aria-label="手持设计工具、身旁陈列证书的卡通室内设计师">
-          <ellipse cx="227" cy="581" rx="101" ry="15" fill="#41483d" opacity=".12"/>
-          <circle cx="414" cy="168" r="73" fill="#eeeaf0" stroke="#cbc6d0" stroke-width="3"/>
-          <path d="M377 139h74v57h-74z" fill="#f8f5ee" stroke="#817a89" stroke-width="3"/>
-          <path d="M389 152h48M389 163h37M389 174h43" stroke="#aaa3b1" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="413" cy="184" r="7" fill="#c35a3d"/>
-          <path d="M401 192l-7 17 17-8 17 8-7-17" fill="#c35a3d"/>
-          <path d="M365 234h98M375 228v12M389 230v8M403 228v12M417 230v8M431 228v12M445 230v8M459 228v12" stroke="#8a8291" stroke-width="3" stroke-linecap="round"/>
-          <path d="M102 222l52-19 25 68-52 19z" fill="#f4eee3" stroke="#8b8172" stroke-width="3"/>
-          <path d="M112 231l33-12M118 245l33-12M124 259l33-12" stroke="#b6a995" stroke-width="3" stroke-linecap="round"/>
-          <path d="M133 514l-4 52c0 9 5 14 14 14h43c9 0 13-7 8-15l-25-48z" fill="#45505b"/>
-          <path d="M203 514l4 52c1 9 7 14 16 14h42c9 0 13-7 7-15l-32-49z" fill="#39444e"/>
-          <path d="M132 562l-5 13c-2 6 2 9 8 9h50c8 0 12-5 8-11l-8-11zM210 563l-2 13c-1 6 3 9 10 9h47c8 0 11-5 7-11l-9-11z" fill="#293139"/>
-          <path d="M138 362c-10 45-12 98-8 157 1 12 9 18 21 18h82c13 0 20-8 19-20l-8-165z" fill="#777483"/>
-          <path d="M153 375l-8 72 12 77M233 375l11 66-8 82" fill="none" stroke="#9692a0" stroke-width="3" opacity=".8"/>
-          <path d="M151 226c-23 4-36 21-42 45l-20 84c-3 13 4 24 17 27 12 3 21-4 25-16l24-67z" fill="#777483"/>
-          <path d="M232 227c24 4 38 21 44 46l18 68c4 13-3 24-16 28-12 3-21-3-25-15l-24-68z" fill="#6c6879"/>
-          <path d="M97 343c7-8 17-9 25-3l19 15c7 5 8 14 3 20-5 7-14 7-21 2l-21-11c-9-5-11-16-5-23zM276 340c-2-9 4-16 12-17 8-1 15 5 15 13l1 17 17 11c8 5 9 14 3 20-6 7-15 7-21 1l-22-17z" fill="#efc4a0"/>
-          <path d="M176 185h49v52c0 12-10 20-24 20-13 0-25-9-25-21z" fill="#efc4a0"/>
-          <path d="M143 130c0-39 23-64 57-64 34 0 57 27 57 65v36c0 35-25 60-57 60-33 0-57-25-57-60z" fill="#f1c49f"/>
-          <path d="M139 145c-7-36 1-66 24-84 20-15 51-16 72-2 20 13 27 35 24 59-18-2-33-13-43-29-12 21-38 34-74 40z" fill="#393940"/>
-          <path d="M143 124c-2-17 2-34 11-47M247 126c8-13 10-29 7-43" fill="none" stroke="#393940" stroke-width="13" stroke-linecap="round"/>
-          <path d="M166 132h11M218 132h11" stroke="#41414a" stroke-width="4" stroke-linecap="round"/>
-          <path d="M193 148l-4 18 9 2" fill="none" stroke="#c68e6d" stroke-width="3" stroke-linecap="round"/>
-          <path d="M184 181c10 7 20 7 30 0" fill="none" stroke="#a65c4d" stroke-width="3" stroke-linecap="round"/>
-          <path d="M162 221l37 31 39-31c14 7 23 19 27 35l-25 94h-82l-25-94c5-16 14-28 29-35z" fill="#85818f"/>
-          <path d="M182 225l17 27 17-27-8 49h-18z" fill="#f4eee3"/>
-          <path d="M199 251l-8 10 8 45 9-45z" fill="#c35a3d"/>
-          <path d="M171 251v80M226 251v80" fill="none" stroke="#a6a2ae" stroke-width="4" stroke-linecap="round"/>
-          <path d="M183 315h113v83H183z" fill="#dce4e1" stroke="#667e78" stroke-width="4"/>
-          <path d="M196 330h85M196 344h63M196 359h76M196 374h48" stroke="#8ba19a" stroke-width="3" stroke-linecap="round"/>
-          <path d="M184 311c0-7 5-12 12-12h87c7 0 12 5 12 12" fill="none" stroke="#c35a3d" stroke-width="6" stroke-linecap="round"/>
-          <path d="M91 320l-10-47c-2-8 2-14 9-15 7-1 12 3 14 10l10 46" fill="none" stroke="#c35a3d" stroke-width="6" stroke-linecap="round"/>
-          <path d="M288 332l35-39c5-5 12-5 17 0 4 5 3 12-2 17l-39 43" fill="none" stroke="#c35a3d" stroke-width="7" stroke-linecap="round"/>
-        </svg>
-        <div class="scene-content-wrap" tabindex="-1">
-          <div class="chapter-content scene-content">
-            <div class="section-heading">
-              <div><p class="eyebrow">04 — CAPABILITIES</p><h2>技能与资质</h2></div>
-              <span>工具 / 语言 / 证书</span>
+      </div>
+    </section>
+
+    <!-- ==================== 05 / CONTACT & COLOPHON ==================== -->
+    <section class="section contact-section" id="contact" data-bg="245,242,235" data-section="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <p class="eyebrow">05 — GET IN TOUCH</p>
+            <h2 class="contact-title">期待与您共同打造<br>下一个值得停留的空间</h2>
+            <p class="contact-note">
+              目前正在寻求<strong>室内设计师 / 商业空间设计师</strong>相关工作及项目合作机会。如需获取完整高清作品集 PDF、施工图样例或安排面试交流，欢迎随时通过邮件联系。
+            </p>
+          </div>
+
+          <div class="contact-panel">
+            <div class="email-box">
+              <span class="email-label">DIRECT EMAIL</span>
+              <a class="email-address" href="mailto:jianhaozhou930@gmail.com">jianhaozhou930@gmail.com</a>
             </div>
-            <div class="skills-layout">
-              <article class="skill-group">
-                <h3>设计工具</h3>
-                <div class="skill-cloud">
-                  <span class="tag">AutoCAD</span><span class="tag">SketchUp</span><span class="tag">Enscape</span>
-                  <span class="tag">D5 Render</span><span class="tag">3ds Max</span><span class="tag">Revit</span>
-                  <span class="tag">Lumion</span><span class="tag">酷家乐</span><span class="tag">Photoshop</span>
-                  <span class="tag">PowerPoint</span><span class="tag">Word</span><span class="tag">Excel</span>
-                </div>
-              </article>
-              <article class="skill-group">
-                <h3>证书与语言</h3>
-                <div class="skill-cloud">
-                  <span class="tag">BIM 一级证书</span><span class="tag">计算机一级证书</span>
-                  <span class="tag">IELTS 5.5</span><span class="tag">普通话二级乙等</span><span class="tag">精通粤语</span>
-                </div>
-              </article>
-            </div>
-            <div class="closing">
-              <span>周健豪 · 室内设计师</span>
-              <a class="contact-link" href="mailto:jianhaozhou930@gmail.com">jianhaozhou930@gmail.com ↗</a>
+            <div class="contact-buttons">
+              <a class="btn-primary" href="mailto:jianhaozhou930@gmail.com?subject=%E9%9D%A2%E8%AF%95%E9%82%80%E7%BA%A6%20-%20%E5%91%A8%E5%81%A5%E8%B1%AA%EF%BC%88%E5%AE%A4%E5%86%85%E8%AE%BE%E8%AE%A1%E5%B8%88%EF%BC%89">
+                <span>直接发送邮件</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+              </a>
+              <button type="button" class="btn-outline" data-copy-email="jianhaozhou930@gmail.com">
+                <span>一键复制邮箱</span>
+              </button>
+              <button type="button" class="btn-outline" data-print-cv>
+                <span>导出 / 打印 PDF 简历</span>
+              </button>
             </div>
           </div>
         </div>
+
+        <footer class="colophon">
+          <div class="colophon-left">
+            <strong>周健豪</strong>
+            <span>室内设计师 · 商业空间与全案设计</span>
+          </div>
+          <div class="colophon-right">
+            <span>香港岭南大学 ATB 硕士在读 · 广州软件学院环境设计学士</span>
+            <a class="back-top" href="#home">返回顶部 ↑</a>
+          </div>
+        </footer>
       </div>
     </section>
   </main>
 
-  <script>
-    (function () {
-      var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter"));
-      var scrollScenes = Array.prototype.slice.call(document.querySelectorAll(".scroll-scene"));
-      var progressBar = document.querySelector(".progress-bar");
-      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var timers = new WeakMap();
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow" id="modalEyebrow">01 / EXHIBITION DESIGN</span>
+          <span class="modal-badge" id="modalBadge">省赛二等奖</span>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="关闭项目详情">✕</button>
+      </div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-summary" id="modalSummary"></p>
 
-      function playIntro(chapter) {
-        if (chapter.classList.contains("is-revealed") || timers.has(chapter)) return;
-        chapter.classList.add("is-playing");
-        if (reducedMotion) {
-          chapter.classList.add("is-revealed");
-          return;
-        }
-        var timer = window.setTimeout(function () {
-          chapter.classList.add("is-revealed");
-          timers.delete(chapter);
-        }, 1450);
-        timers.set(chapter, timer);
-      }
+      <div class="modal-grid">
+        <div class="modal-block">
+          <h4>项目定位与设计要点</h4>
+          <ul class="modal-points" id="modalPoints"></ul>
+        </div>
+        <div class="modal-block">
+          <h4>核心方法与软件应用</h4>
+          <div class="modal-tools" id="modalTools"></div>
+          <div class="modal-outcome-box">
+            <span>项目成果</span>
+            <strong id="modalOutcome"></strong>
+          </div>
+        </div>
+      </div>
 
-      if ("IntersectionObserver" in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) playIntro(entry.target);
-          });
-        }, { threshold: 0.25 });
-        chapters.forEach(function (chapter) { observer.observe(chapter); });
-      } else {
-        chapters.forEach(playIntro);
-      }
+      <div class="modal-foot">
+        <div class="modal-nav-btns">
+          <button type="button" class="btn-ghost" id="modalPrev">← 上一个项目</button>
+          <button type="button" class="btn-ghost" id="modalNext">下一个项目 →</button>
+        </div>
+        <a class="modal-portfolio-link" href="mailto:jianhaozhou930@gmail.com?subject=%E7%B4%A2%E5%8F%96%E5%AE%8C%E6%95%B4%E4%BD%9C%E5%93%81%E9%9B%86%20-%20%E5%91%A8%E5%81%A5%E8%B1%AA">
+          邮件索取完整图纸与作品集 ↗
+        </a>
+      </div>
+    </div>
+  </div>
 
-      function updateSceneMotion(scene) {
-        var range = scene.offsetHeight - window.innerHeight;
-        var progress = range > 0
-          ? Math.max(0, Math.min(1, (window.scrollY - scene.offsetTop) / range))
-          : 1;
-        var eased = progress * progress * (3 - 2 * progress);
-        var compact = reducedMotion ? 1 : eased;
-        var opacity = reducedMotion ? 1 : Math.max(0, Math.min(1, (progress - .68) / .3));
-        var mobile = window.matchMedia("(max-width: 700px)").matches;
+  <!-- Illustration Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightboxModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="插画高清预览">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭预览">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
 
-        scene.style.setProperty("--figure-scale", (1.04 - compact * .68).toFixed(3));
-        scene.style.setProperty("--figure-x", mobile ? "0px" : (-window.innerWidth * .4 * compact).toFixed(1) + "px");
-        scene.style.setProperty("--figure-y", mobile ? (-window.innerHeight * .34 * compact).toFixed(1) + "px" : "0px");
-        scene.style.setProperty("--backdrop-opacity", reducedMotion ? "0" : (1 - eased).toFixed(3));
-        scene.style.setProperty("--content-opacity", opacity.toFixed(3));
-        scene.style.setProperty("--content-offset", ((1 - opacity) * 22).toFixed(1) + "px");
-        scene.style.setProperty("--content-pointer-events", opacity >= .95 ? "auto" : "none");
-        var contentWrap = scene.querySelector(".scene-content-wrap");
-        if (contentWrap) {
-          contentWrap.tabIndex = opacity >= .95 && contentWrap.scrollHeight > contentWrap.clientHeight ? 0 : -1;
-        }
-      }
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-      function updateProgress() {
-        var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        var progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
-        progressBar.style.height = progress + "%";
-        scrollScenes.forEach(updateSceneMotion);
-      }
-      window.addEventListener("scroll", updateProgress, { passive: true });
-      window.addEventListener("resize", updateProgress);
-      updateProgress();
-    }());
-  </script>
+  <script src="./main.js" defer></script>
 </body>
 </html>
