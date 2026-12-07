@@ -4,12 +4,68 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     Project Data (Strictly Grounded in Resume Facts)
+     Project Data (Ordered 01 -> 06 Matching Pyramid Bento Hierarchy)
      ------------------------------------------------------------------------ */
   var PROJECTS = [
     {
+      id: "furniture-showroom",
+      eyebrow: "01 / COMMERCIAL SHOWROOM & OFFICE",
+      badge: "真实项目落地",
+      title: "家具厂展厅与办公区改造设计",
+      summary: "承接真实甲方商业室内空间委托，在原始场地框架内重新规划展厅陈列区与日常办公区功能布局，完成空间三维建模与效果图渲染并实现项目落地。",
+      points: [
+        "充分理解甲方展示产品线与日常办公接待需求，重构原始平面动线与分区比例。",
+        "兼顾家具展品的陈列视觉焦点与办公区高效实用性，优化灯光层次与材质搭配。",
+        "通过三维建模与高保真效果图渲染清晰传递设计意图，顺利推进施工落地。"
+      ],
+      tools: ["AutoCAD", "SketchUp", "3ds Max", "D5 Render / Enscape", "商业落地"],
+      outcome: "甲方认可并完成商业项目落地"
+    },
+    {
+      id: "villa-bim",
+      eyebrow: "02 / ARCHITECTURAL BIM",
+      badge: "★ 一等奖",
+      title: "小别墅 BIM 建模大赛",
+      summary: "运用 Revit 根据项目原始平面图完整搭建小别墅建筑信息模型，在体块关系、空间标高、门窗构件及图纸一致性方面斩获一等奖。",
+      points: [
+        "准确识读建筑平面图与立剖面关系，高效构建完整的小别墅 Revit 信息模型。",
+        "细致把控建筑内外空间尺度、楼梯与屋面节点构造，确保模型几何严谨无冲突。",
+        "输出规范视图与清晰的空间表达，以高完成度与精度获评竞赛一等奖。"
+      ],
+      tools: ["Revit", "AutoCAD", "建筑信息模型", "节点深化"],
+      outcome: "小别墅 BIM 建模大赛 一等奖"
+    },
+    {
+      id: "icad",
+      eyebrow: "03 / URBAN COMMERCIAL STREET",
+      badge: "★ 国际赛银奖",
+      title: "第四届 ICAD 国际当代青年美术设计大赛",
+      summary: "参与广州市从化区太平商业步行街优化改造设计，立足既有街区风貌与商业运营需求，系统提升步行尺度的空间活力与视觉识别度。",
+      points: [
+        "基于从化太平商业步行街现状调研，梳理人行动线、节点滞留空间与沿街商业界面问题。",
+        "通过节点微更新与公共设施优化，改善街区步行舒适度与夜间商业氛围。",
+        "平衡在地文化延续与现代商业消费体验，打造更具吸引力的社区商业步行街。"
+      ],
+      tools: ["城市更新", "商业步行街改造", "AutoCAD", "SketchUp", "Enscape / Lumion"],
+      outcome: "第四届 ICAD 国际当代青年美术设计大赛 银奖"
+    },
+    {
+      id: "campus-plaza",
+      eyebrow: "04 / PUBLIC SPACE RENOVATION",
+      badge: "真实项目落地",
+      title: "校园教学楼架空层广场改造",
+      summary: "针对校园教学楼架空层存量公共空间实施翻新改造，以精准建模还原场地现状为基础，重新激活师生交流、休憩与活动复合功能并实现落地。",
+      points: [
+        "结合现场实测精准建模还原教学楼架空层柱网结构与周边广场现状。",
+        "围绕师生课余通行、交流研讨与遮阴休憩需求，优化空间功能布局与视觉氛围。",
+        "输出直观的改造前后效果呈现，助力方案评审通过并顺利完成项目落地。"
+      ],
+      tools: ["现状建模还原", "存量空间改造", "SketchUp", "Enscape / Lumion", "Photoshop"],
+      outcome: "校园公共空间改造项目落地"
+    },
+    {
       id: "ncda",
-      eyebrow: "01 / EXHIBITION DESIGN",
+      eyebrow: "05 / CULTURAL EXHIBITION",
       badge: "省赛二等奖",
       title: "第十三届 NCDA 未来设计师·全国高校数字艺术设计大赛",
       summary: "围绕岭南碉楼文化遗产展开数字互动展陈空间设计，将传统建筑风格、防御结构特征与历史使用功能转化为当代观众可感知的沉浸式展览体验。",
@@ -22,23 +78,9 @@
       outcome: "第十三届 NCDA 省赛二等奖"
     },
     {
-      id: "icad",
-      eyebrow: "02 / URBAN RENEWAL",
-      badge: "银奖",
-      title: "第四届 ICAD 国际当代青年美术设计大赛",
-      summary: "参与广州市从化区太平商业步行街优化改造设计，立足既有街区风貌与商业运营需求，系统提升步行尺度的空间活力与视觉识别度。",
-      points: [
-        "基于从化太平商业步行街现状调研，梳理人行动线、节点滞留空间与沿街商业界面问题。",
-        "通过节点微更新与公共设施优化，改善街区步行舒适度与夜间商业氛围。",
-        "平衡在地文化延续与现代商业消费体验，打造更具吸引力的社区商业步行街。"
-      ],
-      tools: ["城市更新", "商业步行街改造", "AutoCAD", "SketchUp", "Enscape / Lumion"],
-      outcome: "第四届 ICAD 国际当代青年美术设计大赛 银奖"
-    },
-    {
       id: "bim-master",
-      eyebrow: "03 / BIM COMPETITION",
-      badge: "二等奖",
+      eyebrow: "06 / MULTI-DISCIPLINE BIM",
+      badge: "全国二等奖",
       title: "第六届“BIM 建模大师”杯全国建筑信息模型大赛",
       summary: "围绕房建、轨道交通、市政与装配式等多元工程方向开展建筑信息模型竞赛，全面锻炼高精度的多专业构件搭建与信息协同能力。",
       points: [
@@ -48,48 +90,6 @@
       ],
       tools: ["Revit", "AutoCAD", "BIM 建模规范", "装配式与房建协同"],
       outcome: "第六届“BIM 建模大师”杯全国大赛 二等奖"
-    },
-    {
-      id: "villa-bim",
-      eyebrow: "04 / ARCHITECTURAL MODELING",
-      badge: "一等奖",
-      title: "小别墅 BIM 建模大赛",
-      summary: "运用 Revit 根据项目原始平面图完整搭建小别墅建筑信息模型，在体块关系、空间标高、门窗构件及图纸一致性方面斩获一等奖。",
-      points: [
-        "准确识读建筑平面图与立剖面关系，高效构建完整的小别墅 Revit 信息模型。",
-        "细致把控建筑内外空间尺度、楼梯与屋面节点构造，确保模型几何严谨无冲突。",
-        "输出规范视图与清晰的空间表达，以高完成度与精度获评竞赛一等奖。"
-      ],
-      tools: ["Revit", "AutoCAD", "建筑信息模型", "节点深化"],
-      outcome: "小别墅 BIM 建模大赛 一等奖"
-    },
-    {
-      id: "furniture-showroom",
-      eyebrow: "05 / COMMERCIAL INTERIOR",
-      badge: "项目落地",
-      title: "家具厂展厅与办公区设计",
-      summary: "承接真实甲方商业室内空间委托，在原始场地框架内重新规划展厅陈列区与日常办公区功能布局，完成空间三维建模与效果图渲染并实现项目落地。",
-      points: [
-        "充分理解甲方展示产品线与日常办公接待需求，重构原始平面动线与分区比例。",
-        "兼顾家具展品的陈列视觉焦点与办公区高效实用性，优化灯光层次与材质搭配。",
-        "通过三维建模与高保真效果图渲染清晰传递设计意图，顺利推进施工落地。"
-      ],
-      tools: ["AutoCAD", "SketchUp", "3ds Max", "D5 Render / Enscape", "商业落地"],
-      outcome: "甲方认可并完成商业项目落地"
-    },
-    {
-      id: "campus-plaza",
-      eyebrow: "06 / CAMPUS RENOVATION",
-      badge: "项目落地",
-      title: "校园教学楼架空层广场改造",
-      summary: "针对校园教学楼架空层存量公共空间实施翻新改造，以精准建模还原场地现状为基础，重新激活师生交流、休憩与活动复合功能并实现落地。",
-      points: [
-        "结合现场实测精准建模还原教学楼架空层柱网结构与周边广场现状。",
-        "围绕师生课余通行、交流研讨与遮阴休憩需求，优化空间功能布局与视觉氛围。",
-        "输出直观的改造前后效果呈现，助力方案评审通过并顺利完成项目落地。"
-      ],
-      tools: ["现状建模还原", "存量空间改造", "SketchUp", "Enscape / Lumion", "Photoshop"],
-      outcome: "校园公共空间改造项目落地"
     }
   ];
 
@@ -97,153 +97,289 @@
      DOM References
      ------------------------------------------------------------------------ */
   var root = document.documentElement;
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
   var topbar = document.getElementById("topbar");
   var progressBar = document.getElementById("progressBar");
+  var paletteNameEl = document.getElementById("paletteName");
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".main-nav a"));
   var navIndicator = document.getElementById("navIndicator");
   var railDots = Array.prototype.slice.call(document.querySelectorAll(".rail-dot"));
   var sections = Array.prototype.slice.call(document.querySelectorAll("[data-section]"));
-  var parallaxEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
-  var bridges = Array.prototype.slice.call(document.querySelectorAll("[data-bridge]"));
-  var glowOne = document.querySelector(".ambient-glow--one");
-  var glowTwo = document.querySelector(".ambient-glow--two");
+  var dockSectionEls = Array.prototype.slice.call(document.querySelectorAll("[data-dock-section]"));
   var toastEl = document.getElementById("toast");
 
+  function smootherstep(t) {
+    var c = Math.max(0, Math.min(1, t));
+    return c * c * c * (c * (c * 6 - 15) + 10);
+  }
+
   /* ------------------------------------------------------------------------
-     1. Smooth Scroll Engine: Continuous Background Tone + Parallax + Progress
+     1. Scroll-Dock Engine: Fullscreen Animated Character -> Smoothly Shrinks to Left
      ------------------------------------------------------------------------ */
-  var sectionColors = sections.map(function (sec) {
-    var parts = (sec.getAttribute("data-bg") || "246,243,236").split(",").map(Number);
-    return { el: sec, rgb: parts };
+  var dockItems = dockSectionEls.map(function (sec) {
+    return {
+      sec: sec,
+      track: sec.querySelector(".module-left-track"),
+      leftEl: sec.querySelector(".module-left"),
+      slot: sec.querySelector(".dock-slot"),
+      skipBtn: sec.querySelector("[data-dock-skip]"),
+      counters: Array.prototype.slice.call(sec.querySelectorAll("[data-count]")),
+      startScrollY: 0,
+      runwayPx: 500,
+      fullDx: 0,
+      fullDy: 0,
+      dockScale: 0.43,
+      curP: reducedMotion ? 1 : 0,
+      tgtP: reducedMotion ? 1 : 0,
+      initialized: false
+    };
   });
 
-  var currentBg = sectionColors.length ? sectionColors[0].rgb.slice() : [246, 243, 236];
-  var targetBg = currentBg.slice();
-  var currentProgress = 0;
-  var targetProgress = 0;
-  var smoothScrollY = window.scrollY;
-  var targetScrollY = window.scrollY;
-  var rafId = null;
+  function rebuildDockMetrics() {
+    var vw = window.innerWidth || 1280;
+    var vh = window.innerHeight || 800;
+    var isMobile = vw <= 680;
+    var isTablet = vw > 680 && vw <= 980;
+    var stickyTop = isMobile ? 66 : 84;
+    var runwayPx = Math.max(260, vh * (isMobile ? 0.56 : 0.70));
 
-  function computeTargetColor() {
-    if (!sectionColors.length) return;
-    var anchorY = window.scrollY + window.innerHeight * 0.45;
-    var centers = sectionColors.map(function (item) {
-      return item.el.offsetTop + Math.min(item.el.offsetHeight * 0.35, window.innerHeight * 0.5);
-    });
-
-    if (anchorY <= centers[0]) {
-      targetBg = sectionColors[0].rgb.slice();
-      return;
+    // Fullscreen high-res character width (always <= 700px native PNG width -> zero blur!)
+    var actorFullW;
+    var targetCx;
+    var targetCy;
+    if (isMobile) {
+      actorFullW = Math.min(vh * 0.37, vw * 0.72, 290);
+      targetCx = vw * 0.50;
+      targetCy = vh * 0.39;
+    } else if (isTablet) {
+      actorFullW = Math.min(vh * 0.50, vw * 0.42, 400);
+      targetCx = vw * 0.36;
+      targetCy = vh * 0.51;
+    } else {
+      actorFullW = Math.min(vh * 0.56, vw * 0.38, 490);
+      targetCx = vw * 0.37;
+      targetCy = vh * 0.52;
     }
-    var lastIdx = centers.length - 1;
-    if (anchorY >= centers[lastIdx]) {
-      targetBg = sectionColors[lastIdx].rgb.slice();
-      return;
-    }
 
-    for (var i = 0; i < lastIdx; i++) {
-      if (anchorY >= centers[i] && anchorY <= centers[i + 1]) {
-        var span = Math.max(1, centers[i + 1] - centers[i]);
-        var t = (anchorY - centers[i]) / span;
-        // Smoothstep curve for buttery color transitions between chapters
-        var s = t * t * (3 - 2 * t);
-        var a = sectionColors[i].rgb;
-        var b = sectionColors[i + 1].rgb;
-        targetBg = [
-          a[0] + (b[0] - a[0]) * s,
-          a[1] + (b[1] - a[1]) * s,
-          a[2] + (b[2] - a[2]) * s
-        ];
-        return;
+    dockItems.forEach(function (item) {
+      if (!item.track || !item.leftEl || !item.slot) return;
+
+      var trackRect = item.track.getBoundingClientRect();
+      var leftRect = item.leftEl.getBoundingClientRect();
+      var slotRect = item.slot.getBoundingClientRect();
+
+      var trackTopDocY = trackRect.top + window.scrollY;
+      item.startScrollY = Math.max(0, trackTopDocY - stickyTop);
+      item.runwayPx = runwayPx;
+
+      // Slot's fixed local center relative to .module-left (immune to scroll & transform!)
+      var localSlotCx = (slotRect.left - leftRect.left) + slotRect.width * 0.5;
+      var localSlotCy = (slotRect.top - leftRect.top) + slotRect.height * 0.5;
+
+      var dockedViewportCx = leftRect.left + localSlotCx;
+      var dockedViewportCy = stickyTop + localSlotCy;
+
+      item.fullDx = targetCx - dockedViewportCx;
+      item.fullDy = targetCy - dockedViewportCy;
+      item.dockScale = slotRect.width > 0 ? (slotRect.width / actorFullW) : 0.43;
+
+      item.sec.style.setProperty("--actor-full-w", actorFullW.toFixed(1) + "px");
+      item.sec.style.setProperty("--left-col-x", leftRect.left.toFixed(1) + "px");
+
+      // Sync target progress immediately
+      var raw = reducedMotion
+        ? 1
+        : Math.max(0, Math.min(1, (window.scrollY - item.startScrollY) / item.runwayPx));
+      item.tgtP = raw;
+      if (!item.initialized || reducedMotion) {
+        item.curP = raw;
+        item.initialized = true;
       }
+      applyDockVars(item, item.curP);
+    });
+  }
+
+  function applyDockVars(item, p) {
+    var clamped = Math.max(0, Math.min(1, p));
+    var e = smootherstep(clamped);
+
+    var dx = (1 - e) * item.fullDx;
+    var dy = (1 - e) * item.fullDy;
+    var sc = 1 + e * (item.dockScale - 1);
+
+    var stageOp = Math.max(0, Math.min(1, 1 - clamped / 0.46));
+    var stageY = -(1 - stageOp) * 24;
+    var chromeOp = Math.max(0, Math.min(1, (clamped - 0.62) / 0.38));
+    var rightOp = Math.max(0, Math.min(1, (clamped - 0.22) / 0.56));
+    var rightY = (1 - rightOp) * 26;
+
+    item.sec.style.setProperty("--actor-dx", dx.toFixed(2) + "px");
+    item.sec.style.setProperty("--actor-dy", dy.toFixed(2) + "px");
+    item.sec.style.setProperty("--actor-scale", sc.toFixed(4));
+    item.sec.style.setProperty("--dock-stage-opacity", stageOp.toFixed(3));
+    item.sec.style.setProperty("--dock-stage-y", stageY.toFixed(1) + "px");
+    item.sec.style.setProperty("--dock-chrome", chromeOp.toFixed(3));
+    item.sec.style.setProperty("--right-opacity", rightOp.toFixed(3));
+    item.sec.style.setProperty("--right-y", rightY.toFixed(1) + "px");
+    item.sec.classList.toggle("is-stage-active", clamped < 0.35);
+
+    if (clamped >= 0.42 && item.counters.length) {
+      item.counters.forEach(animateCounter);
     }
   }
 
-  function updateParallaxAndBridges() {
-    if (reducedMotion) return;
-    var vh = window.innerHeight || 1;
-    var isDesktop = window.innerWidth > 960;
-    var scrollLag = targetScrollY - smoothScrollY;
+  // Click fullscreen "继续下滑 · 查看详情 ↓" pill to smoothly glide into docked view
+  dockItems.forEach(function (item) {
+    if (!item.skipBtn) return;
+    item.skipBtn.addEventListener("click", function () {
+      var targetY = item.startScrollY + item.runwayPx + 6;
+      window.scrollTo({
+        top: targetY,
+        behavior: reducedMotion ? "auto" : "smooth"
+      });
+    });
+  });
 
-    parallaxEls.forEach(function (el) {
-      if (!isDesktop) {
-        el.style.transform = "";
-        return;
+  /* ------------------------------------------------------------------------
+     2. Two-Plateau 3-Stop Living Background Color Engine
+     ------------------------------------------------------------------------ */
+  var colorStops = [];
+
+  function rebuildColorAnchors() {
+    var vh = window.innerHeight || 800;
+    colorStops = [];
+    sections.forEach(function (sec) {
+      var rgb = (sec.getAttribute("data-bg") || "248,236,220").split(",").map(Number);
+      var top = sec.offsetTop;
+      var h = sec.offsetHeight;
+      var enterY = top + Math.min(h * 0.18, vh * 0.24);
+      var exitY = top + Math.max(h * 0.22, h - vh * 0.32);
+      colorStops.push({ y: enterY, rgb: rgb });
+      if (exitY > enterY + 40) {
+        colorStops.push({ y: exitY, rgb: rgb });
       }
-      var rect = el.getBoundingClientRect();
-      var visualTop = rect.top + scrollLag;
-      var centerOffset = (visualTop + rect.height * 0.5 - vh * 0.5) / vh;
-      var clamped = Math.max(-1, Math.min(1, centerOffset));
-      var strength = parseFloat(el.getAttribute("data-parallax")) || 0.14;
-      var shiftY = clamped * -28 * (strength / 0.15);
-      var scale = 1 - Math.abs(clamped) * 0.022;
-      el.style.transform = "translate3d(0, " + shiftY.toFixed(2) + "px, 0) scale(" + scale.toFixed(4) + ")";
     });
+  }
 
-    bridges.forEach(function (bridge) {
-      var quote = bridge.querySelector(".bridge-quote");
-      if (!quote) return;
-      var rect = bridge.getBoundingClientRect();
-      var visualTop = rect.top + scrollLag;
-      var norm = (visualTop + rect.height * 0.5 - vh * 0.5) / (vh * 0.65);
-      var clamped = Math.max(-1, Math.min(1, norm));
-      var opacity = Math.max(0.32, 1 - Math.abs(clamped) * 0.64);
-      var tx = clamped * 14;
-      quote.style.opacity = opacity.toFixed(3);
-      quote.style.transform = "translate3d(" + tx.toFixed(1) + "px, 0, 0)";
-    });
+  rebuildColorAnchors();
 
-    if (glowOne && glowTwo) {
-      glowOne.style.transform = "translate3d(" + (-currentProgress * 60).toFixed(1) + "px, " + (currentProgress * 90).toFixed(1) + "px, 0)";
-      glowTwo.style.transform = "translate3d(" + (currentProgress * 70).toFixed(1) + "px, " + (-currentProgress * 70).toFixed(1) + "px, 0)";
+  var initialRgb = colorStops.length ? colorStops[0].rgb.slice() : [248, 236, 220];
+  var curTop = initialRgb.slice();
+  var curMid = initialRgb.slice();
+  var curBot = initialRgb.slice();
+  var tgtTop = initialRgb.slice();
+  var tgtMid = initialRgb.slice();
+  var tgtBot = initialRgb.slice();
+
+  var currentProgress = 0;
+  var targetProgress = 0;
+  var rafId = null;
+
+  function sampleColorAtDocY(docY) {
+    if (!colorStops.length) return [248, 236, 220];
+    if (docY <= colorStops[0].y) return colorStops[0].rgb.slice();
+    var last = colorStops.length - 1;
+    if (docY >= colorStops[last].y) return colorStops[last].rgb.slice();
+    for (var i = 0; i < last; i++) {
+      var a = colorStops[i];
+      var b = colorStops[i + 1];
+      if (docY >= a.y && docY <= b.y) {
+        var span = Math.max(1, b.y - a.y);
+        var s = smootherstep((docY - a.y) / span);
+        return [
+          a.rgb[0] + (b.rgb[0] - a.rgb[0]) * s,
+          a.rgb[1] + (b.rgb[1] - a.rgb[1]) * s,
+          a.rgb[2] + (b.rgb[2] - a.rgb[2]) * s
+        ];
+      }
     }
+    return colorStops[last].rgb.slice();
+  }
+
+  function computeTargetViewportColors() {
+    var sy = window.scrollY;
+    var vh = window.innerHeight || 800;
+    tgtTop = sampleColorAtDocY(sy + vh * 0.15);
+    tgtMid = sampleColorAtDocY(sy + vh * 0.50);
+    tgtBot = sampleColorAtDocY(sy + vh * 0.85);
+  }
+
+  function formatRgbTriplet(arr) {
+    return Math.round(arr[0]) + ", " + Math.round(arr[1]) + ", " + Math.round(arr[2]);
+  }
+
+  function rgbToHex(arr) {
+    function hex(n) {
+      var s = Math.max(0, Math.min(255, Math.round(n))).toString(16);
+      return s.length < 2 ? "0" + s : s;
+    }
+    return "#" + hex(arr[0]) + hex(arr[1]) + hex(arr[2]);
   }
 
   function tick() {
-    var lerp = reducedMotion ? 1 : 0.11;
+    var colorLerp = reducedMotion ? 1 : 0.085;
+    var dockLerp = reducedMotion ? 1 : 0.16;
     var diff = 0;
 
     for (var i = 0; i < 3; i++) {
-      var d = targetBg[i] - currentBg[i];
-      currentBg[i] += d * lerp;
-      diff += Math.abs(d);
+      var dt = tgtTop[i] - curTop[i];
+      var dm = tgtMid[i] - curMid[i];
+      var db = tgtBot[i] - curBot[i];
+      curTop[i] += dt * colorLerp;
+      curMid[i] += dm * colorLerp;
+      curBot[i] += db * colorLerp;
+      diff += Math.abs(dt) + Math.abs(dm) + Math.abs(db);
     }
 
     var pDiff = targetProgress - currentProgress;
     currentProgress += pDiff * (reducedMotion ? 1 : 0.16);
     diff += Math.abs(pDiff) * 100;
 
-    var sDiff = targetScrollY - smoothScrollY;
-    smoothScrollY += sDiff * (reducedMotion ? 1 : 0.15);
-    diff += Math.abs(sDiff) * 0.25;
+    dockItems.forEach(function (item) {
+      var dp = item.tgtP - item.curP;
+      if (Math.abs(dp) > 0.0004) {
+        item.curP += dp * dockLerp;
+        applyDockVars(item, item.curP);
+        diff += Math.abs(dp) * 140;
+      } else if (item.curP !== item.tgtP) {
+        item.curP = item.tgtP;
+        applyDockVars(item, item.curP);
+      }
+    });
 
-    root.style.setProperty("--bg-r", Math.round(currentBg[0]));
-    root.style.setProperty("--bg-g", Math.round(currentBg[1]));
-    root.style.setProperty("--bg-b", Math.round(currentBg[2]));
+    root.style.setProperty("--bg-top", formatRgbTriplet(curTop));
+    root.style.setProperty("--bg-mid", formatRgbTriplet(curMid));
+    root.style.setProperty("--bg-bot", formatRgbTriplet(curBot));
+
+    if (themeMeta) {
+      themeMeta.setAttribute("content", rgbToHex(curTop));
+    }
 
     if (progressBar) {
       progressBar.style.transform = "scaleX(" + currentProgress.toFixed(4) + ")";
     }
 
-    updateParallaxAndBridges();
-
-    if (diff > 0.08) {
+    if (diff > 0.10) {
       rafId = window.requestAnimationFrame(tick);
     } else {
-      smoothScrollY = targetScrollY;
       rafId = null;
     }
   }
 
   function scheduleTick() {
-    targetScrollY = window.scrollY;
+    var sy = window.scrollY;
     var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    targetProgress = Math.max(0, Math.min(1, targetScrollY / maxScroll));
-    computeTargetColor();
+    targetProgress = Math.max(0, Math.min(1, sy / maxScroll));
+    computeTargetViewportColors();
+
+    dockItems.forEach(function (item) {
+      item.tgtP = reducedMotion
+        ? 1
+        : Math.max(0, Math.min(1, (sy - item.startScrollY) / item.runwayPx));
+    });
 
     if (topbar) {
-      topbar.classList.toggle("is-scrolled", targetScrollY > 24);
+      topbar.classList.toggle("is-scrolled", sy > 20);
     }
 
     if (!rafId) {
@@ -252,13 +388,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Sliding Topbar Indicator & Scroll-Spy
+     3. Sliding Topbar Indicator, Live Palette Label & Scroll-Spy
      ------------------------------------------------------------------------ */
   var activeSectionId = "home";
 
   function positionNavIndicator(link) {
     if (!navIndicator || !link) return;
-    if (window.innerWidth <= 960) {
+    if (window.innerWidth <= 980) {
       navIndicator.style.opacity = "0";
       return;
     }
@@ -268,18 +404,27 @@
   }
 
   function setActiveSection(id) {
-    if (!id || id === activeSectionId) return;
-    activeSectionId = id;
-    var activeLink = null;
-    navLinks.forEach(function (link) {
-      var match = link.getAttribute("data-nav") === id;
-      link.classList.toggle("is-active", match);
-      if (match) activeLink = link;
-    });
-    railDots.forEach(function (dot) {
-      dot.classList.toggle("is-active", dot.getAttribute("data-rail") === id);
-    });
-    if (activeLink) positionNavIndicator(activeLink);
+    if (!id) return;
+    if (id !== activeSectionId) {
+      activeSectionId = id;
+      var activeLink = null;
+      navLinks.forEach(function (link) {
+        var match = link.getAttribute("data-nav") === id;
+        link.classList.toggle("is-active", match);
+        if (match) activeLink = link;
+      });
+      railDots.forEach(function (dot) {
+        dot.classList.toggle("is-active", dot.getAttribute("data-rail") === id);
+      });
+      if (activeLink) positionNavIndicator(activeLink);
+
+      if (paletteNameEl) {
+        var sec = document.querySelector('[data-section="' + id + '"]');
+        if (sec && sec.getAttribute("data-palette-label")) {
+          paletteNameEl.textContent = sec.getAttribute("data-palette-label");
+        }
+      }
+    }
   }
 
   function updateScrollSpy() {
@@ -290,7 +435,6 @@
         current = sections[i].getAttribute("data-section");
       }
     }
-    // Bottom of page ensures final contact chapter highlights smoothly
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
       current = "contact";
     }
@@ -298,7 +442,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Reveal Choreography & Metric Counter
+     4. Reveal Choreography & Metric Counter
      ------------------------------------------------------------------------ */
   function animateCounter(el) {
     if (el.dataset.counted === "1") return;
@@ -308,7 +452,7 @@
       el.textContent = target;
       return;
     }
-    var duration = 950;
+    var duration = 900;
     var startTime = performance.now();
     function step(now) {
       var t = Math.min(1, (now - startTime) / duration);
@@ -336,7 +480,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.10, rootMargin: "0px 0px -30px 0px" }
     );
     revealEls.forEach(function (el) {
       revealObserver.observe(el);
@@ -348,9 +492,124 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Project Category Filtering
+     5. Character Animations & Universal Dual-View Switcher
+     ------------------------------------------------------------------------ */
+  var charStages = Array.prototype.slice.call(document.querySelectorAll("[data-char-anim]"));
+  var measureStage = document.querySelector('[data-char-anim="measure"]');
+  var measureFrames = measureStage
+    ? Array.prototype.slice.call(measureStage.querySelectorAll(".char-frame"))
+    : [];
+  var measureEndExt = document.getElementById("measureEndExt");
+  var measureDimLine = document.getElementById("measureDimLine");
+  var measureEndDot = document.getElementById("measureEndDot");
+  var measureReadout = document.getElementById("measureReadout");
+
+  var MEASURE_STATES = [
+    { x: 71.2, y: 36.8, extTop: 33.4, extBot: 47.4, label: "1,680 mm" },
+    { x: 81.4, y: 35.9, extTop: 32.5, extBot: 46.5, label: "2,140 mm" },
+    { x: 85.2, y: 35.5, extTop: 32.0, extBot: 46.0, label: "2,480 mm" }
+  ];
+  var MEASURE_SEQ = [0, 1, 2, 2, 1, 0];
+  var measureSeqIdx = 0;
+  var measureTimer = null;
+
+  function applyMeasurePose(frameIdx) {
+    var st = MEASURE_STATES[frameIdx] || MEASURE_STATES[0];
+    measureFrames.forEach(function (img, i) {
+      img.classList.toggle("is-current", i === frameIdx);
+    });
+    if (measureEndExt) {
+      measureEndExt.setAttribute("x1", st.x);
+      measureEndExt.setAttribute("x2", st.x);
+      measureEndExt.setAttribute("y1", st.extTop);
+      measureEndExt.setAttribute("y2", st.extBot);
+    }
+    if (measureDimLine) {
+      measureDimLine.setAttribute("x2", st.x);
+      measureDimLine.setAttribute("y2", st.y);
+    }
+    if (measureEndDot) {
+      measureEndDot.setAttribute("cx", st.x);
+      measureEndDot.setAttribute("cy", st.y);
+    }
+    if (measureReadout) {
+      measureReadout.textContent = st.label;
+    }
+  }
+
+  function startMeasureLoop() {
+    if (reducedMotion || measureTimer || !measureFrames.length) return;
+    measureSeqIdx = 0;
+    applyMeasurePose(MEASURE_SEQ[measureSeqIdx]);
+    measureTimer = window.setInterval(function () {
+      measureSeqIdx = (measureSeqIdx + 1) % MEASURE_SEQ.length;
+      applyMeasurePose(MEASURE_SEQ[measureSeqIdx]);
+    }, 680);
+  }
+
+  function stopMeasureLoop() {
+    if (measureTimer) {
+      window.clearInterval(measureTimer);
+      measureTimer = null;
+    }
+  }
+
+  if (measureFrames.length) {
+    applyMeasurePose(reducedMotion ? 2 : 0);
+  }
+
+  if ("IntersectionObserver" in window && !reducedMotion) {
+    var charObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          var el = entry.target;
+          var kind = el.getAttribute("data-char-anim");
+          if (entry.isIntersecting) {
+            el.classList.add("is-playing");
+            if (kind === "measure") startMeasureLoop();
+          } else {
+            el.classList.remove("is-playing");
+            if (kind === "measure") stopMeasureLoop();
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    charStages.forEach(function (st) {
+      charObserver.observe(st);
+    });
+  } else if (!reducedMotion) {
+    charStages.forEach(function (st) { st.classList.add("is-playing"); });
+    startMeasureLoop();
+  }
+
+  // Universal Left-Card Dual Switcher (Character Dynamic <-> Spatial Art)
+  Array.prototype.slice.call(document.querySelectorAll(".left-visual-card")).forEach(function (card) {
+    var buttons = Array.prototype.slice.call(card.querySelectorAll("[data-dual-target]"));
+    var panels = Array.prototype.slice.call(card.querySelectorAll("[data-dual-panel]"));
+    if (!buttons.length || !panels.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-dual-target");
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          var show = panel.getAttribute("data-dual-panel") === target;
+          panel.classList.toggle("is-active", show);
+        });
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     6. Project Category Filtering
      ------------------------------------------------------------------------ */
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var projectGrid = document.getElementById("projectGrid");
   var projectCards = Array.prototype.slice.call(document.querySelectorAll(".project-card"));
 
   filterBtns.forEach(function (btn) {
@@ -362,20 +621,24 @@
         b.setAttribute("aria-selected", active ? "true" : "false");
       });
 
+      if (projectGrid) {
+        projectGrid.classList.toggle("is-filtered", filter !== "all");
+      }
+
       projectCards.forEach(function (card) {
         var cat = card.getAttribute("data-category");
         var show = filter === "all" || cat === filter;
         card.classList.toggle("is-hidden", !show);
-        if (show) {
-          card.classList.add("is-visible");
-        }
       });
+
+      rebuildDockMetrics();
+      rebuildColorAnchors();
       scheduleTick();
     });
   });
 
   /* ------------------------------------------------------------------------
-     5. Project Detail Modal
+     7. Project Detail Modal
      ------------------------------------------------------------------------ */
   var projectModal = document.getElementById("projectModal");
   var modalEyebrow = document.getElementById("modalEyebrow");
@@ -458,7 +721,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Illustration Lightbox
+     8. Illustration Lightbox
      ------------------------------------------------------------------------ */
   var lightboxModal = document.getElementById("lightboxModal");
   var lightboxImg = document.getElementById("lightboxImg");
@@ -508,7 +771,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Mobile Drawer, Clipboard Copy, Print & Keyboard Shortcuts
+     9. Mobile Drawer, Clipboard Copy, Print & Keyboard Shortcuts
      ------------------------------------------------------------------------ */
   var mobileMenuBtn = document.getElementById("mobileMenuBtn");
   var mobileDrawer = document.getElementById("mobileDrawer");
@@ -598,7 +861,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     8. Event Wiring & Initial Sync
+     10. Event Wiring & Initial Sync
      ------------------------------------------------------------------------ */
   function onScroll() {
     scheduleTick();
@@ -606,18 +869,26 @@
   }
 
   function onResize() {
+    rebuildDockMetrics();
+    rebuildColorAnchors();
     scheduleTick();
     updateScrollSpy();
     var currentLink = document.querySelector('.main-nav a[data-nav="' + activeSectionId + '"]');
     if (currentLink) positionNavIndicator(currentLink);
-    if (window.innerWidth > 960) setDrawerOpen(false);
+    if (window.innerWidth > 980) setDrawerOpen(false);
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onResize, { passive: true });
   window.addEventListener("load", onResize);
 
-  // Initial pass
+  // Also re-measure once web fonts finish loading so heights & offsets stay pixel-exact
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(onResize);
+  }
+
+  rebuildDockMetrics();
+  rebuildColorAnchors();
   scheduleTick();
   updateScrollSpy();
   var initialLink = document.querySelector(".main-nav a.is-active");
