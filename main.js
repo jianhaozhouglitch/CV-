@@ -4,68 +4,12 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     Project Data (Ordered 01 -> 06 Matching Pyramid Bento Hierarchy)
+     Project Data (Ordered 01 -> 06 Matching Project Card Grid Order)
      ------------------------------------------------------------------------ */
   var PROJECTS = [
     {
-      id: "furniture-showroom",
-      eyebrow: "01 / COMMERCIAL SHOWROOM & OFFICE",
-      badge: "真实项目落地",
-      title: "家具厂展厅与办公区改造设计",
-      summary: "承接真实甲方商业室内空间委托，在原始场地框架内重新规划展厅陈列区与日常办公区功能布局，完成空间三维建模与效果图渲染并实现项目落地。",
-      points: [
-        "充分理解甲方展示产品线与日常办公接待需求，重构原始平面动线与分区比例。",
-        "兼顾家具展品的陈列视觉焦点与办公区高效实用性，优化灯光层次与材质搭配。",
-        "通过三维建模与高保真效果图渲染清晰传递设计意图，顺利推进施工落地。"
-      ],
-      tools: ["AutoCAD", "SketchUp", "3ds Max", "D5 Render / Enscape", "商业落地"],
-      outcome: "甲方认可并完成商业项目落地"
-    },
-    {
-      id: "villa-bim",
-      eyebrow: "02 / ARCHITECTURAL BIM",
-      badge: "★ 一等奖",
-      title: "小别墅 BIM 建模大赛",
-      summary: "运用 Revit 根据项目原始平面图完整搭建小别墅建筑信息模型，在体块关系、空间标高、门窗构件及图纸一致性方面斩获一等奖。",
-      points: [
-        "准确识读建筑平面图与立剖面关系，高效构建完整的小别墅 Revit 信息模型。",
-        "细致把控建筑内外空间尺度、楼梯与屋面节点构造，确保模型几何严谨无冲突。",
-        "输出规范视图与清晰的空间表达，以高完成度与精度获评竞赛一等奖。"
-      ],
-      tools: ["Revit", "AutoCAD", "建筑信息模型", "节点深化"],
-      outcome: "小别墅 BIM 建模大赛 一等奖"
-    },
-    {
-      id: "icad",
-      eyebrow: "03 / URBAN COMMERCIAL STREET",
-      badge: "★ 国际赛银奖",
-      title: "第四届 ICAD 国际当代青年美术设计大赛",
-      summary: "参与广州市从化区太平商业步行街优化改造设计，立足既有街区风貌与商业运营需求，系统提升步行尺度的空间活力与视觉识别度。",
-      points: [
-        "基于从化太平商业步行街现状调研，梳理人行动线、节点滞留空间与沿街商业界面问题。",
-        "通过节点微更新与公共设施优化，改善街区步行舒适度与夜间商业氛围。",
-        "平衡在地文化延续与现代商业消费体验，打造更具吸引力的社区商业步行街。"
-      ],
-      tools: ["城市更新", "商业步行街改造", "AutoCAD", "SketchUp", "Enscape / Lumion"],
-      outcome: "第四届 ICAD 国际当代青年美术设计大赛 银奖"
-    },
-    {
-      id: "campus-plaza",
-      eyebrow: "04 / PUBLIC SPACE RENOVATION",
-      badge: "真实项目落地",
-      title: "校园教学楼架空层广场改造",
-      summary: "针对校园教学楼架空层存量公共空间实施翻新改造，以精准建模还原场地现状为基础，重新激活师生交流、休憩与活动复合功能并实现落地。",
-      points: [
-        "结合现场实测精准建模还原教学楼架空层柱网结构与周边广场现状。",
-        "围绕师生课余通行、交流研讨与遮阴休憩需求，优化空间功能布局与视觉氛围。",
-        "输出直观的改造前后效果呈现，助力方案评审通过并顺利完成项目落地。"
-      ],
-      tools: ["现状建模还原", "存量空间改造", "SketchUp", "Enscape / Lumion", "Photoshop"],
-      outcome: "校园公共空间改造项目落地"
-    },
-    {
       id: "ncda",
-      eyebrow: "05 / CULTURAL EXHIBITION",
+      eyebrow: "01 / EXHIBITION DESIGN",
       badge: "省赛二等奖",
       title: "第十三届 NCDA 未来设计师·全国高校数字艺术设计大赛",
       summary: "围绕岭南碉楼文化遗产展开数字互动展陈空间设计，将传统建筑风格、防御结构特征与历史使用功能转化为当代观众可感知的沉浸式展览体验。",
@@ -78,8 +22,36 @@
       outcome: "第十三届 NCDA 省赛二等奖"
     },
     {
+      id: "icad",
+      eyebrow: "02 / URBAN COMMERCIAL STREET",
+      badge: "★ 国际赛银奖",
+      title: "第四届 ICAD 国际当代青年美术设计大赛",
+      summary: "参与广州市从化区太平商业步行街优化改造设计，立足既有街区风貌与商业运营需求，系统提升步行尺度的空间活力与视觉识别度。",
+      points: [
+        "基于从化太平商业步行街现状调研，梳理人行动线、节点滞留空间与沿街商业界面问题。",
+        "通过节点微更新与公共设施优化，改善街区步行舒适度与夜间商业氛围。",
+        "平衡在地文化延续与现代商业消费体验，打造更具吸引力的社区商业步行街。"
+      ],
+      tools: ["城市更新", "商业步行街改造", "AutoCAD", "SketchUp", "Enscape / Lumion"],
+      outcome: "第四届 ICAD 国际当代青年美术设计大赛 银奖"
+    },
+    {
+      id: "villa-bim",
+      eyebrow: "03 / ARCHITECTURAL BIM",
+      badge: "★ 一等奖",
+      title: "小别墅 BIM 建模大赛",
+      summary: "运用 Revit 根据项目原始平面图完整搭建小别墅建筑信息模型，在体块关系、空间标高、门窗构件及图纸一致性方面斩获一等奖。",
+      points: [
+        "准确识读建筑平面图与立剖面关系，高效构建完整的小别墅 Revit 信息模型。",
+        "细致把控建筑内外空间尺度、楼梯与屋面节点构造，确保模型几何严谨无冲突。",
+        "输出规范视图与清晰的空间表达，以高完成度与精度获评竞赛一等奖。"
+      ],
+      tools: ["Revit", "AutoCAD", "建筑信息模型", "节点深化"],
+      outcome: "小别墅 BIM 建模大赛 一等奖"
+    },
+    {
       id: "bim-master",
-      eyebrow: "06 / MULTI-DISCIPLINE BIM",
+      eyebrow: "04 / MULTI-DISCIPLINE BIM",
       badge: "全国二等奖",
       title: "第六届“BIM 建模大师”杯全国建筑信息模型大赛",
       summary: "围绕房建、轨道交通、市政与装配式等多元工程方向开展建筑信息模型竞赛，全面锻炼高精度的多专业构件搭建与信息协同能力。",
@@ -90,6 +62,34 @@
       ],
       tools: ["Revit", "AutoCAD", "BIM 建模规范", "装配式与房建协同"],
       outcome: "第六届“BIM 建模大师”杯全国大赛 二等奖"
+    },
+    {
+      id: "furniture-showroom",
+      eyebrow: "05 / COMMERCIAL INTERIOR",
+      badge: "真实项目落地",
+      title: "家具厂展厅与办公区改造设计",
+      summary: "承接真实甲方商业室内空间委托，在原始场地框架内重新规划展厅陈列区与日常办公区功能布局，完成空间三维建模与效果图渲染并实现项目落地。",
+      points: [
+        "充分理解甲方展示产品线与日常办公接待需求，重构原始平面动线与分区比例。",
+        "兼顾家具展品的陈列视觉焦点与办公区高效实用性，优化灯光层次与材质搭配。",
+        "通过三维建模与高保真效果图渲染清晰传递设计意图，顺利推进施工落地。"
+      ],
+      tools: ["AutoCAD", "SketchUp", "3ds Max", "D5 Render / Enscape", "商业落地"],
+      outcome: "甲方认可并完成商业项目落地"
+    },
+    {
+      id: "campus-plaza",
+      eyebrow: "06 / PUBLIC RENOVATION",
+      badge: "真实项目落地",
+      title: "校园教学楼架空层广场改造",
+      summary: "针对校园教学楼架空层存量公共空间实施翻新改造，以精准建模还原场地现状为基础，重新激活师生交流、休憩与活动复合功能并实现落地。",
+      points: [
+        "结合现场实测精准建模还原教学楼架空层柱网结构与周边广场现状。",
+        "围绕师生课余通行、交流研讨与遮阴休憩需求，优化空间功能布局与视觉氛围。",
+        "输出直观的改造前后效果呈现，助力方案评审通过并顺利完成项目落地。"
+      ],
+      tools: ["现状建模还原", "存量空间改造", "SketchUp", "Enscape / Lumion", "Photoshop"],
+      outcome: "校园公共空间改造项目落地"
     }
   ];
 
@@ -100,7 +100,6 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   var topbar = document.getElementById("topbar");
   var progressBar = document.getElementById("progressBar");
-  var paletteNameEl = document.getElementById("paletteName");
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".main-nav a"));
   var navIndicator = document.getElementById("navIndicator");
   var railDots = Array.prototype.slice.call(document.querySelectorAll(".rail-dot"));
@@ -222,6 +221,7 @@
     item.sec.style.setProperty("--right-opacity", rightOp.toFixed(3));
     item.sec.style.setProperty("--right-y", rightY.toFixed(1) + "px");
     item.sec.classList.toggle("is-stage-active", clamped < 0.35);
+    item.sec.classList.toggle("is-docked", clamped >= 0.72);
 
     if (clamped >= 0.42 && item.counters.length) {
       item.counters.forEach(animateCounter);
@@ -388,7 +388,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Sliding Topbar Indicator, Live Palette Label & Scroll-Spy
+     3. Sliding Topbar Indicator & Scroll-Spy
      ------------------------------------------------------------------------ */
   var activeSectionId = "home";
 
@@ -417,13 +417,6 @@
         dot.classList.toggle("is-active", dot.getAttribute("data-rail") === id);
       });
       if (activeLink) positionNavIndicator(activeLink);
-
-      if (paletteNameEl) {
-        var sec = document.querySelector('[data-section="' + id + '"]');
-        if (sec && sec.getAttribute("data-palette-label")) {
-          paletteNameEl.textContent = sec.getAttribute("data-palette-label");
-        }
-      }
     }
   }
 
@@ -582,28 +575,6 @@
     charStages.forEach(function (st) { st.classList.add("is-playing"); });
     startMeasureLoop();
   }
-
-  // Universal Left-Card Dual Switcher (Character Dynamic <-> Spatial Art)
-  Array.prototype.slice.call(document.querySelectorAll(".left-visual-card")).forEach(function (card) {
-    var buttons = Array.prototype.slice.call(card.querySelectorAll("[data-dual-target]"));
-    var panels = Array.prototype.slice.call(card.querySelectorAll("[data-dual-panel]"));
-    if (!buttons.length || !panels.length) return;
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var target = btn.getAttribute("data-dual-target");
-        buttons.forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        panels.forEach(function (panel) {
-          var show = panel.getAttribute("data-dual-panel") === target;
-          panel.classList.toggle("is-active", show);
-        });
-      });
-    });
-  });
 
   /* ------------------------------------------------------------------------
      6. Project Category Filtering

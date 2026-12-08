@@ -181,7 +181,7 @@ strong {
 }
 
 /* --------------------------------------------------------------------------
-   Sticky Architectural Topbar + Live Spatial Palette Indicator
+   Sticky Architectural Topbar
    -------------------------------------------------------------------------- */
 .topbar {
   position: fixed;
@@ -250,30 +250,6 @@ strong {
   letter-spacing: 0.15em;
   padding-left: 6px;
   border-left: 1px solid var(--line-strong);
-}
-
-.palette-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 11px 4px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.66);
-  border: 1px solid var(--line);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-
-.palette-swatch {
-  display: inline-block;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: rgb(var(--bg-mid));
-  border: 1.5px solid rgba(21, 32, 28, 0.28);
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
 }
 
 .main-nav {
@@ -705,11 +681,17 @@ strong {
 }
 
 /* --------------------------------------------------------------------------
-   Compact Left Visual Card Chrome + High-Res Scaling Dock Actor
+   Left Stacked Cards: Top = Character (Fullscreen -> Docked), Bottom = Spatial Art
    -------------------------------------------------------------------------- */
+.left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .left-visual-card {
   position: relative;
-  padding: 13px 13px 12px;
+  padding: 11px 12px 10px;
   border-radius: var(--radius-md);
 }
 
@@ -733,10 +715,11 @@ strong {
   position: relative;
   z-index: 2;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 2px 4px 10px;
-  margin-bottom: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 1px 3px 8px;
+  margin-bottom: 6px;
   border-bottom: 1px solid var(--line);
   opacity: var(--dock-chrome);
 }
@@ -745,29 +728,31 @@ strong {
   font-family: var(--mono);
   font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   color: var(--copper);
+  white-space: nowrap;
 }
 
 .left-motto strong {
   font-family: var(--serif);
-  font-size: 16px;
+  font-size: 14.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--ink);
+  white-space: nowrap;
 }
 
-/* Fixed target slot inside left card where the fullscreen character lands */
+/* Fixed target slot inside top left card where the fullscreen character lands */
 .dock-slot {
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 204px;
+  max-width: clamp(144px, 24svh, 192px);
   aspect-ratio: 700 / 938;
   margin-inline: auto;
 }
 
-/* High-res intrinsic fullscreen actor (scale 1.0 at fullscreen -> scale ~0.42 docked: ZERO blur!) */
+/* High-res intrinsic fullscreen actor (scale 1.0 at fullscreen -> scale ~0.36 docked: ZERO blur!) */
 .dock-actor {
   position: absolute;
   top: 50%;
@@ -784,11 +769,60 @@ strong {
   z-index: 12;
 }
 
-.dock-actor .dual-stage,
-.dock-actor .dual-panel,
 .dock-actor .visual-box {
   width: 100%;
   height: 100%;
+}
+
+/* Second Stacked Card Below Character: Spatial / Still-life Watercolor Plate */
+.left-art-card {
+  position: relative;
+  z-index: 2;
+  padding: 11px 12px 10px;
+  border-radius: var(--radius-md);
+  background: var(--card-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: 0 10px 28px -10px rgba(21, 32, 28, 0.11);
+  opacity: var(--dock-chrome);
+  transform: translate3d(0, calc((1 - var(--dock-chrome)) * 18px), 0);
+  will-change: opacity, transform;
+}
+
+.dock-section:not(.is-docked) .left-art-card {
+  pointer-events: none;
+}
+
+.left-art-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 1px 3px 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.left-art-head strong {
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.left-art-box {
+  width: 100%;
+  max-width: clamp(144px, 24svh, 192px);
+  aspect-ratio: 700 / 938;
+  margin-inline: auto;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.left-art-box:hover {
+  transform: scale(1.025);
 }
 
 .visual-box {
@@ -821,16 +855,6 @@ strong {
   aspect-ratio: 700 / 938;
   margin-inline: auto;
   object-fit: contain;
-}
-
-.mini-switcher {
-  position: relative;
-  z-index: 2;
-  opacity: var(--dock-chrome);
-}
-
-.dock-section.is-stage-active .mini-switcher {
-  pointer-events: none;
 }
 
 .char-frame-stack {
@@ -1174,51 +1198,6 @@ strong {
 
 .live-telemetry--sage .telemetry-dot { background: var(--pine); }
 .live-telemetry--cool .telemetry-dot { background: #3b5368; }
-
-.dual-panel {
-  display: none;
-  animation: panel-fade 0.35s var(--ease-out-expo);
-}
-
-.dual-panel.is-active {
-  display: block;
-}
-
-@keyframes panel-fade {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.mini-switcher {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  margin-top: 8px;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--line);
-}
-
-.mini-switch-btn {
-  padding: 4px 6px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 500;
-  transition: background-color 0.22s ease, color 0.22s ease;
-}
-
-.mini-switch-btn:hover {
-  color: var(--ink);
-}
-
-.mini-switch-btn.is-active {
-  background: var(--dark-card);
-  color: var(--dark-ink);
-}
 
 /* --------------------------------------------------------------------------
    Right Column Section Headers
@@ -2051,17 +2030,16 @@ strong {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 13px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
 }
 
 .project-card {
-  grid-column: span 2;
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 204px;
-  padding: 19px;
+  min-height: 214px;
+  padding: 22px;
   border-radius: var(--radius-md);
   background: var(--card);
   border: 1px solid rgba(255, 255, 255, 0.85);
@@ -2084,42 +2062,8 @@ strong {
   box-shadow: var(--shadow-md);
 }
 
-.project-card--flagship {
-  grid-column: 1 / -1;
-  padding: 24px 26px;
-  min-height: auto;
-  background: linear-gradient(135deg, var(--dark-card) 0%, #1f352e 100%);
-  border-color: var(--dark-card);
-  color: var(--dark-ink);
-  box-shadow: var(--shadow-lg);
-}
-
-.project-card--flagship:hover {
-  background: linear-gradient(135deg, #192c26 0%, #233b33 100%);
-  border-color: var(--copper-bright);
-}
-
-.flagship-ribbon {
-  display: inline-flex;
-  align-self: flex-start;
-  margin-bottom: 10px;
-  padding: 3px 10px;
-  border-radius: 4px;
-  background: rgba(232, 132, 93, 0.2);
-  color: var(--copper-bright);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
 .project-card--highlight {
-  grid-column: span 3;
-  padding: 22px;
-  border-top: 3.5px solid var(--gold);
-}
-
-.project-grid.is-filtered .project-card {
-  grid-column: span 3;
+  border-top: 3px solid var(--gold);
 }
 
 .project-top {
@@ -2127,7 +2071,7 @@ strong {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 11px;
 }
 
 .project-no {
@@ -2136,10 +2080,6 @@ strong {
   font-weight: 600;
   letter-spacing: 0.13em;
   color: var(--subtle);
-}
-
-.project-card--flagship .project-no {
-  color: rgba(248, 247, 243, 0.65);
 }
 
 .project-badge {
@@ -2161,11 +2101,6 @@ strong {
   color: var(--pine);
 }
 
-.project-card--flagship .project-badge--built {
-  background: #276756;
-  color: #ffffff;
-}
-
 .project-badge--copper {
   background: var(--copper-soft);
   color: var(--copper-deep);
@@ -2173,42 +2108,23 @@ strong {
 
 .project-card h3 {
   font-family: var(--serif);
-  font-size: 17.5px;
+  font-size: 18.5px;
   font-weight: 600;
   line-height: 1.44;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
   color: var(--ink);
 }
 
-.project-card--highlight h3 {
-  font-size: 19px;
-}
-
-.project-card--flagship h3 {
-  font-size: clamp(20px, 2.2vw, 24px);
-  color: #ffffff;
-}
-
 .project-card p {
-  font-size: 12.8px;
-  line-height: 1.76;
+  font-size: 13px;
+  line-height: 1.78;
   color: var(--muted);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   flex-grow: 1;
 }
 
 .project-card p strong {
   color: var(--ink);
-}
-
-.project-card--flagship p {
-  font-size: 13.8px;
-  color: var(--dark-muted);
-  max-width: 720px;
-}
-
-.project-card--flagship p strong {
-  color: #ffffff;
 }
 
 .project-foot {
@@ -2220,24 +2136,6 @@ strong {
   padding-top: 11px;
   border-top: 1px solid var(--line);
   font-size: 11.5px;
-}
-
-.project-card--flagship .project-foot {
-  border-top-color: var(--dark-line);
-}
-
-.project-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.project-chip-row span {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--dark-ink);
-  font-size: 11px;
 }
 
 .project-tags {
@@ -2964,18 +2862,6 @@ strong {
     grid-column: 1 / -1;
   }
 
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .project-card,
-  .project-card--highlight,
-  .project-grid.is-filtered .project-card {
-    grid-column: span 1;
-  }
-  .project-card--flagship {
-    grid-column: 1 / -1;
-  }
-
   .honors-grid {
     grid-template-columns: 1fr;
   }
@@ -2992,8 +2878,7 @@ strong {
 }
 
 @media (max-width: 680px) {
-  .drafting-axis,
-  .palette-chip {
+  .drafting-axis {
     display: none;
   }
 
@@ -3013,7 +2898,7 @@ strong {
   }
 
   .module-left-track {
-    min-height: calc(var(--dock-runway) + 142px);
+    min-height: calc(var(--dock-runway) + 178px);
   }
 
   .module-left {
@@ -3043,38 +2928,24 @@ strong {
     margin-bottom: 14px;
   }
 
-  /* ★ On mobile phones, Left Visual Card becomes a compact horizontal left-thumbnail banner once docked! */
-  .left-visual-card {
+  /* ★ On mobile phones, both pure artwork cards sit cleanly side-by-side once docked! */
+  .left-stack {
     display: grid;
-    grid-template-columns: 98px minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .left-visual-card,
+  .left-art-card {
+    display: flex;
     align-items: center;
-    column-gap: 14px;
-    row-gap: 8px;
-    padding: 10px 14px;
+    justify-content: center;
+    padding: 8px;
   }
 
-  .dock-slot {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    max-width: 92px;
-  }
-
-  .left-motto {
-    grid-column: 2;
-    grid-row: 1;
-    margin-bottom: 0;
-    padding: 0;
-    border-bottom: none;
-    align-self: end;
-  }
-
-  .mini-switcher {
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: 0;
-    align-self: start;
-    max-width: 176px;
+  .dock-slot,
+  .left-art-box {
+    max-width: 108px;
   }
 
   .live-telemetry {
@@ -3307,14 +3178,9 @@ strong {
   .project-card,
   .project-card--highlight,
   .project-card.is-hidden {
-    grid-column: span 1 !important;
     display: flex !important;
     min-height: auto !important;
     padding: 8pt !important;
-  }
-
-  .project-card--flagship {
-    grid-column: 1 / -1 !important;
   }
 
   .project-more {

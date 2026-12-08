@@ -34,10 +34,6 @@
         <span class="brand-name">周健豪</span>
         <span class="brand-role">INTERIOR DESIGNER</span>
       </a>
-      <span class="palette-chip" aria-hidden="true">
-        <i class="palette-swatch" id="paletteSwatch"></i>
-        <span id="paletteName">暖杏奶油 · 概览</span>
-      </span>
     </div>
 
     <nav class="main-nav" aria-label="页面导航">
@@ -113,7 +109,7 @@
 
   <main id="mainContent">
     <!-- ==================== 00 / HERO（暖杏奶油 #F8ECDC | 全屏拉尺动态 -> 缩至左侧栏） ==================== -->
-    <section class="section module-section dock-section" id="home" data-bg="248,236,220" data-palette-label="暖杏奶油 · 概览" data-section="home" data-dock-section>
+    <section class="section module-section dock-section" id="home" data-bg="248,236,220" data-section="home" data-dock-section>
       <div class="container">
         <div class="module-grid">
           <!-- LEFT STICKY TRACK (Holds Fullscreen-to-Docked Character + Compact Chrome) -->
@@ -130,58 +126,39 @@
                 </button>
               </div>
 
-              <!-- Docked Card Chrome (Fades in smoothly around the character as it lands on the left) -->
-              <div class="left-visual-card">
-                <div class="left-motto">
-                  <span class="motto-idx">00 / INTRO</span>
-                  <strong>从构想到落地</strong>
-                </div>
-
-                <!-- Target Slot Anchor measured by JS to dock the character cleanly -->
-                <div class="dock-slot">
-                  <!-- High-Res Actor (Scales from 1.0 Fullscreen Centered -> ~0.45 Docked in Slot!) -->
-                  <div class="dock-actor">
-                    <div class="dual-stage" data-dual-stage>
-                      <div class="dual-panel is-active" data-dual-panel="char">
-                        <div class="visual-box" data-lightbox-src="./assets/char-measure-3.png" data-lightbox-caption="00 · 从构想到落地 — 现场拉尺实测空间尺寸">
-                          <div class="char-stage char-stage--measure" data-char-anim="measure">
-                            <div class="char-warm-backer" aria-hidden="true"></div>
-                            <div class="char-frame-stack">
-                              <img class="char-frame is-current" data-frame="0" src="./assets/char-measure-1.png" alt="手持卷尺现场量尺寸的室内设计师男孩子（收尺）" width="700" height="938" fetchpriority="high" decoding="async">
-                              <img class="char-frame" data-frame="1" src="./assets/char-measure-2.png" alt="手持卷尺拉开测量的室内设计师男孩子（中展）" width="700" height="938" loading="eager" decoding="async">
-                              <img class="char-frame" data-frame="2" src="./assets/char-measure-3.png" alt="手持卷尺全展测量的室内设计师男孩子（全展）" width="700" height="938" loading="eager" decoding="async">
-                            </div>
-                            <svg class="char-fx char-fx--measure" viewBox="0 0 100 134" aria-hidden="true">
-                              <g class="fx-dim-group">
-                                <line class="fx-dim-ext" x1="47.5" y1="36" x2="47.5" y2="48" />
-                                <line class="fx-dim-ext fx-dim-end" id="measureEndExt" x1="85" y1="32" x2="85" y2="46" />
-                                <line class="fx-dim-line" id="measureDimLine" x1="47.5" y1="38.5" x2="85" y2="35.5" />
-                                <circle class="fx-node" cx="47.5" cy="38.5" r="1.3" />
-                                <circle class="fx-node fx-node--pulse" id="measureEndDot" cx="85" cy="35.5" r="1.5" />
-                              </g>
-                            </svg>
-                            <div class="live-telemetry" aria-hidden="true">
-                              <span class="telemetry-dot"></span>
-                              <span>实测</span>
-                              <strong id="measureReadout">2,480 mm</strong>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="dual-panel" data-dual-panel="art">
-                        <div class="visual-box" data-lightbox-src="./assets/illus-hero.png" data-lightbox-caption="PLATE 00 · 设计始于理解 — 商业空间光影与尺度构想">
+              <!-- Left Stacked Visual Cards: Pure Artwork (Top = Animated Character, Bottom = Spatial Art) -->
+              <div class="left-stack">
+                <div class="left-visual-card left-visual-card--char">
+                  <div class="dock-slot">
+                    <div class="dock-actor">
+                      <div class="visual-box" data-lightbox-src="./assets/char-measure-3.png" data-lightbox-caption="00 · 从构想到落地 — 现场拉尺实测空间尺寸">
+                        <div class="char-stage char-stage--measure" data-char-anim="measure">
                           <div class="char-warm-backer" aria-hidden="true"></div>
-                          <img class="compact-illus" src="./assets/illus-hero.png" alt="暖木拱门与日光穿透商业茶饮空间的建筑水彩手绘插画" width="760" height="1018" loading="lazy" decoding="async">
+                          <div class="char-frame-stack">
+                            <img class="char-frame is-current" data-frame="0" src="./assets/char-measure-1.png" alt="手持卷尺现场量尺寸的室内设计师男孩子（收尺）" width="700" height="938" fetchpriority="high" decoding="async">
+                            <img class="char-frame" data-frame="1" src="./assets/char-measure-2.png" alt="手持卷尺拉开测量的室内设计师男孩子（中展）" width="700" height="938" loading="eager" decoding="async">
+                            <img class="char-frame" data-frame="2" src="./assets/char-measure-3.png" alt="手持卷尺全展测量的室内设计师男孩子（全展）" width="700" height="938" loading="eager" decoding="async">
+                          </div>
+                          <svg class="char-fx char-fx--measure" viewBox="0 0 100 134" aria-hidden="true">
+                            <g class="fx-dim-group">
+                              <line class="fx-dim-ext" x1="47.5" y1="36" x2="47.5" y2="48" />
+                              <line class="fx-dim-ext fx-dim-end" id="measureEndExt" x1="85" y1="32" x2="85" y2="46" />
+                              <line class="fx-dim-line" id="measureDimLine" x1="47.5" y1="38.5" x2="85" y2="35.5" />
+                              <circle class="fx-node" cx="47.5" cy="38.5" r="1.3" />
+                              <circle class="fx-node fx-node--pulse" id="measureEndDot" cx="85" cy="35.5" r="1.5" />
+                            </g>
+                          </svg>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="mini-switcher" role="tablist" aria-label="切换人物动态与空间插画">
-                  <button type="button" class="mini-switch-btn is-active" data-dual-target="char" role="tab" aria-selected="true">人物动态</button>
-                  <button type="button" class="mini-switch-btn" data-dual-target="art" role="tab" aria-selected="false">空间光影</button>
+                <div class="left-art-card">
+                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-hero.png" data-lightbox-caption="PLATE 00 · 设计始于理解 — 商业空间光影与尺度构想">
+                    <div class="char-warm-backer" aria-hidden="true"></div>
+                    <img class="compact-illus" src="./assets/illus-hero.png" alt="暖木拱门与日光穿透商业茶饮空间的建筑水彩手绘插画" width="760" height="1018" loading="lazy" decoding="async">
+                  </div>
                 </div>
               </div>
             </aside>
@@ -264,7 +241,7 @@
     </section>
 
     <!-- ==================== 01 / EXPERIENCE（赤陶暖粉砂 #F1DACC | 全屏工位电脑动态 -> 缩至左侧栏） ==================== -->
-    <section class="section module-section dock-section" id="experience" data-bg="241,218,204" data-palette-label="赤陶暖砂 · 工作经历" data-section="experience" data-dock-section>
+    <section class="section module-section dock-section" id="experience" data-bg="241,218,204" data-section="experience" data-dock-section>
       <div class="container">
         <div class="module-grid">
           <div class="module-left-track">
@@ -279,61 +256,45 @@
                 </button>
               </div>
 
-              <div class="left-visual-card">
-                <div class="left-motto">
-                  <span class="motto-idx">01 / PRACTICE</span>
-                  <strong>工位方案深化</strong>
-                </div>
-
-                <div class="dock-slot">
-                  <div class="dock-actor">
-                    <div class="dual-stage" data-dual-stage>
-                      <div class="dual-panel is-active" data-dual-panel="char">
-                        <div class="visual-box" data-lightbox-src="./assets/char-desk.png" data-lightbox-caption="01 · 工作经历 — 坐在设计工位操作电脑进行 3D 建模与渲染深化">
-                          <div class="char-stage char-stage--desk" data-char-anim="desk">
-                            <div class="char-warm-backer" aria-hidden="true"></div>
-                            <img class="char-single-img char-desk-img" src="./assets/char-desk.png" alt="坐在木质设计工位前操作电脑键盘鼠标、屏幕呈现3D室内线框模型的男孩子" width="700" height="938" loading="lazy" decoding="async">
-                            <svg class="char-fx char-fx--desk" viewBox="0 0 100 134" aria-hidden="true">
-                              <polygon class="fx-screen-glow" points="79.5,27.9 94.0,23.8 90.0,49.0 76.5,47.0" />
-                              <g class="fx-cad-lines">
-                                <path class="fx-cad-stroke" d="M80.5 31.5 L85.5 34.5 L89.5 33.2 L92.6 29.0" />
-                                <path class="fx-cad-stroke fx-cad-stroke--d2" d="M78.8 43.2 L84.8 39.8 L89.0 40.6 L90.8 45.2" />
-                                <line class="fx-cad-stroke fx-cad-stroke--d3" x1="85.5" y1="34.5" x2="84.8" y2="39.8" />
-                                <line class="fx-cad-stroke fx-cad-stroke--d3" x1="89.5" y1="33.2" x2="89.0" y2="40.6" />
-                              </g>
-                              <g class="fx-cad-cursor">
-                                <line x1="-2.2" y1="0" x2="2.2" y2="0" />
-                                <line x1="0" y1="-2.2" x2="0" y2="2.2" />
-                                <circle cx="0" cy="0" r="1.1" />
-                              </g>
-                              <circle class="fx-mouse-ripple" cx="58.8" cy="61.5" r="2.2" />
-                              <g class="fx-steam">
-                                <path class="fx-steam-path fx-steam-1" d="M71.6 56.5 C70.4 53.2, 72.8 50.5, 71.5 47.0" />
-                                <path class="fx-steam-path fx-steam-2" d="M73.5 56.2 C74.7 52.8, 72.4 49.6, 73.9 45.8" />
-                                <path class="fx-steam-path fx-steam-3" d="M75.1 56.8 C76.0 53.8, 74.4 51.2, 75.5 48.0" />
-                              </g>
-                            </svg>
-                            <div class="live-telemetry" aria-hidden="true">
-                              <span class="telemetry-dot"></span>
-                              <span>3D 建模 · SU / D5</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="dual-panel" data-dual-panel="art">
-                        <div class="visual-box" data-lightbox-src="./assets/illus-experience.png" data-lightbox-caption="PLATE 01 · 商业饮品空间轴测剖面 — 吧台动线与材质落地">
+              <div class="left-stack">
+                <div class="left-visual-card left-visual-card--char">
+                  <div class="dock-slot">
+                    <div class="dock-actor">
+                      <div class="visual-box" data-lightbox-src="./assets/char-desk.png" data-lightbox-caption="01 · 工作经历 — 坐在设计工位操作电脑进行 3D 建模与渲染深化">
+                        <div class="char-stage char-stage--desk" data-char-anim="desk">
                           <div class="char-warm-backer" aria-hidden="true"></div>
-                          <img class="compact-illus" src="./assets/illus-experience.png" alt="现代精品茶饮店商业空间轴测剖面水彩插画" width="760" height="1018" loading="lazy" decoding="async">
+                          <img class="char-single-img char-desk-img" src="./assets/char-desk.png" alt="坐在木质设计工位前操作电脑键盘鼠标、屏幕呈现3D室内线框模型的男孩子" width="700" height="938" loading="lazy" decoding="async">
+                          <svg class="char-fx char-fx--desk" viewBox="0 0 100 134" aria-hidden="true">
+                            <polygon class="fx-screen-glow" points="79.5,27.9 94.0,23.8 90.0,49.0 76.5,47.0" />
+                            <g class="fx-cad-lines">
+                              <path class="fx-cad-stroke" d="M80.5 31.5 L85.5 34.5 L89.5 33.2 L92.6 29.0" />
+                              <path class="fx-cad-stroke fx-cad-stroke--d2" d="M78.8 43.2 L84.8 39.8 L89.0 40.6 L90.8 45.2" />
+                              <line class="fx-cad-stroke fx-cad-stroke--d3" x1="85.5" y1="34.5" x2="84.8" y2="39.8" />
+                              <line class="fx-cad-stroke fx-cad-stroke--d3" x1="89.5" y1="33.2" x2="89.0" y2="40.6" />
+                            </g>
+                            <g class="fx-cad-cursor">
+                              <line x1="-2.2" y1="0" x2="2.2" y2="0" />
+                              <line x1="0" y1="-2.2" x2="0" y2="2.2" />
+                              <circle cx="0" cy="0" r="1.1" />
+                            </g>
+                            <circle class="fx-mouse-ripple" cx="58.8" cy="61.5" r="2.2" />
+                            <g class="fx-steam">
+                              <path class="fx-steam-path fx-steam-1" d="M71.6 56.5 C70.4 53.2, 72.8 50.5, 71.5 47.0" />
+                              <path class="fx-steam-path fx-steam-2" d="M73.5 56.2 C74.7 52.8, 72.4 49.6, 73.9 45.8" />
+                              <path class="fx-steam-path fx-steam-3" d="M75.1 56.8 C76.0 53.8, 74.4 51.2, 75.5 48.0" />
+                            </g>
+                          </svg>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="mini-switcher" role="tablist" aria-label="切换工位动态与饮品空间轴测">
-                  <button type="button" class="mini-switch-btn is-active" data-dual-target="char" role="tab" aria-selected="true">工位动态</button>
-                  <button type="button" class="mini-switch-btn" data-dual-target="art" role="tab" aria-selected="false">饮品轴测</button>
+                <div class="left-art-card">
+                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-experience.png" data-lightbox-caption="PLATE 01 · 商业饮品空间轴测剖面 — 吧台动线与材质落地">
+                    <div class="char-warm-backer" aria-hidden="true"></div>
+                    <img class="compact-illus" src="./assets/illus-experience.png" alt="现代精品茶饮店商业空间轴测剖面水彩插画" width="760" height="1018" loading="lazy" decoding="async">
+                  </div>
                 </div>
               </div>
             </aside>
@@ -417,7 +378,7 @@
     </section>
 
     <!-- ==================== 02 / EDUCATION（青瓷鼠尾草 #D5E6DA | 全屏体块研习动态 -> 缩至左侧栏） ==================== -->
-    <section class="section module-section dock-section" id="education" data-bg="213,230,218" data-palette-label="青瓷鼠尾草 · 教育荣誉" data-section="education" data-dock-section>
+    <section class="section module-section dock-section" id="education" data-bg="213,230,218" data-section="education" data-dock-section>
       <div class="container">
         <div class="module-grid">
           <div class="module-left-track">
@@ -432,49 +393,33 @@
                 </button>
               </div>
 
-              <div class="left-visual-card">
-                <div class="left-motto">
-                  <span class="motto-idx">02 / GROWTH</span>
-                  <strong>持续学习与成长</strong>
-                </div>
-
-                <div class="dock-slot">
-                  <div class="dock-actor">
-                    <div class="dual-stage" data-dual-stage>
-                      <div class="dual-panel is-active" data-dual-panel="char">
-                        <div class="visual-box" data-lightbox-src="./assets/char-study.png" data-lightbox-caption="02 · 持续学习与成长 — 空间体块研究与跨学科探索">
-                          <div class="char-stage char-stage--study" data-char-anim="study">
-                            <div class="char-warm-backer" aria-hidden="true"></div>
-                            <img class="char-single-img char-motion--study" src="./assets/char-study.png" alt="俯身在木桌前研习木质空间体块模型与建筑立面图纸的男孩子" width="700" height="938" loading="lazy" decoding="async">
-                            <svg class="char-fx char-fx--study" viewBox="0 0 100 134" aria-hidden="true">
-                              <g class="fx-study-lines">
-                                <path class="fx-draw-line fx-draw-1" d="M62 28 L88 21 L88 49 L62 46" />
-                                <path class="fx-draw-line fx-draw-2" d="M68 26.5 L68 47 M78 23.8 L78 48" />
-                                <path class="fx-draw-line fx-draw-3" d="M60 36 L91 34" />
-                                <circle class="fx-node fx-node--pulse" cx="78" cy="35" r="1.4" />
-                              </g>
-                            </svg>
-                            <div class="live-telemetry live-telemetry--sage" aria-hidden="true">
-                              <span class="telemetry-dot"></span>
-                              <span>ATB × 环境设计</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="dual-panel" data-dual-panel="art">
-                        <div class="visual-box" data-lightbox-src="./assets/illus-education.png" data-lightbox-caption="PLATE 02 · 空间研习静物 — 手绘透视草图与建筑典籍">
+              <div class="left-stack">
+                <div class="left-visual-card left-visual-card--char">
+                  <div class="dock-slot">
+                    <div class="dock-actor">
+                      <div class="visual-box" data-lightbox-src="./assets/char-study.png" data-lightbox-caption="02 · 持续学习与成长 — 空间体块研究与跨学科探索">
+                        <div class="char-stage char-stage--study" data-char-anim="study">
                           <div class="char-warm-backer" aria-hidden="true"></div>
-                          <img class="compact-illus" src="./assets/illus-education.png" alt="室内建筑设计手绘草图本、建筑典籍与木质玻璃模型水彩插画" width="760" height="1018" loading="lazy" decoding="async">
+                          <img class="char-single-img char-motion--study" src="./assets/char-study.png" alt="俯身在木桌前研习木质空间体块模型与建筑立面图纸的男孩子" width="700" height="938" loading="lazy" decoding="async">
+                          <svg class="char-fx char-fx--study" viewBox="0 0 100 134" aria-hidden="true">
+                            <g class="fx-study-lines">
+                              <path class="fx-draw-line fx-draw-1" d="M62 28 L88 21 L88 49 L62 46" />
+                              <path class="fx-draw-line fx-draw-2" d="M68 26.5 L68 47 M78 23.8 L78 48" />
+                              <path class="fx-draw-line fx-draw-3" d="M60 36 L91 34" />
+                              <circle class="fx-node fx-node--pulse" cx="78" cy="35" r="1.4" />
+                            </g>
+                          </svg>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="mini-switcher" role="tablist" aria-label="切换研习动态与书桌静物">
-                  <button type="button" class="mini-switch-btn is-active" data-dual-target="char" role="tab" aria-selected="true">人物动态</button>
-                  <button type="button" class="mini-switch-btn" data-dual-target="art" role="tab" aria-selected="false">书桌静物</button>
+                <div class="left-art-card">
+                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-education.png" data-lightbox-caption="PLATE 02 · 空间研习静物 — 手绘透视草图与建筑典籍">
+                    <div class="char-warm-backer" aria-hidden="true"></div>
+                    <img class="compact-illus" src="./assets/illus-education.png" alt="室内建筑设计手绘草图本、建筑典籍与木质玻璃模型水彩插画" width="760" height="1018" loading="lazy" decoding="async">
+                  </div>
                 </div>
               </div>
             </aside>
@@ -575,7 +520,7 @@
     </section>
 
     <!-- ==================== 03 / PROJECTS（琥珀燕麦金 #F2E4C6 | 全屏模型拼装动态 -> 缩至左侧栏） ==================== -->
-    <section class="section module-section dock-section" id="projects" data-bg="242,228,198" data-palette-label="琥珀金砂 · 代表项目" data-section="projects" data-dock-section>
+    <section class="section module-section dock-section" id="projects" data-bg="242,228,198" data-section="projects" data-dock-section>
       <div class="container">
         <div class="module-grid">
           <div class="module-left-track">
@@ -590,50 +535,34 @@
                 </button>
               </div>
 
-              <div class="left-visual-card">
-                <div class="left-motto">
-                  <span class="motto-idx">03 / PROJECTS</span>
-                  <strong>让空间讲述故事</strong>
-                </div>
-
-                <div class="dock-slot">
-                  <div class="dock-actor">
-                    <div class="dual-stage" data-dual-stage>
-                      <div class="dual-panel is-active" data-dual-panel="char">
-                        <div class="visual-box" data-lightbox-src="./assets/char-model.png" data-lightbox-caption="03 · 让空间讲述故事 — 精细拼装建筑模型与 BIM 建构">
-                          <div class="char-stage char-stage--model" data-char-anim="model">
-                            <div class="char-warm-backer" aria-hidden="true"></div>
-                            <img class="char-single-img char-motion--model" src="./assets/char-model.png" alt="站在工作台前精细拼装红砖与木质岭南庭院建筑模型的男孩子" width="700" height="938" loading="lazy" decoding="async">
-                            <svg class="char-fx char-fx--model" viewBox="0 0 100 134" aria-hidden="true">
-                              <g class="fx-bim-group">
-                                <line class="fx-drop-guide" x1="66.5" y1="45" x2="66.5" y2="55" />
-                                <line class="fx-drop-guide" x1="75.8" y1="45" x2="75.8" y2="55" />
-                                <path class="fx-iso-line fx-iso-1" d="M56 32 L70 24 L84 32 L70 40 Z" />
-                                <path class="fx-iso-line fx-iso-2" d="M60 22 L70 16 L80 22" />
-                                <circle class="fx-node fx-node--pulse" cx="70" cy="24" r="1.4" />
-                              </g>
-                            </svg>
-                            <div class="live-telemetry" aria-hidden="true">
-                              <span class="telemetry-dot"></span>
-                              <span>空间模型 · BIM</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="dual-panel" data-dual-panel="art">
-                        <div class="visual-box" data-lightbox-src="./assets/illus-projects.png" data-lightbox-caption="PLATE 03 · 岭南碉楼与下沉庭院展陈空间模型">
+              <div class="left-stack">
+                <div class="left-visual-card left-visual-card--char">
+                  <div class="dock-slot">
+                    <div class="dock-actor">
+                      <div class="visual-box" data-lightbox-src="./assets/char-model.png" data-lightbox-caption="03 · 让空间讲述故事 — 精细拼装建筑模型与 BIM 建构">
+                        <div class="char-stage char-stage--model" data-char-anim="model">
                           <div class="char-warm-backer" aria-hidden="true"></div>
-                          <img class="compact-illus" src="./assets/illus-projects.png" alt="融合岭南碉楼元素与现代阶梯庭院的木质建筑模型水彩插画" width="760" height="1018" loading="lazy" decoding="async">
+                          <img class="char-single-img char-motion--model" src="./assets/char-model.png" alt="站在工作台前精细拼装红砖与木质岭南庭院建筑模型的男孩子" width="700" height="938" loading="lazy" decoding="async">
+                          <svg class="char-fx char-fx--model" viewBox="0 0 100 134" aria-hidden="true">
+                            <g class="fx-bim-group">
+                              <line class="fx-drop-guide" x1="66.5" y1="45" x2="66.5" y2="55" />
+                              <line class="fx-drop-guide" x1="75.8" y1="45" x2="75.8" y2="55" />
+                              <path class="fx-iso-line fx-iso-1" d="M56 32 L70 24 L84 32 L70 40 Z" />
+                              <path class="fx-iso-line fx-iso-2" d="M60 22 L70 16 L80 22" />
+                              <circle class="fx-node fx-node--pulse" cx="70" cy="24" r="1.4" />
+                            </g>
+                          </svg>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="mini-switcher" role="tablist" aria-label="切换模型拼装动态与碉楼轴测">
-                  <button type="button" class="mini-switch-btn is-active" data-dual-target="char" role="tab" aria-selected="true">人物动态</button>
-                  <button type="button" class="mini-switch-btn" data-dual-target="art" role="tab" aria-selected="false">建筑模型</button>
+                <div class="left-art-card">
+                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-projects.png" data-lightbox-caption="PLATE 03 · 岭南碉楼与下沉庭院展陈空间模型">
+                    <div class="char-warm-backer" aria-hidden="true"></div>
+                    <img class="compact-illus" src="./assets/illus-projects.png" alt="融合岭南碉楼元素与现代阶梯庭院的木质建筑模型水彩插画" width="760" height="1018" loading="lazy" decoding="async">
+                  </div>
                 </div>
               </div>
             </aside>
@@ -650,46 +579,28 @@
 
             <div class="project-filters" role="tablist" aria-label="按项目类型筛选">
               <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">全部精选 <span>06</span></button>
-              <button type="button" class="filter-btn" data-filter="built" role="tab" aria-selected="false">真实项目落地 <span>02</span></button>
               <button type="button" class="filter-btn" data-filter="spatial" role="tab" aria-selected="false">空间与展陈获奖 <span>02</span></button>
               <button type="button" class="filter-btn" data-filter="bim" role="tab" aria-selected="false">BIM 建模获奖 <span>02</span></button>
+              <button type="button" class="filter-btn" data-filter="built" role="tab" aria-selected="false">真实项目落地 <span>02</span></button>
             </div>
 
             <div class="project-grid" id="projectGrid">
-              <article class="project-card project-card--flagship" data-category="built" data-project-id="furniture-showroom" tabindex="0" role="button" aria-label="查看重点落地项目详情：家具厂展厅与办公区设计">
-                <div class="flagship-ribbon">★ 商业空间全案代表作</div>
+              <article class="project-card" data-category="spatial" data-project-id="ncda" tabindex="0" role="button" aria-label="查看省赛二等奖项目详情：第十三届 NCDA 未来设计师大赛">
                 <div class="project-top">
-                  <span class="project-no">01 / COMMERCIAL SHOWROOM &amp; OFFICE</span>
-                  <span class="project-badge project-badge--built">真实项目落地</span>
+                  <span class="project-no">01 / EXHIBITION DESIGN</span>
+                  <span class="project-badge project-badge--copper">省赛二等奖</span>
                 </div>
-                <h3>家具厂展厅与办公区改造设计</h3>
-                <p>承接真实甲方委托，打破原始平面局促格局，重新统筹<strong>产品展陈动线、洽谈体验区与高效办公分区</strong>，独立完成空间三维建模与高保真效果图渲染并顺利推进施工落地。</p>
+                <h3>第十三届 NCDA 全国高校数字艺术设计大赛</h3>
+                <p>融合现代数字交互与空间叙事呈现<strong>岭南碉楼建筑风格、特色与使用功能</strong>，打造沉浸式文化展陈体验。</p>
                 <div class="project-foot">
-                  <div class="project-chip-row">
-                    <span>原始平面重构</span>
-                    <span>商业展厅动线</span>
-                    <span>3D 建模与渲染</span>
-                  </div>
-                  <span class="project-more">查看方案要点 ↗</span>
-                </div>
-              </article>
-
-              <article class="project-card project-card--highlight" data-category="bim" data-project-id="villa-bim" tabindex="0" role="button" aria-label="查看一等奖项目详情：小别墅 BIM 建模大赛">
-                <div class="project-top">
-                  <span class="project-no">02 / ARCHITECTURAL BIM</span>
-                  <span class="project-badge project-badge--gold">★ 一等奖</span>
-                </div>
-                <h3>小别墅 BIM 建模大赛</h3>
-                <p>运用 <strong>Revit</strong> 根据建筑平立剖图纸完整搭建高精度三维信息模型，精准把控空间标高、楼梯屋面节点与构件参数。</p>
-                <div class="project-foot">
-                  <span class="project-tags">Revit 正向建模 · 节点深化</span>
+                  <span class="project-tags">文化展陈 · 互动空间</span>
                   <span class="project-more">详情 ↗</span>
                 </div>
               </article>
 
               <article class="project-card project-card--highlight" data-category="spatial" data-project-id="icad" tabindex="0" role="button" aria-label="查看国际银奖项目详情：第四届 ICAD 国际当代青年美术设计大赛">
                 <div class="project-top">
-                  <span class="project-no">03 / URBAN COMMERCIAL STREET</span>
+                  <span class="project-no">02 / URBAN COMMERCIAL STREET</span>
                   <span class="project-badge project-badge--gold">★ 国际赛银奖</span>
                 </div>
                 <h3>第四届 ICAD 国际当代青年美术设计大赛</h3>
@@ -700,41 +611,54 @@
                 </div>
               </article>
 
-              <article class="project-card" data-category="built" data-project-id="campus-plaza" tabindex="0" role="button" aria-label="查看落地改造项目详情：校园教学楼架空层广场改造">
+              <article class="project-card project-card--highlight" data-category="bim" data-project-id="villa-bim" tabindex="0" role="button" aria-label="查看一等奖项目详情：小别墅 BIM 建模大赛">
                 <div class="project-top">
-                  <span class="project-no">04 / PUBLIC RENOVATION</span>
-                  <span class="project-badge project-badge--built">真实项目落地</span>
+                  <span class="project-no">03 / ARCHITECTURAL BIM</span>
+                  <span class="project-badge project-badge--gold">★ 一等奖</span>
                 </div>
-                <h3>校园教学楼架空层广场改造</h3>
-                <p>针对教学楼架空层存量公区翻新改造，<strong>精准建模还原现状</strong>，激活师生交流休憩场景并落地。</p>
+                <h3>小别墅 BIM 建模大赛</h3>
+                <p>运用 <strong>Revit</strong> 根据建筑平立剖图纸完整搭建高精度三维信息模型，精准把控空间标高、楼梯屋面节点与构件参数。</p>
                 <div class="project-foot">
-                  <span class="project-tags">存量改造 · 现状还原</span>
-                  <span class="project-more">详情 ↗</span>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="spatial" data-project-id="ncda" tabindex="0" role="button" aria-label="查看省赛二等奖项目详情：第十三届 NCDA 未来设计师大赛">
-                <div class="project-top">
-                  <span class="project-no">05 / EXHIBITION DESIGN</span>
-                  <span class="project-badge project-badge--copper">省赛二等奖</span>
-                </div>
-                <h3>第十三届 NCDA 全国高校数字艺术设计大赛</h3>
-                <p>融合数字交互与空间叙事呈现<strong>岭南碉楼建筑风格与文化功能</strong>，打造沉浸式文化展陈体验。</p>
-                <div class="project-foot">
-                  <span class="project-tags">文化展陈 · 互动空间</span>
+                  <span class="project-tags">Revit 正向建模 · 节点深化</span>
                   <span class="project-more">详情 ↗</span>
                 </div>
               </article>
 
               <article class="project-card" data-category="bim" data-project-id="bim-master" tabindex="0" role="button" aria-label="查看全国二等奖项目详情：第六届 BIM 建模大师杯大赛">
                 <div class="project-top">
-                  <span class="project-no">06 / MULTI-DISCIPLINE BIM</span>
+                  <span class="project-no">04 / MULTI-DISCIPLINE BIM</span>
                   <span class="project-badge project-badge--copper">全国二等奖</span>
                 </div>
                 <h3>第六届“BIM 建模大师”杯全国大赛</h3>
                 <p>围绕<strong>房建、轨道交通、市政与装配式</strong>等工程方向展开系统化建筑信息模型构建与协同。</p>
                 <div class="project-foot">
                   <span class="project-tags">多专业 BIM · 装配式</span>
+                  <span class="project-more">详情 ↗</span>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="built" data-project-id="furniture-showroom" tabindex="0" role="button" aria-label="查看落地项目详情：家具厂展厅与办公区设计">
+                <div class="project-top">
+                  <span class="project-no">05 / COMMERCIAL INTERIOR</span>
+                  <span class="project-badge project-badge--built">真实项目落地</span>
+                </div>
+                <h3>家具厂展厅与办公区改造设计</h3>
+                <p>根据甲方要求重新规划原始平面布局，统筹<strong>产品展陈动线与办公功能分区</strong>，完成三维建模与效果图渲染落地。</p>
+                <div class="project-foot">
+                  <span class="project-tags">商业展厅 · 办公空间 · 建模渲染</span>
+                  <span class="project-more">详情 ↗</span>
+                </div>
+              </article>
+
+              <article class="project-card" data-category="built" data-project-id="campus-plaza" tabindex="0" role="button" aria-label="查看落地改造项目详情：校园教学楼架空层广场改造">
+                <div class="project-top">
+                  <span class="project-no">06 / PUBLIC RENOVATION</span>
+                  <span class="project-badge project-badge--built">真实项目落地</span>
+                </div>
+                <h3>校园教学楼架空层广场改造</h3>
+                <p>针对教学楼架空层存量公区翻新改造，<strong>精准建模还原现状</strong>，激活师生交流休憩场景并落地。</p>
+                <div class="project-foot">
+                  <span class="project-tags">存量改造 · 现状还原</span>
                   <span class="project-more">详情 ↗</span>
                 </div>
               </article>
@@ -745,7 +669,7 @@
     </section>
 
     <!-- ==================== 04 / SKILLS（蓝图冰川雾蓝 #D4E1EE | 全屏材质比对动态 -> 缩至左侧栏） ==================== -->
-    <section class="section module-section dock-section" id="skills" data-bg="212,225,238" data-palette-label="蓝图雾蓝 · 核心技能" data-section="skills" data-dock-section>
+    <section class="section module-section dock-section" id="skills" data-bg="212,225,238" data-section="skills" data-dock-section>
       <div class="container">
         <div class="module-grid">
           <div class="module-left-track">
@@ -760,52 +684,36 @@
                 </button>
               </div>
 
-              <div class="left-visual-card">
-                <div class="left-motto">
-                  <span class="motto-idx">04 / CRAFT</span>
-                  <strong>以专业连接细节</strong>
-                </div>
-
-                <div class="dock-slot">
-                  <div class="dock-actor">
-                    <div class="dual-stage" data-dual-stage>
-                      <div class="dual-panel is-active" data-dual-panel="char">
-                        <div class="visual-box" data-lightbox-src="./assets/char-swatch.png" data-lightbox-caption="04 · 以专业连接细节 — 实地把控室内材质肌理与比例">
-                          <div class="char-stage char-stage--swatch" data-char-anim="swatch">
-                            <div class="char-warm-backer" aria-hidden="true"></div>
-                            <img class="char-single-img char-motion--swatch" src="./assets/char-swatch.png" alt="手持洞石与木格栅材质样板、三角比例尺和绘图笔细细比对质感的男孩子" width="700" height="938" loading="lazy" decoding="async">
-                            <svg class="char-fx char-fx--swatch" viewBox="0 0 100 134" aria-hidden="true">
-                              <g class="fx-compass-group" transform="translate(72.5, 30.5)">
-                                <circle class="fx-compass-ring" cx="0" cy="0" r="15.5" />
-                                <circle class="fx-compass-inner" cx="0" cy="0" r="11.5" />
-                                <line class="fx-cross" x1="-19" y1="0" x2="-13" y2="0" />
-                                <line class="fx-cross" x1="13" y1="0" x2="19" y2="0" />
-                                <line class="fx-cross" x1="0" y1="-19" x2="0" y2="-13" />
-                                <line class="fx-cross" x1="0" y1="13" x2="0" y2="19" />
-                                <circle class="fx-node fx-node--pulse" cx="11" cy="-11" r="1.4" />
-                              </g>
-                            </svg>
-                            <div class="live-telemetry live-telemetry--cool" aria-hidden="true">
-                              <span class="telemetry-dot"></span>
-                              <span>材质 × 软件全栈</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div class="dual-panel" data-dual-panel="art">
-                        <div class="visual-box" data-lightbox-src="./assets/illus-skills.png" data-lightbox-caption="PLATE 04 · 室内材质样板 — 洞石、木格栅、长虹玻璃与红陶砖">
+              <div class="left-stack">
+                <div class="left-visual-card left-visual-card--char">
+                  <div class="dock-slot">
+                    <div class="dock-actor">
+                      <div class="visual-box" data-lightbox-src="./assets/char-swatch.png" data-lightbox-caption="04 · 以专业连接细节 — 实地把控室内材质肌理与比例">
+                        <div class="char-stage char-stage--swatch" data-char-anim="swatch">
                           <div class="char-warm-backer" aria-hidden="true"></div>
-                          <img class="compact-illus" src="./assets/illus-skills.png" alt="室内设计师材质样板手绘插画：洞石、木格栅、长虹玻璃、红陶砖与亚麻" width="760" height="1018" loading="lazy" decoding="async">
+                          <img class="char-single-img char-motion--swatch" src="./assets/char-swatch.png" alt="手持洞石与木格栅材质样板、三角比例尺和绘图笔细细比对质感的男孩子" width="700" height="938" loading="lazy" decoding="async">
+                          <svg class="char-fx char-fx--swatch" viewBox="0 0 100 134" aria-hidden="true">
+                            <g class="fx-compass-group" transform="translate(72.5, 30.5)">
+                              <circle class="fx-compass-ring" cx="0" cy="0" r="15.5" />
+                              <circle class="fx-compass-inner" cx="0" cy="0" r="11.5" />
+                              <line class="fx-cross" x1="-19" y1="0" x2="-13" y2="0" />
+                              <line class="fx-cross" x1="13" y1="0" x2="19" y2="0" />
+                              <line class="fx-cross" x1="0" y1="-19" x2="0" y2="-13" />
+                              <line class="fx-cross" x1="0" y1="13" x2="0" y2="19" />
+                              <circle class="fx-node fx-node--pulse" cx="11" cy="-11" r="1.4" />
+                            </g>
+                          </svg>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="mini-switcher" role="tablist" aria-label="切换材质比对动态与样板拼贴">
-                  <button type="button" class="mini-switch-btn is-active" data-dual-target="char" role="tab" aria-selected="true">人物动态</button>
-                  <button type="button" class="mini-switch-btn" data-dual-target="art" role="tab" aria-selected="false">材质样板</button>
+                <div class="left-art-card">
+                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-skills.png" data-lightbox-caption="PLATE 04 · 室内材质样板 — 洞石、木格栅、长虹玻璃与红陶砖">
+                    <div class="char-warm-backer" aria-hidden="true"></div>
+                    <img class="compact-illus" src="./assets/illus-skills.png" alt="室内设计师材质样板手绘插画：洞石、木格栅、长虹玻璃、红陶砖与亚麻" width="760" height="1018" loading="lazy" decoding="async">
+                  </div>
                 </div>
               </div>
             </aside>
@@ -941,7 +849,7 @@
     </section>
 
     <!-- ==================== 05 / CONTACT（暮光暖岩紫灰 #E4DCEB | 收官求职邀约） ==================== -->
-    <section class="section contact-section" id="contact" data-bg="228,220,235" data-palette-label="暮光暖岩 · 联系邀约" data-section="contact">
+    <section class="section contact-section" id="contact" data-bg="228,220,235" data-section="contact">
       <div class="container">
         <div class="contact-card reveal">
           <div class="contact-copy">
