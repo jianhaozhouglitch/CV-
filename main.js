@@ -4,7 +4,7 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     Project Data (Ordered 01 -> 06 Matching Project Card Grid Order)
+     Project Data (Ordered 01 -> 08 Matching Project Card Grid Order)
      ------------------------------------------------------------------------ */
   var PROJECTS = [
     {
@@ -90,6 +90,38 @@
       ],
       tools: ["现状建模还原", "存量空间改造", "SketchUp", "Enscape / Lumion", "Photoshop"],
       outcome: "校园公共空间改造项目落地"
+    },
+    {
+      id: "archive404-vr",
+      eyebrow: "07 / WEBXR & 3DGS EXHIBITION",
+      badge: "团队协作 · WebXR / VR",
+      title: "《第404号档案馆 VR》沉浸式虚拟艺术展厅",
+      summary: "香港岭南大学 ATB 硕士阶段与组员协作完成的跨平台 WebXR 虚拟艺术展厅项目。将空间策展叙事与 Vibe Coding（AI 协同编程）结合，打造从桌面浏览器到 Meta Quest VR 头显无缝漫游的四幕式记忆画廊。",
+      points: [
+        "【空间叙事与情绪光影调度】构建“纯白潜意识主展厅 → 梵高《阿尔勒的卧室》、马格里特《戈尔康达》、霍珀《夜游者》三幅名画记忆画境 → 暖木美术馆尾声”的多场景展陈动线，以材质与氛围反差强化沉浸体验。",
+        "【前沿 3D 空间技术落地】借助 Vibe Coding 协同完成基于 WebXR 与 3D Gaussian Splatting（32~112 MB 三维高斯泼溅场景）的交互开发，支持贴掌入画、信物收集、3D 空间菜单与 VR 内无缝跃迁。",
+        "【跨平台联调与团队交付】与组员协作推进场景联调、Meta Quest 适配诊断及 GitHub Pages 上线发布，拓展了空间设计师在虚拟展陈与数字互动场景的跨界落地边界。"
+      ],
+      tools: ["Vibe Coding", "WebXR / Meta Quest", "3D Gaussian Splatting", "虚拟空间策展", "团队协作交付"],
+      outcome: "团队协作上线运行（支持桌面 3D 漫游与 Meta Quest VR 沉浸体验）",
+      liveUrl: "https://jianhaozhouglitch.github.io/Archive404-VR/",
+      liveLabel: "在线体验第404号档案馆 VR ↗"
+    },
+    {
+      id: "blue-symbiosis",
+      eyebrow: "08 / INTERACTIVE BRAND WEB",
+      badge: "独立开发 · Vibe Coding",
+      title: "《蔚蓝共生计划》海洋微塑料治理与文创交互网站",
+      summary: "香港岭南大学 ATB 硕士阶段个人独立运用 Vibe Coding（AI 协同编程）从 0 到 1 构思、设计与开发上线的品牌数字交互体验站。围绕海洋微塑料再生文创与线下多感官艺术展，完整呈现商业闭环、材质溯源与高参与度 Web 互动。",
+      points: [
+        "【独立从 0 到 1 商业与体验闭环】贯通“AI 无人打捞 → 聚合物识别分类 → 绿色溶解纯化 → 再生文创成型 → 线下多感官艺术展预约”全链路，以可交互网页替代静态方案汇报，大幅增强商业说服力。",
+        "【多模块高交互前端原型自研】独立通过 Vibe Coding 构建 Canvas 100x–400x 微观分子显微镜、海洋塑料溯源手绘 GIS 地图、3D 翻转 NFT 数字护照（支持产品切换与打卡海报生成）、Canvas 声波护渔小游戏及商业反哺计算器。",
+        "【材质叙事与 O2O 空间融合】将 HDPE 等回收海洋塑料的再生工艺、NFC 碰一碰物联溯源与线下沉浸式体验展预约有机衔接，体现极强的 AI 工具驾驭力与跨学科独立交付能力。"
+      ],
+      tools: ["Vibe Coding", "HTML / CSS / Canvas JS", "交互原型设计", "品牌与体验策展", "独立全流程上线"],
+      outcome: "个人独立完成全站设计、开发与 GitHub Pages 上线交付",
+      liveUrl: "https://jianhaozhouglitch.github.io/Blue-symbiosis/",
+      liveLabel: "在线体验蔚蓝共生计划 ↗"
     }
   ];
 
@@ -619,6 +651,7 @@
   var modalPoints = document.getElementById("modalPoints");
   var modalTools = document.getElementById("modalTools");
   var modalOutcome = document.getElementById("modalOutcome");
+  var modalLiveLink = document.getElementById("modalLiveLink");
   var modalClose = document.getElementById("modalClose");
   var modalPrev = document.getElementById("modalPrev");
   var modalNext = document.getElementById("modalNext");
@@ -648,6 +681,17 @@
       span.textContent = tool;
       modalTools.appendChild(span);
     });
+
+    if (modalLiveLink) {
+      if (p.liveUrl) {
+        modalLiveLink.href = p.liveUrl;
+        modalLiveLink.textContent = p.liveLabel || "在线体验项目 ↗";
+        modalLiveLink.hidden = false;
+      } else {
+        modalLiveLink.removeAttribute("href");
+        modalLiveLink.hidden = true;
+      }
+    }
   }
 
   function openProjectModal(projectId) {
@@ -673,8 +717,16 @@
 
   projectCards.forEach(function (card) {
     var id = card.getAttribute("data-project-id");
-    card.addEventListener("click", function () { openProjectModal(id); });
+    card.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("[data-external-link]")) {
+        return;
+      }
+      openProjectModal(id);
+    });
     card.addEventListener("keydown", function (e) {
+      if (e.target && e.target.closest && e.target.closest("[data-external-link]")) {
+        return;
+      }
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         openProjectModal(id);
