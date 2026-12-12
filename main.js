@@ -622,16 +622,17 @@
       var blockTop = midY - 82;
 
       // Chapter tag pill
-      clippedBody.appendChild(createSvgEl("rect", {
+      var chipRect = createSvgEl("rect", {
         x: String(sx),
         y: String(blockTop),
         width: "130",
         height: "23",
         rx: "5",
         class: "pz-chip-bg"
-      }));
+      });
+      clippedBody.appendChild(chipRect);
       var chipTxt = createSvgEl("text", {
-        x: String(sx + 10),
+        x: String(sx + 11),
         y: String(blockTop + 15.5),
         class: "pz-chip-txt"
       });
@@ -667,17 +668,18 @@
       subEl.textContent = meta.sub;
       clippedBody.appendChild(subEl);
 
-      // Key highlight badge pill
-      clippedBody.appendChild(createSvgEl("rect", {
+      // Key highlight badge pill (auto-sized to exact rendered text width)
+      var badgeRect = createSvgEl("rect", {
         x: String(sx),
         y: String(blockTop + 122),
         width: "168",
         height: "27",
         rx: "13.5",
         class: "pz-badge-bg"
-      }));
+      });
+      clippedBody.appendChild(badgeRect);
       var badgeTxt = createSvgEl("text", {
-        x: String(sx + 13),
+        x: String(sx + 14),
         y: String(blockTop + 139.5),
         class: "pz-badge-txt"
       });
@@ -725,6 +727,10 @@
         cx: cx,
         cy: cy,
         group: pieceG,
+        chipRect: chipRect,
+        chipTxt: chipTxt,
+        badgeRect: badgeRect,
+        badgeTxt: badgeTxt,
         slotPath: slotPath,
         tracePath: tracePath,
         snapRim: snapRim,
@@ -735,6 +741,7 @@
     boardGroup.appendChild(slotsLayer);
     boardGroup.appendChild(puzzlePiecesLayer);
     puzzleSvg.appendChild(boardGroup);
+    fitPuzzlePillWidths();
 
     // Build fullscreen edge-inward jigsaw carve overlay SVG (sits above <main> during contraction)
     if (puzzleCarveSvg) {
@@ -771,6 +778,23 @@
       carveGroupEl.appendChild(carveInnerEl);
       puzzleCarveSvg.appendChild(carveGroupEl);
     }
+  }
+
+  function fitPuzzlePillWidths() {
+    puzzlePieces.forEach(function (piece) {
+      if (piece.chipRect && piece.chipTxt && typeof piece.chipTxt.getComputedTextLength === "function") {
+        var cw = piece.chipTxt.getComputedTextLength();
+        if (cw > 10) {
+          piece.chipRect.setAttribute("width", String(Math.ceil(cw) + 22));
+        }
+      }
+      if (piece.badgeRect && piece.badgeTxt && typeof piece.badgeTxt.getComputedTextLength === "function") {
+        var bw = piece.badgeTxt.getComputedTextLength();
+        if (bw > 10) {
+          piece.badgeRect.setAttribute("width", String(Math.ceil(bw) + 28));
+        }
+      }
+    });
   }
 
   buildJigsawBoard();
@@ -814,10 +838,10 @@
       bh = puzzleBoardWrap.offsetHeight;
     }
 
-    // 1. Start scale: innermost safe rect strictly exceeds all 4 viewport edges
+    // 1. Start scale: innermost safe rect sits right outside all 4 viewport edges so contour appears immediately
     var safeHalfPxW = Math.max(20, (132 / PZ_BW) * bw);
     var safeHalfPxH = Math.max(20, (112 / PZ_BH) * bh);
-    carveStartScale = Math.max(4.8, Math.min(11.5, Math.max((vw * 0.56) / safeHalfPxW, (vh * 0.56) / safeHalfPxH)));
+    carveStartScale = Math.max(4.4, Math.min(11.0, Math.max((vw * 0.515) / safeHalfPxW, (vh * 0.515) / safeHalfPxH)));
 
     // 2. Frame scale: outer jigsaw silhouette (with ears) sits cleanly inside viewport around frozen content
     var outerHalfPxW = Math.max(30, (256 / PZ_BW) * bw);
@@ -996,30 +1020,21 @@
           lastTopPieceIdx = i;
         }
 
-        // 4-Beat Native-Sticky Freeze -> Shrink-Together -> Cover-Reveal -> Snap -> Recede:
-        // [0.00 -> 0.22] Native CSS position:sticky freezes content page (0px jitter!); contour flies in!
-        // [0.22 -> 0.46] Contour shrinks (carveFrameScale -> carveMidScale); content scales 1:1 with it!
-        // [0.34 -> 0.48] Puzzle illustrated cover slowly fades in; cutting curtain dissolves to real board!
-        // [0.46 -> 0.76] Piece smoothly flies from center (carveMidScale -> 1.0) & snaps into board slot!
+        // Unified Simultaneous Contraction -> Cover-Reveal -> Snap -> Recede:
+        // [0.00 -> 0.46] Native position:sticky freezes page (0px jitter); contour sweeps in from edges
+        //                AND content page IMMEDIATELY shrinks smoothly together with it (1.0 -> 0.56)!
+        // [0.30 -> 0.46] Puzzle illustrated cover slowly fades in; cutting curtain dissolves to real board!
+        // [0.45 -> 0.76] Piece smoothly flies from center (carveMidScale -> 1.0) & snaps into board slot!
         // [0.76 -> 1.00] Board recedes to background; next module rises cleanly on top!
-        var frameEnd = 0.22;
         var shrinkEnd = 0.46;
-        var coverStart = 0.34;
-        var coverEnd = 0.48;
-        var flyStart = 0.46;
+        var coverStart = 0.30;
+        var coverEnd = 0.46;
+        var flyStart = 0.45;
         var flyEnd = b.isFinale ? 0.78 : 0.76;
 
-        var cScale;
-        var contentScale = 1;
-        if (p <= frameEnd) {
-          var e1 = smootherstep(p / frameEnd);
-          cScale = carveStartScale * Math.pow(carveFrameScale / carveStartScale, e1);
-          contentScale = 1;
-        } else {
-          var e2 = smootherstep((p - frameEnd) / (shrinkEnd - frameEnd));
-          cScale = carveFrameScale * Math.pow(carveMidScale / carveFrameScale, e2);
-          contentScale = cScale / carveFrameScale;
-        }
+        var shrinkE = smootherstep(p / shrinkEnd);
+        var cScale = carveStartScale * Math.pow(carveMidScale / carveStartScale, shrinkE);
+        var contentScale = Math.pow(0.56, shrinkE);
 
         var coverT = smootherstep((p - coverStart) / (coverEnd - coverStart));
         var curtainFadeOut = smootherstep((p - (coverStart + 0.02)) / (coverEnd - coverStart));
@@ -1028,7 +1043,7 @@
 
         secVis[i] = Math.min(secVis[i], visNow);
         if (visNow > 0.005) {
-          secMatte[i] = smootherstep(p / 0.08);
+          secMatte[i] = smootherstep(p / 0.06);
           secScale[i] = contentScale;
           secScaling[i] = contentScale < 0.9995;
         }
@@ -1043,7 +1058,7 @@
           carveOutlineOp = cOutline;
         }
 
-        var enterFocus = smootherstep((p - 0.16) / 0.16);
+        var enterFocus = smootherstep((p - 0.14) / 0.16);
         if (!b.isFinale) {
           var exitFocus = 1 - smootherstep((p - 0.78) / 0.20);
           focus = Math.max(focus, Math.min(enterFocus, exitFocus));
@@ -1130,11 +1145,9 @@
       } else {
         var displayCount = Math.max(snappedCount, ap >= flyEndHud - 0.02 ? activeBridge.idx + 1 : activeBridge.idx);
         puzzleHudCount.textContent = displayCount + " / 6";
-        if (ap < 0.22) {
-          puzzleHudText.textContent = meta.label + " · 拼图轮廓自边缘收束";
-        } else if (ap < 0.36) {
-          puzzleHudText.textContent = meta.label + " · 内容随拼图同步缩小";
-        } else if (ap < 0.48) {
+        if (ap < 0.32) {
+          puzzleHudText.textContent = meta.label + " · 轮廓收束 · 内容同步缩小";
+        } else if (ap < 0.46) {
           puzzleHudText.textContent = meta.label + " · 显现拼图封面";
         } else if (ap < flyEndHud) {
           puzzleHudText.textContent = meta.label + " · 拼图自动归位中";
@@ -1927,6 +1940,7 @@
   });
 
   function rebuildAllMetrics() {
+    fitPuzzlePillWidths();
     document.body.classList.add("is-measuring");
     rebuildDockMetrics();
     rebuildPuzzleMetrics();

@@ -476,14 +476,20 @@ strong {
   z-index: 5;
 }
 
-/* Native GPU Compositor Sticky Runway for Zero-Jitter Freeze + Scale-Down Transition */
+/* Native GPU Compositor Sticky Runway (::after lives inside content-box so sticky travels full runway!) */
 .puzzle-stage-wrap {
   position: relative;
-  padding-bottom: 152svh;
 }
 
-.puzzle-stage-wrap--finale {
-  padding-bottom: 220svh;
+.puzzle-stage-wrap::after {
+  content: "";
+  display: block;
+  height: 152svh;
+  pointer-events: none;
+}
+
+.puzzle-stage-wrap--finale::after {
+  height: 220svh;
 }
 
 .puzzle-stage-wrap > .section {
@@ -2642,6 +2648,11 @@ body.is-measuring .puzzle-stage-wrap > .section {
   font-weight: 600;
 }
 
+.sec-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .credentials-split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3315,12 +3326,12 @@ body.is-measuring .puzzle-stage-wrap > .section {
     max-height: calc(100svh - 140px);
   }
 
-  .puzzle-stage-wrap {
-    padding-bottom: 128svh;
+  .puzzle-stage-wrap::after {
+    height: 128svh;
   }
 
-  .puzzle-stage-wrap--finale {
-    padding-bottom: 185svh;
+  .puzzle-stage-wrap--finale::after {
+    height: 185svh;
   }
 
   .puzzle-finale-bar {
@@ -3451,9 +3462,9 @@ body.is-measuring .puzzle-stage-wrap > .section {
   .puzzle-carve-layer {
     display: none !important;
   }
-  .puzzle-stage-wrap,
-  .puzzle-stage-wrap--finale {
-    padding-bottom: 0 !important;
+  .puzzle-stage-wrap::after,
+  .puzzle-stage-wrap--finale::after {
+    display: none !important;
   }
   .puzzle-stage-wrap > .section {
     position: relative !important;
@@ -3524,9 +3535,9 @@ body.is-measuring .puzzle-stage-wrap > .section {
     padding: 0 !important;
   }
 
-  .puzzle-stage-wrap,
-  .puzzle-stage-wrap--finale {
-    padding-bottom: 0 !important;
+  .puzzle-stage-wrap::after,
+  .puzzle-stage-wrap--finale::after {
+    display: none !important;
   }
 
   .section,
@@ -3567,9 +3578,9 @@ body.is-measuring .puzzle-stage-wrap > .section {
   .puzzle-carve-layer {
     display: none !important;
   }
-  .puzzle-stage-wrap,
-  .puzzle-stage-wrap--finale {
-    padding-bottom: 0 !important;
+  .puzzle-stage-wrap::after,
+  .puzzle-stage-wrap--finale::after {
+    display: none !important;
   }
   .puzzle-stage-wrap > .section {
     position: relative !important;
