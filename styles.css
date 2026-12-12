@@ -158,6 +158,346 @@ strong {
 }
 
 /* --------------------------------------------------------------------------
+   6-Piece Interlocking Architectural Jigsaw Puzzle Layer
+   -------------------------------------------------------------------------- */
+.puzzle-layer {
+  --puzzle-focus: 0;
+  --puzzle-hud-op: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px clamp(14px, 3.8vw, 48px) 64px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.puzzle-layer.is-finale {
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.puzzle-board-wrap {
+  position: relative;
+  width: min(86vw, 1020px);
+  max-height: calc(100svh - 150px);
+  aspect-ratio: 1200 / 720;
+  opacity: calc(0.42 + var(--puzzle-focus) * 0.58);
+  transform: scale(calc(0.955 + var(--puzzle-focus) * 0.045));
+  transform-origin: center center;
+  will-change: opacity, transform;
+}
+
+.puzzle-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.pz-board-frame {
+  fill: rgba(255, 255, 255, 0.20);
+  stroke: rgba(21, 32, 28, 0.24);
+  stroke-width: 1.6;
+}
+
+.pz-slot {
+  fill: rgba(255, 255, 255, 0.22);
+  stroke: rgba(21, 32, 28, 0.34);
+  stroke-width: 1.6;
+  stroke-dasharray: 8 6;
+  transition: fill 0.28s ease, stroke 0.28s ease, stroke-width 0.28s ease;
+}
+
+.pz-slot.is-target {
+  fill: rgba(200, 90, 50, 0.11);
+  stroke: rgba(200, 90, 50, 0.80);
+  stroke-width: 2.6;
+  stroke-dasharray: 9 5;
+}
+
+.pz-slot-num {
+  font-family: var(--mono);
+  font-size: 32px;
+  font-weight: 700;
+  fill: rgba(21, 32, 28, 0.20);
+  text-anchor: middle;
+  letter-spacing: 0.12em;
+}
+
+.pz-slot-name {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  fill: rgba(21, 32, 28, 0.28);
+  text-anchor: middle;
+  letter-spacing: 0.14em;
+}
+
+.pz-piece-group {
+  will-change: transform, opacity;
+}
+
+.pz-piece-seam {
+  fill: none;
+  stroke: rgba(21, 32, 28, 0.28);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
+
+.pz-piece-inner-hi {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.pz-trace-outline {
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.pz-snap-rim {
+  fill: none;
+  stroke: var(--copper-bright);
+  stroke-width: 8;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.pz-chip-bg {
+  fill: var(--dark-card);
+}
+
+.pz-chip-txt {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--copper-bright);
+  letter-spacing: 0.12em;
+}
+
+.pz-title {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 700;
+  fill: var(--ink);
+  letter-spacing: 0.03em;
+}
+
+.pz-sub {
+  font-family: var(--sans);
+  font-size: 11.8px;
+  font-weight: 500;
+  fill: var(--ink-soft);
+}
+
+.pz-badge-bg {
+  fill: rgba(255, 255, 255, 0.76);
+  stroke: rgba(21, 32, 28, 0.14);
+  stroke-width: 1;
+}
+
+.pz-badge-txt {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--copper-deep);
+}
+
+.pz-reg-mark {
+  stroke: rgba(21, 32, 28, 0.22);
+  stroke-width: 1.1;
+  fill: none;
+}
+
+.puzzle-layer.is-finale .pz-piece-group {
+  cursor: pointer;
+}
+
+.puzzle-layer.is-finale .pz-piece-group:hover .pz-piece-seam {
+  stroke: var(--copper);
+  stroke-width: 3.4;
+}
+
+.puzzle-hud {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(14px, 2.8svh, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translate3d(-50%, calc((1 - var(--puzzle-hud-op)) * 18px), 0);
+  opacity: var(--puzzle-hud-op);
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.puzzle-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(22, 38, 33, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 28px -8px rgba(18, 32, 27, 0.32);
+  color: var(--dark-ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.puzzle-hud-count {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--copper-bright);
+  letter-spacing: 0.08em;
+}
+
+.puzzle-hud-sep {
+  opacity: 0.45;
+}
+
+.puzzle-finale-bar {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.puzzle-layer.is-finale .puzzle-finale-bar {
+  display: inline-flex;
+}
+
+.puzzle-finale-top {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--copper);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 11.5px;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-out-expo);
+}
+
+.puzzle-finale-top:hover {
+  background: var(--copper-deep);
+  transform: translateY(-1px);
+}
+
+/* Fullscreen Edge-Inward Jigsaw Carve Curtain (Sits Above <main> While Screen Edges Contract Into Jigsaw Shape) */
+.puzzle-carve-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px clamp(14px, 3.8vw, 48px) 64px;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.puzzle-carve-wrap {
+  position: relative;
+  width: min(86vw, 1020px);
+  max-height: calc(100svh - 150px);
+  aspect-ratio: 1200 / 720;
+}
+
+.puzzle-carve-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.pz-carve-curtain {
+  fill: rgba(var(--bg-mid), 0.95);
+  fill-rule: evenodd;
+}
+
+.pz-carve-curtain-tint {
+  fill: rgba(21, 32, 28, 0.085);
+  fill-rule: evenodd;
+}
+
+.pz-carve-curtain-grid {
+  fill: url(#pzCarveGrid);
+  fill-rule: evenodd;
+}
+
+.pz-carve-outline-glow {
+  fill: none;
+  stroke: rgba(200, 90, 50, 0.36);
+  stroke-width: 14px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pz-carve-outline {
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.pz-carve-outline-inner {
+  fill: none;
+  stroke: rgba(21, 32, 28, 0.62);
+  stroke-width: 1.25px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+#mainContent {
+  position: relative;
+  z-index: 5;
+}
+
+/* Native GPU Compositor Sticky Runway for Zero-Jitter Freeze + Scale-Down Transition */
+.puzzle-stage-wrap {
+  position: relative;
+  padding-bottom: 152svh;
+}
+
+.puzzle-stage-wrap--finale {
+  padding-bottom: 220svh;
+}
+
+.puzzle-stage-wrap > .section {
+  position: sticky;
+  top: var(--sec-sticky-top, 0px);
+}
+
+body.is-measuring .puzzle-stage-wrap > .section {
+  position: relative !important;
+  top: auto !important;
+  transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
    Top Scroll Progress Bar
    -------------------------------------------------------------------------- */
 .progress-track {
@@ -524,6 +864,13 @@ strong {
 .section {
   position: relative;
   scroll-margin-top: 0;
+  opacity: var(--sec-vis, 1);
+  background: rgba(var(--sec-bg, 248, 236, 220), var(--sec-matte, 0));
+  will-change: opacity, transform;
+}
+
+.section.is-puzzle-hidden {
+  pointer-events: none;
 }
 
 .contact-section {
@@ -2437,7 +2784,11 @@ strong {
    05 / Contact Section
    -------------------------------------------------------------------------- */
 .contact-section {
-  padding: clamp(40px, 5.5vw, 72px) 0 42px;
+  min-height: 108svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(64px, 7.5vw, 96px) 0 clamp(76px, 9svh, 112px);
 }
 
 .contact-card {
@@ -2953,6 +3304,31 @@ strong {
     display: none;
   }
 
+  .puzzle-layer,
+  .puzzle-carve-layer {
+    padding: 64px 10px 58px;
+  }
+
+  .puzzle-board-wrap,
+  .puzzle-carve-wrap {
+    width: 94vw;
+    max-height: calc(100svh - 140px);
+  }
+
+  .puzzle-stage-wrap {
+    padding-bottom: 128svh;
+  }
+
+  .puzzle-stage-wrap--finale {
+    padding-bottom: 185svh;
+  }
+
+  .puzzle-finale-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+  }
+
   .module-grid {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -3072,6 +3448,27 @@ strong {
     --right-opacity: 1 !important;
     --right-y: 0px !important;
   }
+  .puzzle-carve-layer {
+    display: none !important;
+  }
+  .puzzle-stage-wrap,
+  .puzzle-stage-wrap--finale {
+    padding-bottom: 0 !important;
+  }
+  .puzzle-stage-wrap > .section {
+    position: relative !important;
+    top: auto !important;
+  }
+  .puzzle-layer {
+    --puzzle-focus: 0 !important;
+    --puzzle-hud-op: 0 !important;
+  }
+  .section {
+    opacity: 1 !important;
+    transform: none !important;
+    background: transparent !important;
+    pointer-events: auto !important;
+  }
   .dock-stage-headline {
     display: none !important;
   }
@@ -3101,6 +3498,8 @@ strong {
   }
 
   .ambient-canvas,
+  .puzzle-layer,
+  .puzzle-carve-layer,
   .progress-track,
   .topbar,
   .mobile-drawer,
@@ -3125,11 +3524,22 @@ strong {
     padding: 0 !important;
   }
 
+  .puzzle-stage-wrap,
+  .puzzle-stage-wrap--finale {
+    padding-bottom: 0 !important;
+  }
+
   .section,
   .module-section,
   .hero-section,
   .contact-section {
+    position: relative !important;
+    top: auto !important;
     min-height: auto !important;
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    background: transparent !important;
     padding: 0 0 11pt !important;
   }
 
@@ -3153,6 +3563,27 @@ strong {
     --dock-stage-opacity: 0 !important;
     --right-opacity: 1 !important;
     --right-y: 0px !important;
+  }
+  .puzzle-carve-layer {
+    display: none !important;
+  }
+  .puzzle-stage-wrap,
+  .puzzle-stage-wrap--finale {
+    padding-bottom: 0 !important;
+  }
+  .puzzle-stage-wrap > .section {
+    position: relative !important;
+    top: auto !important;
+  }
+  .puzzle-layer {
+    --puzzle-focus: 0 !important;
+    --puzzle-hud-op: 0 !important;
+  }
+  .section {
+    opacity: 1 !important;
+    transform: none !important;
+    background: transparent !important;
+    pointer-events: auto !important;
   }
   .dock-stage-headline {
     display: none !important;

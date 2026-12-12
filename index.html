@@ -21,6 +21,31 @@
     <div class="drafting-axis"></div>
   </div>
 
+  <!-- 6-Piece Interlocking Architectural Jigsaw Background & Transition Stage -->
+  <div class="puzzle-layer" id="puzzleLayer" aria-hidden="true">
+    <div class="puzzle-board-wrap" id="puzzleBoardWrap">
+      <svg class="puzzle-svg" id="puzzleSvg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="六模块建筑空间拼图总览"></svg>
+    </div>
+    <div class="puzzle-hud" id="puzzleHud">
+      <div class="puzzle-hud-pill">
+        <span class="puzzle-hud-count" id="puzzleHudCount">0 / 6</span>
+        <span class="puzzle-hud-sep" aria-hidden="true">·</span>
+        <span class="puzzle-hud-text" id="puzzleHudText">继续下滑 · 显现拼图轮廓</span>
+      </div>
+      <div class="puzzle-finale-bar" id="puzzleFinaleBar">
+        <span class="puzzle-finale-tip">点击任意拼图模块即可快速跳转回看</span>
+        <a class="puzzle-finale-top" href="#home">返回顶部 ↑</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Viewport-Edge-Inward Jigsaw Contour Carve Overlay (Runs Above Active Module During Contraction) -->
+  <div class="puzzle-carve-layer" id="puzzleCarveLayer" aria-hidden="true">
+    <div class="puzzle-carve-wrap" id="puzzleCarveWrap">
+      <svg class="puzzle-carve-svg" id="puzzleCarveSvg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </div>
+
   <!-- Top Reading Progress Line -->
   <div class="progress-track" aria-hidden="true">
     <div class="progress-bar" id="progressBar"></div>
@@ -109,6 +134,7 @@
 
   <main id="mainContent">
     <!-- ==================== 00 / HERO（暖杏奶油 #F8ECDC | 全屏拉尺动态 -> 缩至左侧栏） ==================== -->
+    <div class="puzzle-stage-wrap" data-puzzle-stage="0">
     <section class="section module-section dock-section" id="home" data-bg="248,236,220" data-section="home" data-dock-section>
       <div class="container">
         <div class="module-grid">
@@ -234,8 +260,10 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- ==================== 01 / EDUCATION（青瓷鼠尾草 #D5E6DA | 全屏体块研习动态 -> 缩至左侧栏） ==================== -->
+    <div class="puzzle-stage-wrap" data-puzzle-stage="1">
     <section class="section module-section dock-section" id="education" data-bg="213,230,218" data-section="education" data-dock-section>
       <div class="container">
         <div class="module-grid">
@@ -389,8 +417,10 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- ==================== 02 / PROJECTS（琥珀燕麦金 #F2E4C6 | 全屏模型拼装动态 -> 缩至左侧栏） ==================== -->
+    <div class="puzzle-stage-wrap" data-puzzle-stage="2">
     <section class="section module-section dock-section" id="projects" data-bg="242,228,198" data-section="projects" data-dock-section>
       <div class="container">
         <div class="module-grid">
@@ -571,8 +601,10 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- ==================== 03 / SKILLS（蓝图冰川雾蓝 #D4E1EE | 全屏材质比对动态 -> 缩至左侧栏） ==================== -->
+    <div class="puzzle-stage-wrap" data-puzzle-stage="3">
     <section class="section module-section dock-section" id="skills" data-bg="212,225,238" data-section="skills" data-dock-section>
       <div class="container">
         <div class="module-grid">
@@ -758,8 +790,10 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- ==================== 04 / EXPERIENCE（赤陶暖粉砂 #F1DACC | 全屏工位电脑动态 -> 缩至左侧栏） ==================== -->
+    <div class="puzzle-stage-wrap" data-puzzle-stage="4">
     <section class="section module-section dock-section" id="experience" data-bg="241,218,204" data-section="experience" data-dock-section>
       <div class="container">
         <div class="module-grid">
@@ -895,8 +929,10 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- ==================== 05 / CONTACT（暮光暖岩紫灰 #E4DCEB | 收官求职邀约） ==================== -->
+    <div class="puzzle-stage-wrap puzzle-stage-wrap--finale" data-puzzle-stage="5">
     <section class="section contact-section" id="contact" data-bg="228,220,235" data-section="contact">
       <div class="container">
         <div class="contact-card reveal">
@@ -940,6 +976,7 @@
         </footer>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- Project Detail Modal -->
