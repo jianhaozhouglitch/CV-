@@ -490,7 +490,10 @@
               <article class="project-card" data-category="spatial" data-project-id="ncda" tabindex="0" role="button" aria-label="查看省赛二等奖项目详情：第十三届 NCDA 未来设计师大赛">
                 <div class="project-top">
                   <span class="project-no">01 / EXHIBITION DESIGN</span>
-                  <span class="project-badge project-badge--copper">省赛二等奖</span>
+                  <span class="project-top-right">
+                    <time class="project-date" datetime="2025-08">2025.08</time>
+                    <span class="project-badge project-badge--copper">省赛二等奖</span>
+                  </span>
                 </div>
                 <h3>第十三届 NCDA 全国高校数字艺术设计大赛</h3>
                 <p>融合现代数字交互与空间叙事呈现<strong>岭南碉楼建筑风格、特色与使用功能</strong>，打造沉浸式文化展陈体验。</p>
@@ -503,7 +506,10 @@
               <article class="project-card project-card--highlight" data-category="spatial" data-project-id="icad" tabindex="0" role="button" aria-label="查看国际银奖项目详情：第四届 ICAD 国际当代青年美术设计大赛">
                 <div class="project-top">
                   <span class="project-no">02 / URBAN COMMERCIAL STREET</span>
-                  <span class="project-badge project-badge--gold">★ 国际赛银奖</span>
+                  <span class="project-top-right">
+                    <time class="project-date" datetime="2024-08">2024.08</time>
+                    <span class="project-badge project-badge--gold">★ 国际赛银奖</span>
+                  </span>
                 </div>
                 <h3>第四届 ICAD 国际当代青年美术设计大赛</h3>
                 <p>参与<strong>广州市从化区太平商业步行街</strong>优化改造设计，重塑沿街商业界面、人行动线与公共停留节点活力。</p>
@@ -513,28 +519,34 @@
                 </div>
               </article>
 
+              <article class="project-card" data-category="bim" data-project-id="bim-master" tabindex="0" role="button" aria-label="查看全国二等奖项目详情：第七届建模大师杯全国 BIM 建模大赛">
+                <div class="project-top">
+                  <span class="project-no">03 / MULTI-DISCIPLINE BIM</span>
+                  <span class="project-top-right">
+                    <time class="project-date" datetime="2024-06">2024.06</time>
+                    <span class="project-badge project-badge--copper">全国二等奖</span>
+                  </span>
+                </div>
+                <h3>第七届“建模大师杯”全国 BIM 建模大赛</h3>
+                <p>围绕<strong>《新兴学校建设项目设计》</strong>及房建、装配式等工程方向展开系统化建筑信息模型构建与多专业协同。</p>
+                <div class="project-foot">
+                  <span class="project-tags">多专业 BIM · 装配式</span>
+                  <span class="project-more">详情 ↗</span>
+                </div>
+              </article>
+
               <article class="project-card project-card--highlight" data-category="bim" data-project-id="villa-bim" tabindex="0" role="button" aria-label="查看一等奖项目详情：小别墅 BIM 建模大赛">
                 <div class="project-top">
-                  <span class="project-no">03 / ARCHITECTURAL BIM</span>
-                  <span class="project-badge project-badge--gold">★ 一等奖</span>
+                  <span class="project-no">04 / ARCHITECTURAL BIM</span>
+                  <span class="project-top-right">
+                    <time class="project-date" datetime="2024-01">2024.01</time>
+                    <span class="project-badge project-badge--gold">★ 一等奖</span>
+                  </span>
                 </div>
                 <h3>小别墅 BIM 建模大赛</h3>
                 <p>运用 <strong>Revit</strong> 根据建筑平立剖图纸完整搭建高精度三维信息模型，精准把控空间标高、楼梯屋面节点与构件参数。</p>
                 <div class="project-foot">
                   <span class="project-tags">Revit 正向建模 · 节点深化</span>
-                  <span class="project-more">详情 ↗</span>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="bim" data-project-id="bim-master" tabindex="0" role="button" aria-label="查看全国二等奖项目详情：第六届 BIM 建模大师杯大赛">
-                <div class="project-top">
-                  <span class="project-no">04 / MULTI-DISCIPLINE BIM</span>
-                  <span class="project-badge project-badge--copper">全国二等奖</span>
-                </div>
-                <h3>第六届“BIM 建模大师”杯全国大赛</h3>
-                <p>围绕<strong>房建、轨道交通、市政与装配式</strong>等工程方向展开系统化建筑信息模型构建与协同。</p>
-                <div class="project-foot">
-                  <span class="project-tags">多专业 BIM · 装配式</span>
                   <span class="project-more">详情 ↗</span>
                 </div>
               </article>
@@ -993,6 +1005,7 @@
   <!-- Project Detail Modal -->
   <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">
+      <div class="modal-scroll">
       <div class="modal-head">
         <div>
           <span class="modal-eyebrow" id="modalEyebrow">01 / EXHIBITION DESIGN</span>
@@ -1018,6 +1031,14 @@
         </div>
       </div>
 
+      <div class="modal-media-section" id="modalMediaSection" hidden>
+        <div class="modal-media-head">
+          <h4 id="modalMediaHeading">荣誉证书与成果附件</h4>
+          <span>点击图片可全屏放大查看</span>
+        </div>
+        <div class="modal-media-grid" id="modalMediaGrid"></div>
+      </div>
+
       <div class="modal-foot">
         <div class="modal-nav-btns">
           <button type="button" class="btn-ghost" id="modalPrev">← 上一个项目</button>
@@ -1029,6 +1050,7 @@
             邮件索取完整图纸与作品集 ↗
           </a>
         </div>
+      </div>
       </div>
     </div>
   </div>

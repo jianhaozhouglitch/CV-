@@ -12,56 +12,84 @@
       eyebrow: "01 / EXHIBITION DESIGN",
       badge: "省赛二等奖",
       title: "第十三届 NCDA 未来设计师·全国高校数字艺术设计大赛",
-      summary: "围绕岭南碉楼文化遗产展开数字互动展陈空间设计，将传统建筑风格、防御结构特征与历史使用功能转化为当代观众可感知的沉浸式展览体验。",
+      summary: "获奖作品《时空穿梭》江门碉楼艺术体验馆空间设计（人居环境规划与设计组）。围绕岭南碉楼文化遗产展开数字互动展陈空间设计，将传统建筑风格、防御结构特征与历史使用功能转化为当代观众可感知的沉浸式展览体验。",
       points: [
-        "提炼碉楼立面比例、拱券语汇与防御性空间特色，转译为当代展陈空间的结构秩序。",
-        "结合现代数字科技与互动展览装置，降低大众理解传统建筑文化的门槛。",
+        "提炼江门碉楼立面比例、拱券语汇与防御性空间特色，转译为当代艺术体验馆的结构秩序。",
+        "结合现代数字科技与互动展览装置，降低大众理解传统岭南建筑文化的门槛。",
         "兼顾观展流线组织与沉浸氛围营造，增强展区叙事连续性与互动参与感。"
       ],
       tools: ["空间叙事", "互动展陈", "SketchUp", "D5 Render", "Photoshop"],
-      outcome: "第十三届 NCDA 省赛二等奖"
+      outcome: "第十三届 NCDA 广东赛区二等奖（2025年8月）",
+      media: [
+        {
+          src: "./assets/cert-ncda.jpg",
+          alt: "2025 NCDA 第13届未来设计师全国高校数字艺术设计大赛广东赛区二等奖荣誉证书（周健豪《时空穿梭》江门碉楼艺术体验馆空间设计）",
+          caption: "2025 NCDA 广东赛区二等奖荣誉证书 · 《时空穿梭》江门碉楼艺术体验馆空间设计"
+        }
+      ]
     },
     {
       id: "icad",
       eyebrow: "02 / URBAN COMMERCIAL STREET",
       badge: "★ 国际赛银奖",
       title: "第四届 ICAD 国际当代青年美术设计大赛",
-      summary: "参与广州市从化区太平商业步行街优化改造设计，立足既有街区风貌与商业运营需求，系统提升步行尺度的空间活力与视觉识别度。",
+      summary: "获奖作品《城市的连接-从化太平商业步行街改造》。立足广州市从化区太平商业步行街既有风貌与商业运营需求，系统提升步行尺度的空间活力与视觉识别度。",
       points: [
         "基于从化太平商业步行街现状调研，梳理人行动线、节点滞留空间与沿街商业界面问题。",
         "通过节点微更新与公共设施优化，改善街区步行舒适度与夜间商业氛围。",
         "平衡在地文化延续与现代商业消费体验，打造更具吸引力的社区商业步行街。"
       ],
       tools: ["城市更新", "商业步行街改造", "AutoCAD", "SketchUp", "Enscape / Lumion"],
-      outcome: "第四届 ICAD 国际当代青年美术设计大赛 银奖"
+      outcome: "第四届 ICAD 国际当代青年美术设计大赛 银奖（2024年8月）",
+      media: [
+        {
+          src: "./assets/cert-icad.jpg",
+          alt: "第四届 ICAD 国际当代青年美术设计大赛银奖获奖证书（周健豪《城市的连接-从化太平商业步行街改造》）",
+          caption: "第四届 ICAD 国际赛银奖获奖证书 · 《城市的连接-从化太平商业步行街改造》"
+        }
+      ]
+    },
+    {
+      id: "bim-master",
+      eyebrow: "03 / MULTI-DISCIPLINE BIM",
+      badge: "全国二等奖",
+      title: "2024 年第七届“建模大师杯”全国建筑信息模型（BIM）建模大赛",
+      summary: "获奖项目《新兴学校建设项目设计》。围绕公共建筑及房建、轨道交通、市政与装配式等多元工程方向开展建筑信息模型竞赛，全面锻炼高精度的多专业构件搭建与信息协同能力。",
+      points: [
+        "依据竞赛图纸规范完成《新兴学校建设项目设计》建筑、结构及专项构件的系统化 BIM 信息模型搭建。",
+        "熟悉房建、轨道交通、市政与装配式方向的建模标准与空间逻辑。",
+        "强化模型准确度、构件参数化表达及工程图纸校核能力，为实际室内落地奠定技术支撑。"
+      ],
+      tools: ["Revit", "AutoCAD", "BIM 建模规范", "装配式与房建协同"],
+      outcome: "2024 年第七届“建模大师杯”全国 BIM 建模大赛 二等奖（2024年6月）",
+      media: [
+        {
+          src: "./assets/cert-bim-master.jpg",
+          alt: "2024年第七届建模大师杯全国建筑信息模型（BIM）建模大赛二等奖荣誉证书（周健豪《新兴学校建设项目设计》）",
+          caption: "2024 第七届“建模大师杯”全国 BIM 建模大赛二等奖荣誉证书 · 《新兴学校建设项目设计》"
+        }
+      ]
     },
     {
       id: "villa-bim",
-      eyebrow: "03 / ARCHITECTURAL BIM",
+      eyebrow: "04 / ARCHITECTURAL BIM",
       badge: "★ 一等奖",
       title: "小别墅 BIM 建模大赛",
-      summary: "运用 Revit 根据项目原始平面图完整搭建小别墅建筑信息模型，在体块关系、空间标高、门窗构件及图纸一致性方面斩获一等奖。",
+      summary: "参加上海红瓦信息科技有限公司（红瓦科技）举办的“小别墅 BIM 建模大赛”，运用 Revit 根据原始建筑图纸完整搭建高精度三维信息模型，在体块关系、空间标高、门窗构件及图纸一致性方面斩获一等奖。",
       points: [
         "准确识读建筑平面图与立剖面关系，高效构建完整的小别墅 Revit 信息模型。",
         "细致把控建筑内外空间尺度、楼梯与屋面节点构造，确保模型几何严谨无冲突。",
         "输出规范视图与清晰的空间表达，以高完成度与精度获评竞赛一等奖。"
       ],
       tools: ["Revit", "AutoCAD", "建筑信息模型", "节点深化"],
-      outcome: "小别墅 BIM 建模大赛 一等奖"
-    },
-    {
-      id: "bim-master",
-      eyebrow: "04 / MULTI-DISCIPLINE BIM",
-      badge: "全国二等奖",
-      title: "第六届“BIM 建模大师”杯全国建筑信息模型大赛",
-      summary: "围绕房建、轨道交通、市政与装配式等多元工程方向开展建筑信息模型竞赛，全面锻炼高精度的多专业构件搭建与信息协同能力。",
-      points: [
-        "依据竞赛图纸规范完成建筑、结构及专项构件的系统化 BIM 信息模型搭建。",
-        "熟悉房建、轨道交通、市政与装配式方向的建模标准与空间逻辑。",
-        "强化模型准确度、构件参数化表达及工程图纸校核能力，为实际室内落地奠定技术支撑。"
-      ],
-      tools: ["Revit", "AutoCAD", "BIM 建模规范", "装配式与房建协同"],
-      outcome: "第六届“BIM 建模大师”杯全国大赛 二等奖"
+      outcome: "红瓦科技“小别墅 BIM 建模大赛” 一等奖（2024年1月）",
+      media: [
+        {
+          src: "./assets/cert-villa-bim.jpg",
+          alt: "红瓦科技小别墅 BIM 建模大赛一等奖荣誉证书（周健豪）",
+          caption: "红瓦科技“小别墅 BIM 建模大赛”一等奖荣誉证书（2024年1月）"
+        }
+      ]
     },
     {
       id: "furniture-showroom",
@@ -82,14 +110,31 @@
       eyebrow: "06 / PUBLIC RENOVATION",
       badge: "真实项目落地",
       title: "校园教学楼架空层广场改造",
-      summary: "针对校园教学楼架空层存量公共空间实施翻新改造，以精准建模还原场地现状为基础，重新激活师生交流、休憩与活动复合功能并实现落地。",
+      summary: "针对校园教学楼架空层及明德广场存量公共空间实施翻新改造，以精准建模还原场地现状为基础，重新激活师生交流、文化展陈与休憩活动复合功能并实现落地。",
       points: [
-        "结合现场实测精准建模还原教学楼架空层柱网结构与周边广场现状。",
-        "围绕师生课余通行、交流研讨与遮阴休憩需求，优化空间功能布局与视觉氛围。",
-        "输出直观的改造前后效果呈现，助力方案评审通过并顺利完成项目落地。"
+        "结合现场实测精准建模还原教学楼架空层柱网结构、入口大台阶及明德广场周边现状。",
+        "围绕师生课余通行、文化展陈墙与遮阴休憩需求，优化空间功能布局与建筑立面视觉氛围。",
+        "输出高保真多视角改造效果图，助力方案评审通过并顺利完成项目落地。"
       ],
       tools: ["现状建模还原", "存量空间改造", "SketchUp", "Enscape / Lumion", "Photoshop"],
-      outcome: "校园公共空间改造项目落地"
+      outcome: "校园公共空间改造项目落地",
+      mediaTitle: "项目方案效果图",
+      media: [
+        {
+          src: "./assets/proj-campus-2.jpg",
+          alt: "校园教学楼架空层广场改造效果图：明德广场教学楼正面与架空层视角",
+          captionTitle: "明德广场教学楼正面",
+          captionSub: "主立面台阶与架空层文化展墙效果图",
+          caption: "明德广场教学楼正面 — 主立面台阶与架空层文化展墙效果图"
+        },
+        {
+          src: "./assets/proj-campus-1.jpg",
+          alt: "校园教学楼架空层广场改造效果图：明德广场教学楼背面与架空层视角",
+          captionTitle: "明德广场教学楼背面",
+          captionSub: "入口台阶与通透架空层公区效果图",
+          caption: "明德广场教学楼背面 — 入口台阶与通透架空层公区效果图"
+        }
+      ]
     },
     {
       id: "archive404-vr",
@@ -1689,6 +1734,9 @@
   var modalPoints = document.getElementById("modalPoints");
   var modalTools = document.getElementById("modalTools");
   var modalOutcome = document.getElementById("modalOutcome");
+  var modalMediaSection = document.getElementById("modalMediaSection");
+  var modalMediaHeading = document.getElementById("modalMediaHeading");
+  var modalMediaGrid = document.getElementById("modalMediaGrid");
   var modalLiveLink = document.getElementById("modalLiveLink");
   var modalClose = document.getElementById("modalClose");
   var modalPrev = document.getElementById("modalPrev");
@@ -1719,6 +1767,64 @@
       span.textContent = tool;
       modalTools.appendChild(span);
     });
+
+    if (modalMediaSection && modalMediaGrid) {
+      modalMediaGrid.innerHTML = "";
+      if (modalMediaHeading) {
+        modalMediaHeading.textContent = p.mediaTitle || "荣誉证书与成果附件";
+      }
+      if (p.media && p.media.length) {
+        p.media.forEach(function (item) {
+          var card = document.createElement("div");
+          card.className = "modal-media-card";
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", "点击放大查看：" + (item.caption || item.alt || p.title));
+
+          var img = document.createElement("img");
+          img.src = item.src;
+          img.alt = item.alt || item.caption || p.title;
+          img.loading = "lazy";
+          img.decoding = "async";
+          card.appendChild(img);
+
+          if (item.captionTitle || item.caption) {
+            var cap = document.createElement("span");
+            cap.className = "modal-media-cap";
+            if (item.captionTitle) {
+              var capTitle = document.createElement("strong");
+              capTitle.className = "modal-media-cap-title";
+              capTitle.textContent = item.captionTitle;
+              cap.appendChild(capTitle);
+              if (item.captionSub) {
+                var capSub = document.createElement("span");
+                capSub.className = "modal-media-cap-sub";
+                capSub.textContent = item.captionSub;
+                cap.appendChild(capSub);
+              }
+            } else {
+              cap.textContent = item.caption;
+            }
+            card.appendChild(cap);
+          }
+
+          card.addEventListener("click", function () {
+            openLightbox(item.src, item.caption || item.alt || p.title);
+          });
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox(item.src, item.caption || item.alt || p.title);
+            }
+          });
+
+          modalMediaGrid.appendChild(card);
+        });
+        modalMediaSection.hidden = false;
+      } else {
+        modalMediaSection.hidden = true;
+      }
+    }
 
     if (modalLiveLink) {
       if (p.liveUrl) {
@@ -1788,9 +1894,10 @@
   var lightboxImg = document.getElementById("lightboxImg");
   var lightboxCaption = document.getElementById("lightboxCaption");
   var lightboxClose = document.getElementById("lightboxClose");
+  var lightboxReturnFocus = null;
 
   function openLightbox(src, caption) {
-    lastFocusedEl = document.activeElement;
+    lightboxReturnFocus = document.activeElement;
     lightboxImg.src = src;
     lightboxImg.alt = caption || "";
     lightboxCaption.textContent = caption || "";
@@ -1804,9 +1911,11 @@
     if (!lightboxModal.classList.contains("is-open")) return;
     lightboxModal.classList.remove("is-open");
     lightboxModal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("has-modal");
-    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
-      lastFocusedEl.focus();
+    if (!projectModal || !projectModal.classList.contains("is-open")) {
+      document.body.classList.remove("has-modal");
+    }
+    if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === "function") {
+      lightboxReturnFocus.focus();
     }
   }
 
@@ -1912,10 +2021,13 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      closeProjectModal();
-      closeLightbox();
-      setDrawerOpen(false);
-    } else if (projectModal && projectModal.classList.contains("is-open")) {
+      if (lightboxModal && lightboxModal.classList.contains("is-open")) {
+        closeLightbox();
+      } else {
+        closeProjectModal();
+        setDrawerOpen(false);
+      }
+    } else if (projectModal && projectModal.classList.contains("is-open") && (!lightboxModal || !lightboxModal.classList.contains("is-open"))) {
       if (e.key === "ArrowLeft") renderProjectModal(activeProjectIndex - 1);
       if (e.key === "ArrowRight") renderProjectModal(activeProjectIndex + 1);
     }

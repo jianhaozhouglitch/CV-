@@ -2428,6 +2428,22 @@ body.is-measuring .puzzle-stage-wrap > .section {
   color: var(--subtle);
 }
 
+.project-top-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-date {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .project-badge {
   padding: 3px 10px;
   border-radius: 999px;
@@ -3003,14 +3019,40 @@ body.is-measuring .puzzle-stage-wrap > .section {
 .modal-sheet {
   width: min(100%, 740px);
   max-height: 90svh;
-  overflow-y: auto;
-  padding: clamp(24px, 3.6vw, 38px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   background: #ffffff;
   border: 1px solid var(--line-strong);
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.25);
   transform: translateY(18px) scale(0.98);
   transition: transform 0.36s var(--ease-out-expo);
+}
+
+.modal-scroll {
+  overflow-y: auto;
+  padding: clamp(24px, 3.6vw, 38px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 32, 28, 0.22) transparent;
+}
+
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 14px 0;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(21, 32, 28, 0.22);
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 32, 28, 0.38);
 }
 
 .modal-backdrop.is-open .modal-sheet {
@@ -3149,6 +3191,93 @@ body.is-measuring .puzzle-stage-wrap > .section {
   color: var(--copper-bright);
 }
 
+.modal-media-section {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-media-section[hidden] {
+  display: none;
+}
+
+.modal-media-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.modal-media-head h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.modal-media-head span {
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+.modal-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.modal-media-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #f7f4ee;
+  border: 1px solid var(--line-strong);
+  cursor: zoom-in;
+  transition: transform 0.24s var(--ease-out-expo), border-color 0.22s ease, box-shadow 0.24s ease;
+}
+
+.modal-media-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--copper);
+  box-shadow: var(--shadow-md);
+}
+
+.modal-media-card img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px -10px rgba(21, 32, 28, 0.22);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.modal-media-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.modal-media-cap-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.modal-media-cap-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
 .modal-foot {
   display: flex;
   flex-wrap: wrap;
@@ -3203,6 +3332,7 @@ body.is-measuring .puzzle-stage-wrap > .section {
 }
 
 .lightbox-backdrop {
+  z-index: 110;
   background: rgba(250, 248, 244, 0.95);
 }
 
@@ -3214,7 +3344,7 @@ body.is-measuring .puzzle-stage-wrap > .section {
 }
 
 .lightbox-figure {
-  max-width: min(90vw, 660px);
+  max-width: min(92vw, 760px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3222,8 +3352,11 @@ body.is-measuring .puzzle-stage-wrap > .section {
 }
 
 .lightbox-figure img {
-  max-height: 78svh;
+  max-height: 82svh;
+  max-width: 100%;
   width: auto;
+  border-radius: 10px;
+  box-shadow: 0 22px 48px -18px rgba(18, 32, 27, 0.24);
 }
 
 .lightbox-figure figcaption {
