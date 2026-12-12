@@ -26,23 +26,25 @@
     <div class="puzzle-board-wrap" id="puzzleBoardWrap">
       <svg class="puzzle-svg" id="puzzleSvg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="六模块建筑空间拼图总览"></svg>
     </div>
-    <div class="puzzle-hud" id="puzzleHud">
-      <div class="puzzle-hud-pill">
-        <span class="puzzle-hud-count" id="puzzleHudCount">0 / 6</span>
-        <span class="puzzle-hud-sep" aria-hidden="true">·</span>
-        <span class="puzzle-hud-text" id="puzzleHudText">继续下滑 · 显现拼图轮廓</span>
-      </div>
-      <div class="puzzle-finale-bar" id="puzzleFinaleBar">
-        <span class="puzzle-finale-tip">点击任意拼图模块即可快速跳转回看</span>
-        <a class="puzzle-finale-top" href="#home">返回顶部 ↑</a>
-      </div>
-    </div>
   </div>
 
   <!-- Fullscreen Viewport-Edge-Inward Jigsaw Contour Carve Overlay (Runs Above Active Module During Contraction) -->
   <div class="puzzle-carve-layer" id="puzzleCarveLayer" aria-hidden="true">
     <div class="puzzle-carve-wrap" id="puzzleCarveWrap">
       <svg class="puzzle-carve-svg" id="puzzleCarveSvg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </div>
+
+  <!-- Floating Puzzle Progress & Finale Navigation HUD (Always Above Jigsaw Edges) -->
+  <div class="puzzle-hud" id="puzzleHud" aria-hidden="true">
+    <div class="puzzle-hud-pill">
+      <span class="puzzle-hud-count" id="puzzleHudCount">1 / 6</span>
+      <span class="puzzle-hud-sep" aria-hidden="true">·</span>
+      <span class="puzzle-hud-text" id="puzzleHudText">概览与亮点</span>
+    </div>
+    <div class="puzzle-finale-bar" id="puzzleFinaleBar">
+      <span class="puzzle-finale-tip">点击任意拼图模块即可快速跳转回看</span>
+      <a class="puzzle-finale-top" href="#home">返回顶部 ↑</a>
     </div>
   </div>
 

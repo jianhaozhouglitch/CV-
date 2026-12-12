@@ -149,6 +149,16 @@
       ],
       tools: ["Vibe Coding", "WebXR / Meta Quest", "3D Gaussian Splatting", "虚拟空间策展", "团队协作交付"],
       outcome: "团队协作上线运行（支持桌面 3D 漫游与 Meta Quest VR 沉浸体验）",
+      mediaTitle: "在线项目界面预览",
+      media: [
+        {
+          src: "./assets/proj-archive404.jpg",
+          alt: "《第404号档案馆 VR》在线入口页面截图，展示主展厅与三幅世界名画 3DGS VR 记忆场景",
+          captionTitle: "《第404号档案馆 VR》在线场景入口页",
+          captionSub: "支持桌面 3D 漫游与 Meta Quest WebXR 沉浸体验",
+          caption: "《第404号档案馆 VR》在线场景入口页 — 支持桌面 3D 漫游与 Meta Quest WebXR 沉浸体验"
+        }
+      ],
       liveUrl: "https://jianhaozhouglitch.github.io/Archive404-VR/",
       liveLabel: "在线体验第404号档案馆 VR ↗"
     },
@@ -165,6 +175,16 @@
       ],
       tools: ["Vibe Coding", "HTML / CSS / Canvas JS", "交互原型设计", "品牌与体验策展", "独立全流程上线"],
       outcome: "个人独立完成全站设计、开发与 GitHub Pages 上线交付",
+      mediaTitle: "在线项目界面预览",
+      media: [
+        {
+          src: "./assets/proj-blue-symbiosis.jpg",
+          alt: "《蔚蓝共生计划》海洋环保文创数字交互网站首页预览，展示海洋空间站思维蓝图与微塑料治理四步曲",
+          captionTitle: "《蔚蓝共生计划》首页主视觉与治理蓝图",
+          captionSub: "个人独立完成 Vibe Coding 开发与线上交互部署",
+          caption: "《蔚蓝共生计划》首页主视觉与治理蓝图 — 个人独立 Vibe Coding 开发上线"
+        }
+      ],
       liveUrl: "https://jianhaozhouglitch.github.io/Blue-symbiosis/",
       liveLabel: "在线体验蔚蓝共生计划 ↗"
     }
@@ -187,6 +207,7 @@
   var puzzleSvg = document.getElementById("puzzleSvg");
   var puzzleCarveLayer = document.getElementById("puzzleCarveLayer");
   var puzzleCarveSvg = document.getElementById("puzzleCarveSvg");
+  var puzzleHud = document.getElementById("puzzleHud");
   var puzzleHudCount = document.getElementById("puzzleHudCount");
   var puzzleHudText = document.getElementById("puzzleHudText");
   var stageWrapEls = Array.prototype.slice.call(document.querySelectorAll("[data-puzzle-stage]"));
@@ -849,13 +870,16 @@
   });
 
   var bridgeItems = stageWrapEls.map(function (wrap, idx) {
+    var secEl = sections[idx] || wrap.querySelector("[data-section]");
     return {
       idx: idx,
       wrap: wrap,
-      sec: sections[idx] || wrap.querySelector("[data-section]"),
+      sec: secEl,
+      inner: secEl ? secEl.querySelector(".container") : null,
       isFinale: idx === stageWrapEls.length - 1,
       wrapTop: 0,
       originY: 0,
+      innerOriginY: 0,
       startY: 0,
       endY: 1,
       curP: reducedMotion ? 1 : 0,
@@ -909,6 +933,7 @@
       b.wrapTop = wrapTop;
       b.startY = wrapTop + Math.max(0, secH - vh);
       b.originY = Math.max(0, Math.max(0, secH - vh) + puzzleCenterY);
+      b.innerOriginY = b.inner ? Math.max(0, b.originY - b.inner.offsetTop) : b.originY;
 
       if (b.isFinale) {
         b.endY = Math.max(b.startY + vh * 0.90, wrapTop + wrapH - vh * 1.02);
@@ -980,18 +1005,18 @@
   var lastTopPieceIdx = -1;
 
   function applySectionScale(idx, scale, active) {
-    var sec = sections[idx];
     var b = bridgeItems[idx];
-    if (!sec || !b) return;
+    if (!b || !b.inner) return;
+    // Scale ONLY the inner .container while keeping <section> full 100vw x >=100svh so sides NEVER expose background!
     if (!active || Math.abs(scale - 1) < 0.0005) {
-      if (sec.style.transform) {
-        sec.style.transform = "";
-        sec.style.transformOrigin = "";
+      if (b.inner.style.transform) {
+        b.inner.style.transform = "";
+        b.inner.style.transformOrigin = "";
       }
       return;
     }
-    sec.style.transformOrigin = "50% " + b.originY.toFixed(1) + "px";
-    sec.style.transform = "scale(" + scale.toFixed(4) + ")";
+    b.inner.style.transformOrigin = "50% " + b.innerOriginY.toFixed(1) + "px";
+    b.inner.style.transform = "scale(" + scale.toFixed(4) + ")";
   }
 
   function renderPuzzleFrame() {
@@ -999,8 +1024,11 @@
 
     if (reducedMotion) {
       puzzleLayer.style.setProperty("--puzzle-focus", "0");
-      puzzleLayer.style.setProperty("--puzzle-hud-op", "0");
       puzzleLayer.classList.remove("is-finale");
+      if (puzzleHud) {
+        puzzleHud.style.setProperty("--puzzle-hud-op", "0");
+        puzzleHud.classList.remove("is-finale");
+      }
       updateCarveOverlay(-1, 1, 0, 0);
       puzzlePieces.forEach(function (piece) {
         piece.group.style.opacity = "1";
@@ -1010,12 +1038,11 @@
         piece.snapRim.style.opacity = "0";
         setPieceTransform(piece, 0, 0, 1, 0);
       });
-      sections.forEach(function (sec) {
+      sections.forEach(function (sec, idx) {
         sec.style.setProperty("--sec-vis", "1");
         sec.style.setProperty("--sec-matte", "0");
-        sec.style.transform = "";
-        sec.style.transformOrigin = "";
         sec.classList.remove("is-puzzle-hidden");
+        applySectionScale(idx, 1, false);
       });
       return;
     }
@@ -1065,16 +1092,20 @@
           lastTopPieceIdx = i;
         }
 
-        // Unified Simultaneous Contraction -> Cover-Reveal -> Snap -> Recede:
-        // [0.00 -> 0.46] Native position:sticky freezes page (0px jitter); contour sweeps in from edges
-        //                AND content page IMMEDIATELY shrinks smoothly together with it (1.0 -> 0.56)!
-        // [0.30 -> 0.46] Puzzle illustrated cover slowly fades in; cutting curtain dissolves to real board!
-        // [0.45 -> 0.76] Piece smoothly flies from center (carveMidScale -> 1.0) & snaps into board slot!
+        // Unified Simultaneous Contraction -> Cover-Reveal -> Curtain-Lift -> Snap -> Recede:
+        // [0.00 -> 0.46] Native position:sticky freezes page; contour sweeps in from edges
+        //                AND inner .container IMMEDIATELY shrinks smoothly together (1.0 -> 0.56)!
+        // [0.26 -> 0.38] Puzzle cover fades in (0 -> 1) while live <section> fades COMPLETELY to 0
+        //                BEFORE the 100%-opaque outer curtain begins lifting (zero outer bleed-through!)
+        // [0.38 -> 0.47] Outer curtain dissolves cleanly to reveal the 6-piece puzzle board behind!
+        // [0.46 -> 0.76] Piece smoothly flies from center (carveMidScale -> 1.0) & snaps into board slot!
         // [0.76 -> 1.00] Board recedes to background; next module rises cleanly on top!
         var shrinkEnd = 0.46;
-        var coverStart = 0.30;
-        var coverEnd = 0.46;
-        var flyStart = 0.45;
+        var coverStart = 0.26;
+        var coverEnd = 0.38;
+        var curtainFadeStart = 0.38;
+        var curtainFadeEnd = 0.47;
+        var flyStart = 0.46;
         var flyEnd = b.isFinale ? 0.78 : 0.76;
 
         var shrinkE = smootherstep(p / shrinkEnd);
@@ -1082,8 +1113,9 @@
         var contentScale = Math.pow(0.56, shrinkE);
 
         var coverT = smootherstep((p - coverStart) / (coverEnd - coverStart));
-        var curtainFadeOut = smootherstep((p - (coverStart + 0.02)) / (coverEnd - coverStart));
-        var secFadeOut = smootherstep((p - (coverStart + 0.02)) / (coverEnd - coverStart));
+        // Live <section> finishes fading to 0.000 at p = 0.38 BEFORE curtain starts lifting at p = 0.38!
+        var secFadeOut = smootherstep((p - coverStart) / (coverEnd - coverStart));
+        var curtainFadeOut = smootherstep((p - curtainFadeStart) / (curtainFadeEnd - curtainFadeStart));
         var visNow = 1 - secFadeOut;
 
         secVis[i] = Math.min(secVis[i], visNow);
@@ -1094,8 +1126,8 @@
         }
 
         var cIn = smootherstep(p / 0.04);
-        var cCurtain = cIn * (1 - curtainFadeOut);
-        var cOutline = cIn * (1 - smootherstep((p - (coverEnd - 0.04)) / 0.08));
+        var cCurtain = (p > 0.002 ? 1 : 0) * (1 - curtainFadeOut);
+        var cOutline = cIn * (1 - smootherstep((p - (curtainFadeEnd - 0.05)) / 0.07));
         if (cCurtain > 0.002 || cOutline > 0.002) {
           carveIdx = i;
           carveSc = cScale;
@@ -1103,7 +1135,7 @@
           carveOutlineOp = cOutline;
         }
 
-        var enterFocus = smootherstep((p - 0.14) / 0.16);
+        var enterFocus = smootherstep((p - 0.20) / 0.16);
         if (!b.isFinale) {
           var exitFocus = 1 - smootherstep((p - 0.78) / 0.20);
           focus = Math.max(focus, Math.min(enterFocus, exitFocus));
@@ -1169,8 +1201,11 @@
     updateCarveOverlay(carveIdx, carveSc, carveCurtainOp, carveOutlineOp);
 
     puzzleLayer.style.setProperty("--puzzle-focus", focus.toFixed(3));
-    puzzleLayer.style.setProperty("--puzzle-hud-op", hudOp.toFixed(3));
     puzzleLayer.classList.toggle("is-finale", isFinaleActive);
+    if (puzzleHud) {
+      puzzleHud.style.setProperty("--puzzle-hud-op", hudOp.toFixed(3));
+      puzzleHud.classList.toggle("is-finale", isFinaleActive);
+    }
 
     sections.forEach(function (sec, idx) {
       var v = secVis[idx];
@@ -1182,23 +1217,12 @@
 
     if (puzzleHudCount && puzzleHudText && activeBridge) {
       var meta = PUZZLE_META[activeBridge.idx];
-      var ap = activeBridge.curP;
-      var flyEndHud = activeBridge.isFinale ? 0.78 : 0.76;
       if (isFinaleActive) {
         puzzleHudCount.textContent = "6 / 6";
-        puzzleHudText.textContent = "全部 6 块空间设计拼图已完整拼合";
+        puzzleHudText.textContent = "周健豪 · 个人简历总览";
       } else {
-        var displayCount = Math.max(snappedCount, ap >= flyEndHud - 0.02 ? activeBridge.idx + 1 : activeBridge.idx);
-        puzzleHudCount.textContent = displayCount + " / 6";
-        if (ap < 0.32) {
-          puzzleHudText.textContent = meta.label + " · 轮廓收束 · 内容同步缩小";
-        } else if (ap < 0.46) {
-          puzzleHudText.textContent = meta.label + " · 显现拼图封面";
-        } else if (ap < flyEndHud) {
-          puzzleHudText.textContent = meta.label + " · 拼图自动归位中";
-        } else {
-          puzzleHudText.textContent = meta.label + " · 拼图已归位，退入背景";
-        }
+        puzzleHudCount.textContent = (activeBridge.idx + 1) + " / 6";
+        puzzleHudText.textContent = meta.label;
       }
     }
   }

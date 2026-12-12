@@ -328,7 +328,9 @@ strong {
 }
 
 .puzzle-hud {
-  position: absolute;
+  --puzzle-hud-op: 0;
+  position: fixed;
+  z-index: 24;
   left: 50%;
   bottom: clamp(14px, 2.8svh, 28px);
   display: flex;
@@ -384,7 +386,7 @@ strong {
   pointer-events: auto;
 }
 
-.puzzle-layer.is-finale .puzzle-finale-bar {
+.puzzle-hud.is-finale .puzzle-finale-bar {
   display: inline-flex;
 }
 
@@ -433,7 +435,7 @@ strong {
 }
 
 .pz-carve-curtain {
-  fill: rgba(var(--bg-mid), 0.95);
+  fill: rgb(var(--bg-mid));
   fill-rule: evenodd;
 }
 
@@ -501,6 +503,14 @@ body.is-measuring .puzzle-stage-wrap > .section {
   position: relative !important;
   top: auto !important;
   transform: none !important;
+}
+
+body.is-measuring .puzzle-stage-wrap > .section > .container {
+  transform: none !important;
+}
+
+.puzzle-stage-wrap > .section > .container {
+  will-change: transform;
 }
 
 /* --------------------------------------------------------------------------
@@ -3592,7 +3602,8 @@ body.is-measuring .puzzle-stage-wrap > .section {
     --right-opacity: 1 !important;
     --right-y: 0px !important;
   }
-  .puzzle-carve-layer {
+  .puzzle-carve-layer,
+  .puzzle-hud {
     display: none !important;
   }
   .puzzle-stage-wrap::after,
@@ -3607,7 +3618,8 @@ body.is-measuring .puzzle-stage-wrap > .section {
     --puzzle-focus: 0 !important;
     --puzzle-hud-op: 0 !important;
   }
-  .section {
+  .section,
+  .section > .container {
     opacity: 1 !important;
     transform: none !important;
     background: transparent !important;
@@ -3644,6 +3656,7 @@ body.is-measuring .puzzle-stage-wrap > .section {
   .ambient-canvas,
   .puzzle-layer,
   .puzzle-carve-layer,
+  .puzzle-hud,
   .progress-track,
   .topbar,
   .mobile-drawer,
@@ -3671,6 +3684,10 @@ body.is-measuring .puzzle-stage-wrap > .section {
   .puzzle-stage-wrap::after,
   .puzzle-stage-wrap--finale::after {
     display: none !important;
+  }
+
+  .section > .container {
+    transform: none !important;
   }
 
   .section,
@@ -3708,7 +3725,8 @@ body.is-measuring .puzzle-stage-wrap > .section {
     --right-opacity: 1 !important;
     --right-y: 0px !important;
   }
-  .puzzle-carve-layer {
+  .puzzle-carve-layer,
+  .puzzle-hud {
     display: none !important;
   }
   .puzzle-stage-wrap::after,
@@ -3723,7 +3741,8 @@ body.is-measuring .puzzle-stage-wrap > .section {
     --puzzle-focus: 0 !important;
     --puzzle-hud-op: 0 !important;
   }
-  .section {
+  .section,
+  .section > .container {
     opacity: 1 !important;
     transform: none !important;
     background: transparent !important;
