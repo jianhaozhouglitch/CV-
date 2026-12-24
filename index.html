@@ -11,7 +11,9 @@
   <title>周健豪 — 室内设计师 | Portfolio CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/char-measure-1.png" fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Serif+SC:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Serif+SC:wght@500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -164,8 +166,8 @@
                           <div class="char-warm-backer" aria-hidden="true"></div>
                           <div class="char-frame-stack">
                             <img class="char-frame is-current" data-frame="0" src="./assets/char-measure-1.png" alt="手持卷尺现场量尺寸的室内设计师男孩子（收尺）" width="700" height="938" fetchpriority="high" decoding="async">
-                            <img class="char-frame" data-frame="1" src="./assets/char-measure-2.png" alt="手持卷尺拉开测量的室内设计师男孩子（中展）" width="700" height="938" loading="eager" decoding="async">
-                            <img class="char-frame" data-frame="2" src="./assets/char-measure-3.png" alt="手持卷尺全展测量的室内设计师男孩子（全展）" width="700" height="938" loading="eager" decoding="async">
+                            <img class="char-frame" data-frame="1" src="./assets/char-measure-2.png" alt="手持卷尺拉开测量的室内设计师男孩子（中展）" width="700" height="938" loading="eager" fetchpriority="low" decoding="async">
+                            <img class="char-frame" data-frame="2" src="./assets/char-measure-3.png" alt="手持卷尺全展测量的室内设计师男孩子（全展）" width="700" height="938" loading="eager" fetchpriority="low" decoding="async">
                           </div>
                           <svg class="char-fx char-fx--measure" viewBox="0 0 100 134" aria-hidden="true">
                             <g class="fx-dim-group">
