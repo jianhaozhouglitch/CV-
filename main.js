@@ -187,6 +187,51 @@
       ],
       liveUrl: "https://jianhaozhouglitch.github.io/Blue-symbiosis/",
       liveLabel: "在线体验蔚蓝共生计划 ↗"
+    },
+    {
+      id: "moonlight-mod",
+      eyebrow: "09 / ANDROID MOD · VIBE CODING",
+      badge: "个人兴趣 · 独立重构",
+      title: "《Zhou's Moonlight》安卓远程串流客户端深度重构",
+      summary: "个人兴趣驱动的 Vibe Coding 跨界实战项目。针对安卓开源远程串流软件 Moonlight 在三星平板生态下的交互与视觉痛点，利用 Antigravity 进行源码级分析与深度二次开发，重新设计更现代、贴合三星 One UI 风格的客户端界面，并大幅重构触控板交互逻辑，实现 1:1 还原 Windows 端原生触控板手感。",
+      points: [
+        "【真实痛点定位与硬件适配】原版 Moonlight 在远程串流时无法正确识别三星官方触控板键盘，存在触控板方向错误、难以正常操控的问题；依托 Antigravity 协同排查并重构输入事件处理链路，彻底解决三星官方触控板键盘的识别与方向异常。",
+        "【1:1 Windows 原生触控板手感与多指手势】深度优化远程串流触控板操控体验，做到与 Windows 端触控板 1:1 一致的使用手感，完整支持平滑上下滚动、双指捏合缩放，以及原版 Moonlight 不支持的 Windows 原生三指、四指多任务手势映射。",
+        "【贴合三星系统风格的现代 UI 重构】摒弃原版陈旧的深灰界面、传统平铺列表与旧式勾选框，围绕三星 One UI 设计语言重构主页主机卡片与设置页分组圆角卡片、信息层级及现代开关控件，显著提升大屏平板端的视觉品质与操作直觉。"
+      ],
+      tools: ["Antigravity", "Vibe Coding", "Android 开源二次开发", "三星 One UI 界面重构", "触控板多指手势映射"],
+      outcome: "独立完成界面现代重构与 1:1 Windows 触控板全手势体验落地",
+      mediaTitle: "修改前后界面对比（主页 & 设置页）",
+      media: [
+        {
+          src: "./assets/proj-moonlight-new-home.jpg",
+          alt: "Zhou's Moonlight 修改后主页界面截图，采用贴合三星 One UI 风格的浅色现代卡片布局",
+          captionTitle: "修改后主页界面",
+          captionSub: "贴合三星 One UI 的现代浅色卡片布局",
+          caption: "修改后主页界面 — 贴合三星 One UI 的现代浅色卡片布局（Zhou's Moonlight）"
+        },
+        {
+          src: "./assets/proj-moonlight-old-home.jpg",
+          alt: "原版 Moonlight 主页界面截图，深灰底色搭配传统图标排布",
+          captionTitle: "原版主页界面",
+          captionSub: "原版深灰底色与传统图标排布",
+          caption: "原版主页界面 — 原版深灰底色与传统图标排布"
+        },
+        {
+          src: "./assets/proj-moonlight-new-settings.jpg",
+          alt: "Zhou's Moonlight 修改后设置界面截图，采用分组圆角卡片与现代切换开关控件",
+          captionTitle: "修改后设置界面",
+          captionSub: "分组圆角卡片与现代开关控件重构",
+          caption: "修改后设置界面 — 分组圆角卡片与现代开关控件重构"
+        },
+        {
+          src: "./assets/proj-moonlight-old-settings.jpg",
+          alt: "原版 Moonlight 设置界面截图，深灰平铺列表搭配旧式方框勾选框",
+          captionTitle: "原版设置界面",
+          captionSub: "原版深灰平铺列表与旧式勾选框",
+          caption: "原版设置界面 — 原版深灰平铺列表与旧式勾选框"
+        }
+      ]
     }
   ];
 
@@ -277,7 +322,7 @@
       eyebrow: "02 / PROJECTS",
       label: "代表项目经历",
       sub: "空间展陈 · BIM · Vibe Coding",
-      badge: "8 项代表作品",
+      badge: "9 项代表作品",
       bgA: "#fbf3df",
       bgB: "#ead5ad",
       accent: "#a37120",
