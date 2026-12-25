@@ -2123,25 +2123,25 @@ body.is-scrolling .fx-drop-guide {
 }
 
 /* --------------------------------------------------------------------------
-   03 / Selected Projects (1 → 2 → 3 Pyramid Bento Hierarchy)
+   03 / Selected Projects (Compact 3x3 Architectural Bento Matrix)
    -------------------------------------------------------------------------- */
 .project-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: 7px;
+  margin-bottom: 14px;
 }
 
 .filter-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 15px;
+  padding: 6px 13px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: var(--card);
   color: var(--ink-soft);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   transition: all 0.24s var(--ease-out-expo);
 }
@@ -2171,16 +2171,20 @@ body.is-scrolling .fx-drop-guide {
 
 .project-grid {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.project-grid.is-filtered-pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
 }
 
 .project-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 214px;
-  padding: 22px;
+  min-height: 174px;
+  padding: 15px 16px 14px;
   border-radius: var(--radius-md);
   background: var(--card);
   border: 1px solid rgba(255, 255, 255, 0.85);
@@ -2198,7 +2202,7 @@ body.is-scrolling .fx-drop-guide {
 }
 
 .project-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--copper);
   background: #ffffff;
   box-shadow: var(--shadow-md);
@@ -2212,40 +2216,45 @@ body.is-scrolling .fx-drop-guide {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 11px;
+  gap: 6px;
+  margin-bottom: 8px;
 }
 
 .project-no {
   font-family: var(--mono);
   font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.10em;
   color: var(--subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .project-top-right {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
+  flex-shrink: 0;
 }
 
 .project-date {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .project-badge {
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .project-badge--gold {
@@ -2278,19 +2287,23 @@ body.is-scrolling .fx-drop-guide {
 
 .project-card h3 {
   font-family: var(--serif);
-  font-size: 18.5px;
+  font-size: 15.5px;
   font-weight: 600;
-  line-height: 1.44;
-  margin-bottom: 9px;
+  line-height: 1.38;
+  margin-bottom: 6px;
   color: var(--ink);
 }
 
 .project-card p {
-  font-size: 13px;
-  line-height: 1.78;
+  font-size: 12px;
+  line-height: 1.62;
   color: var(--muted);
-  margin-bottom: 16px;
+  margin-bottom: 11px;
   flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .project-card p strong {
@@ -2299,35 +2312,39 @@ body.is-scrolling .fx-drop-guide {
 
 .project-foot {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding-top: 11px;
+  gap: 6px;
+  padding-top: 9px;
   border-top: 1px solid var(--line);
-  font-size: 11.5px;
+  font-size: 11px;
 }
 
 .project-tags {
   color: var(--subtle);
   font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .project-foot-actions {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
+  flex-shrink: 0;
   margin-left: auto;
 }
 
 .project-live-link {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: var(--dark-card);
   color: #f6efe4;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   white-space: nowrap;
   transition: transform 0.22s var(--ease-out-expo), background-color 0.2s ease, box-shadow 0.2s ease;
@@ -3197,6 +3214,12 @@ body.is-scrolling .fx-drop-guide {
   }
 }
 
+@media (max-width: 1120px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 980px) {
   .main-nav,
   .header-actions {
@@ -3347,6 +3370,7 @@ body.is-scrolling .fx-drop-guide {
   .edu-spotlight-grid,
   .campus-primary-grid,
   .project-grid,
+  .project-grid.is-filtered-pair,
   .core-tools-grid,
   .credentials-split,
   .modal-grid {
@@ -3604,13 +3628,14 @@ body.is-scrolling .fx-drop-guide {
   .workflow-grid,
   .edu-spotlight-grid,
   .campus-primary-grid,
-  .project-grid,
   .credentials-split {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 6pt !important;
   }
 
   .honors-grid,
+  .project-grid,
+  .project-grid.is-filtered-pair,
   .core-tools-grid {
     grid-template-columns: repeat(3, 1fr) !important;
     gap: 6pt !important;

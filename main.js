@@ -2147,15 +2147,18 @@
         b.setAttribute("aria-selected", active ? "true" : "false");
       });
 
-      if (projectGrid) {
-        projectGrid.classList.toggle("is-filtered", filter !== "all");
-      }
-
+      var visibleCount = 0;
       projectCards.forEach(function (card) {
         var cat = card.getAttribute("data-category");
         var show = filter === "all" || cat === filter;
         card.classList.toggle("is-hidden", !show);
+        if (show) visibleCount++;
       });
+
+      if (projectGrid) {
+        projectGrid.classList.toggle("is-filtered", filter !== "all");
+        projectGrid.classList.toggle("is-filtered-pair", filter !== "all" && visibleCount === 2);
+      }
 
       rebuildAllMetrics();
       requestFrameUpdate();
