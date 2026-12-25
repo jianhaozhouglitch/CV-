@@ -583,8 +583,6 @@
   var spriteScale = 1.6;
 
   var carveStartScale = 6.8;
-  var carveFrameScale = 2.18;
-  var carveMidScale = 1.42;
 
   var puzzleFocus = 0;
   var puzzleFinaleActive = false;
@@ -915,8 +913,8 @@
     if (activeTopPieceIdx >= 0) {
       var ap = puzzlePieces[activeTopPieceIdx];
       if (ap && ap.opacity > 0.002) {
-        // Blend cleanly from exact carve boardScale into board tray focusScale as it snaps home
-        var activeS = (ap.scale > 1.005 || Math.abs(ap.dx) > 1 || Math.abs(ap.dy) > 1) ? boardScale : trayS;
+        // Keep exact carve boardScale while flying; lock cleanly to trayS once landed in slot!
+        var activeS = (Math.abs(ap.dx) > 0.5 || Math.abs(ap.dy) > 0.5 || ap.scale > 1.04) ? boardScale : trayS;
         puzzleCtx.save();
         puzzleCtx.translate(boardCx, boardCy);
         puzzleCtx.scale(activeS, activeS);
@@ -1019,10 +1017,20 @@
   /* ------------------------------------------------------------------------
      0b. Fullscreen GPU Path2D Carve Canvas (Replaces Heavy SVG Curtain!)
      ------------------------------------------------------------------------ */
+  // Bespoke graceful curved Bezier arc vector (board units) & subtle aerodynamic bank tilt for each of the 6 slots
+  var PIECE_ARCS = [
+    { ax: 45, ay: -145, tilt: -3.2 },   // 00 top-left: high graceful arch left-up
+    { ax: -155, ay: -20, tilt: 2.8 },   // 01 top-center: elegant leftward bow into top-mid
+    { ax: -45, ay: -145, tilt: 3.2 },   // 02 top-right: high graceful arch right-up
+    { ax: -55, ay: 140, tilt: 3.0 },    // 03 bottom-left: low sweeping swoop left-down
+    { ax: 155, ay: 20, tilt: -2.8 },    // 04 bottom-center: elegant rightward bow into bot-mid
+    { ax: 55, ay: 140, tilt: -3.0 }     // 05 bottom-right: low sweeping swoop right-down
+  ];
+
   var carveVisible = false;
   var lastCarveKey = "";
 
-  function drawCarveCanvas(pieceIdx, scale, curtainOp, outlineOp, midRgbStr) {
+  function drawCarveCanvas(pieceIdx, scale, shiftX, shiftY, rotDeg, curtainOp, outlineOp, midRgbStr) {
     if (!carveCanvas || !carveCtx) return;
     var layerOp = Math.max(curtainOp, outlineOp);
     if (pieceIdx < 0 || layerOp <= 0.002) {
@@ -1037,7 +1045,7 @@
     var piece = puzzlePieces[pieceIdx];
     if (!piece || !piece.path2D || !piece.evenOddPath2D) return;
 
-    var key = pieceIdx + "|" + scale.toFixed(4) + "|" + curtainOp.toFixed(3) + "|" + outlineOp.toFixed(3) + "|" + midRgbStr;
+    var key = pieceIdx + "|" + scale.toFixed(4) + "|" + shiftX.toFixed(1) + "|" + shiftY.toFixed(1) + "|" + rotDeg.toFixed(2) + "|" + curtainOp.toFixed(3) + "|" + outlineOp.toFixed(3) + "|" + midRgbStr;
     if (carveVisible && lastCarveKey === key) return;
     lastCarveKey = key;
 
@@ -1053,11 +1061,16 @@
     var s = scale * boardScale;
     if (s <= 0.001) return;
 
-    // 1. 100%-opaque mineral paper curtain outside the contracting jigsaw silhouette
+    var cxScreen = boardCx + shiftX;
+    var cyScreen = boardCy + shiftY;
+    var rotRad = Math.abs(rotDeg) > 0.02 ? (rotDeg * Math.PI / 180) : 0;
+
+    // 1. 100%-opaque mineral paper curtain outside the smoothly curving & shrinking jigsaw window
     if (curtainOp > 0.002) {
       carveCtx.save();
       carveCtx.globalAlpha = curtainOp;
-      carveCtx.translate(boardCx, boardCy);
+      carveCtx.translate(cxScreen, cyScreen);
+      if (rotRad) carveCtx.rotate(rotRad);
       carveCtx.scale(s, s);
       carveCtx.translate(-piece.cx, -piece.cy);
 
@@ -1075,10 +1088,11 @@
       carveCtx.restore();
     }
 
-    // 2. Crisp constant-pixel-width terracotta jigsaw contour glow & hairline
+    // 2. Crisp constant-pixel-width terracotta jigsaw contour glow & hairline (locked 0.00px to curving piece!)
     if (outlineOp > 0.002) {
       carveCtx.save();
-      carveCtx.translate(boardCx, boardCy);
+      carveCtx.translate(cxScreen, cyScreen);
+      if (rotRad) carveCtx.rotate(rotRad);
       carveCtx.scale(s, s);
       carveCtx.translate(-piece.cx, -piece.cy);
       carveCtx.lineJoin = "round";
@@ -1185,15 +1199,10 @@
       rebuildAllPuzzleSprites();
     }
 
-    // Compute exact edge-inward carve scale thresholds
+    // Compute exact edge-inward carve start scale so jigsaw silhouette starts just outside all 4 viewport edges
     var safeHalfPxW = Math.max(20, (132 / PZ_BW) * boardW);
     var safeHalfPxH = Math.max(20, (112 / PZ_BH) * boardH);
     carveStartScale = Math.max(4.4, Math.min(11.0, Math.max((cachedVW * 0.515) / safeHalfPxW, (cachedVH * 0.515) / safeHalfPxH)));
-
-    var outerHalfPxW = Math.max(30, (256 / PZ_BW) * boardW);
-    var outerHalfPxH = Math.max(30, (236 / PZ_BH) * boardH);
-    carveFrameScale = Math.max(1.78, Math.min(2.55, Math.min((cachedVW * 0.46) / outerHalfPxW, (cachedVH * 0.47) / outerHalfPxH)));
-    carveMidScale = Math.max(1.24, Math.min(1.68, carveFrameScale * 0.62));
 
     var puzzleCenterY = boardCy;
     for (var i = 0; i < bridgeItems.length; i++) {
@@ -1219,9 +1228,9 @@
     }
   }
 
-  function applySectionTransform(b, scale, active) {
+  function applySectionTransform(b, scale, shiftX, shiftY, rotDeg, active) {
     if (!b || !b.inner) return;
-    if (!active || Math.abs(scale - 1) < 0.0005) {
+    if (!active || (Math.abs(scale - 1) < 0.0005 && Math.abs(shiftX) < 0.2 && Math.abs(shiftY) < 0.2 && Math.abs(rotDeg) < 0.02)) {
       if (b._lastScale) {
         b.inner.style.transform = "";
         b.inner.style.transformOrigin = "";
@@ -1231,14 +1240,15 @@
       return;
     }
     var originStr = "50% " + b.innerOriginY.toFixed(1) + "px";
-    var scaleStr = "translate3d(0,0,0) scale(" + scale.toFixed(4) + ")";
+    var rotPart = Math.abs(rotDeg) > 0.02 ? (" rotate(" + rotDeg.toFixed(2) + "deg)") : "";
+    var xformStr = "translate3d(" + shiftX.toFixed(1) + "px," + shiftY.toFixed(1) + "px,0)" + rotPart + " scale(" + scale.toFixed(4) + ")";
     if (b._lastOriginY !== originStr) {
       b.inner.style.transformOrigin = originStr;
       b._lastOriginY = originStr;
     }
-    if (b._lastScale !== scaleStr) {
-      b.inner.style.transform = scaleStr;
-      b._lastScale = scaleStr;
+    if (b._lastScale !== xformStr) {
+      b.inner.style.transform = xformStr;
+      b._lastScale = xformStr;
     }
   }
 
@@ -1251,7 +1261,7 @@
       puzzleFinaleActive = false;
       activeTopPieceIdx = -1;
       puzzleLayer.classList.remove("is-finale");
-      drawCarveCanvas(-1, 1, 0, 0, lastBgMidStr);
+      drawCarveCanvas(-1, 1, 0, 0, 0, 0, 0, lastBgMidStr);
       for (var r = 0; r < puzzlePieces.length; r++) {
         var rp = puzzlePieces[r];
         rp.opacity = 1;
@@ -1270,7 +1280,7 @@
         rb.sec.style.visibility = "visible";
         rb.sec.style.backgroundColor = "transparent";
         rb.sec.classList.remove("is-puzzle-hidden", "is-puzzle-animating");
-        applySectionTransform(rb, 1, false);
+        applySectionTransform(rb, 1, 0, 0, 0, false);
       }
       puzzleCanvasNeedsRedraw = true;
       drawPuzzleCanvas();
@@ -1286,11 +1296,17 @@
     var secVis = [1, 1, 1, 1, 1, 1];
     var secMatte = [0, 0, 0, 0, 0, 0];
     var secScale = [1, 1, 1, 1, 1, 1];
+    var secShiftX = [0, 0, 0, 0, 0, 0];
+    var secShiftY = [0, 0, 0, 0, 0, 0];
+    var secRot = [0, 0, 0, 0, 0, 0];
     var secScaling = [false, false, false, false, false, false];
     var secAnimating = [false, false, false, false, false, false];
 
     var carveIdx = -1;
     var carveSc = carveStartScale;
+    var carveShiftX = 0;
+    var carveShiftY = 0;
+    var carveRot = 0;
     var carveCurtainOp = 0;
     var carveOutlineOp = 0;
 
@@ -1317,17 +1333,37 @@
         newTopIdx = i;
         secAnimating[i] = true;
 
-        var shrinkEnd = 0.46;
-        var coverStart = 0.26;
-        var coverEnd = 0.38;
-        var curtainFadeStart = 0.38;
-        var curtainFadeEnd = 0.47;
-        var flyStart = 0.46;
+        // Single Unbroken Curved Glide Directly From Fullscreen Into Target Slot (No Center Pivot/Pause!):
+        // [0.00 -> flyEnd] Continuous smooth exponential scale down (carveStartScale -> 1.0)
+        // [0.06 -> flyEnd] Continuous Quadratic Bezier arc directly into slot (piece.cx, piece.cy)
+        // [0.24 -> 0.36]   Puzzle cover fades in (0 -> 1) while live <section> finishes fading to 0
+        // [0.36 -> 0.45]   Outer opaque curtain dissolves revealing the 6-piece board while piece is mid-curve!
+        // [flyEnd -> 1.00] Magnetic snap shimmer + board recedes cleanly; next module rises on top!
+        var coverStart = 0.24;
+        var coverEnd = 0.36;
+        var curtainFadeStart = 0.36;
+        var curtainFadeEnd = 0.45;
         var flyEnd = b.isFinale ? 0.78 : 0.76;
 
-        var shrinkE = smootherstep(p / shrinkEnd);
-        var cScale = carveStartScale * Math.pow(carveMidScale / carveStartScale, shrinkE);
-        var contentScale = Math.pow(0.56, shrinkE);
+        var u = clamp01(p / flyEnd);
+        var scaleE = smootherstep(Math.pow(u, 0.74));
+        var continuousScale = carveStartScale * Math.pow(1.0 / carveStartScale, scaleE);
+        var contentScale = Math.pow(0.46, scaleE);
+
+        // Smooth curved Quadratic Bezier trajectory straight from fullscreen center -> target slot!
+        var moveT = smootherstep(clamp01((p - 0.06) / (flyEnd - 0.06)));
+        var invT = 1 - moveT;
+        var arc = PIECE_ARCS[i] || { ax: 0, ay: -100, tilt: 2.6 };
+        var dx = invT * (PZ_BW * 0.5 - piece.cx) + 2 * moveT * invT * arc.ax;
+        var dy = invT * (PZ_BH * 0.5 - piece.cy) + 2 * moveT * invT * arc.ay;
+
+        // Shared screen-space offset from board center (exact 0.00px lock across carveCanvas, puzzleCanvas & b.inner!)
+        var shiftX = ((piece.cx + dx) - PZ_BW * 0.5) * boardScale;
+        var shiftY = ((piece.cy + dy) - PZ_BH * 0.5) * boardScale;
+
+        // Gentle aerodynamic bank tilt during curved flight (0 deg during initial readable text shrink!)
+        var rotT = clamp01((p - 0.24) / (flyEnd - 0.24));
+        var rot = Math.sin(rotT * Math.PI) * arc.tilt;
 
         var coverT = smootherstep((p - coverStart) / (coverEnd - coverStart));
         var curtainFadeOut = smootherstep((p - curtainFadeStart) / (curtainFadeEnd - curtainFadeStart));
@@ -1337,7 +1373,10 @@
         if (visNow > 0.005) {
           secMatte[i] = smootherstep(p / 0.06);
           secScale[i] = contentScale;
-          secScaling[i] = contentScale < 0.9995;
+          secShiftX[i] = shiftX;
+          secShiftY[i] = shiftY;
+          secRot[i] = rot;
+          secScaling[i] = contentScale < 0.9995 || Math.abs(shiftX) > 0.2 || Math.abs(shiftY) > 0.2;
         }
 
         var cIn = smootherstep(p / 0.04);
@@ -1345,7 +1384,10 @@
         var cOutline = cIn * (1 - smootherstep((p - (curtainFadeEnd - 0.05)) / 0.07));
         if (cCurtain > 0.002 || cOutline > 0.002) {
           carveIdx = i;
-          carveSc = cScale;
+          carveSc = continuousScale;
+          carveShiftX = shiftX;
+          carveShiftY = shiftY;
+          carveRot = rot;
           carveCurtainOp = cCurtain;
           carveOutlineOp = cOutline;
         }
@@ -1369,22 +1411,19 @@
           hudOp = Math.max(hudOp, smootherstep((p - 0.04) / 0.14));
         }
 
-        var flyT = smootherstep((p - flyStart) / (flyEnd - flyStart));
-        var sc = p <= flyStart ? cScale : carveMidScale * Math.pow(1.0 / carveMidScale, flyT);
-
         var snapStart = flyEnd - 0.04;
         var snapDur = b.isFinale ? 0.15 : 0.13;
         var snapPulse = (p >= snapStart && p <= snapStart + snapDur)
           ? Math.sin(clamp01((p - snapStart) / snapDur) * Math.PI)
           : 0;
-        sc += snapPulse * 0.028;
+        var liftT = clamp01((p - 0.34) / (flyEnd - 0.34));
 
         nextOp = coverT;
-        nextDx = (1 - flyT) * (PZ_BW * 0.5 - piece.cx);
-        nextDy = (1 - flyT) * (PZ_BH * 0.5 - piece.cy) - Math.sin(flyT * Math.PI) * 28;
-        nextSc = sc;
-        nextRot = Math.sin(flyT * Math.PI) * (i % 2 === 0 ? -2.6 : 2.6);
-        nextLift = (flyT > 0.02 && flyT < 0.96) ? Math.sin(flyT * Math.PI) : 0;
+        nextDx = dx;
+        nextDy = dy;
+        nextSc = continuousScale + snapPulse * 0.028;
+        nextRot = rot;
+        nextLift = (liftT > 0.01 && liftT < 0.98) ? Math.sin(liftT * Math.PI) : 0;
         nextGlow = snapPulse * 0.95;
         nextTarget = p > coverStart && p < flyEnd + 0.01;
 
@@ -1441,7 +1480,7 @@
       drawPuzzleCanvas();
     }
 
-    drawCarveCanvas(carveIdx, carveSc, carveCurtainOp, carveOutlineOp, lastBgMidStr);
+    drawCarveCanvas(carveIdx, carveSc, carveShiftX, carveShiftY, carveRot, carveCurtainOp, carveOutlineOp, lastBgMidStr);
 
     // Update floating bottom HUD directly on compositor (zero CSS var updates!)
     if (puzzleHud) {
@@ -1508,7 +1547,7 @@
         bi.sec.classList.toggle("is-puzzle-animating", isAnim);
         bi._lastAnimating = isAnim;
       }
-      applySectionTransform(bi, secScale[s], secScaling[s]);
+      applySectionTransform(bi, secScale[s], secShiftX[s], secShiftY[s], secRot[s], secScaling[s]);
     }
   }
 
