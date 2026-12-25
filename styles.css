@@ -127,12 +127,16 @@ strong {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    rgb(var(--bg-top)) 0%,
-    rgb(var(--bg-mid)) 50%,
-    rgb(var(--bg-bot)) 100%
-  );
+  background-color: rgb(var(--bg-mid));
+  transform: translateZ(0);
+}
+
+.ambient-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .paper-grain {
@@ -140,6 +144,7 @@ strong {
   inset: 0;
   opacity: 0.024;
   background-size: 64px 64px;
+  transform: translateZ(0);
   background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAgAAAADFsjajAAAES0lEQVR42gFABL/7AKqw3vGCo6Y/Izorjb6e8iUAjUc0+as42+9x63s6o0wolAD32jDWEVONdiYtcDTi4iibACOvoWAy8BEdv1K7Jopquz8A4y/Hq79kl+gUDwWSNOLgtAC4Zl5OCKipaF2JFDkUB110ALot34m5wRkKZMKZWqKdcbsASBtG5deJIR7Yo5etn/I3PgDfoj0ytIerjgd24+RJtaw3AL7Xsl3kr48IOgG5mwfz+qMARpvu1cOOkC12N/DuGHH4NADeQ0cRWa7w/08PvnD8DniwALj44RH6va1jL71RR88ifNkAw52q1KQtSPUjUvD9SlBnEgCTFT1qqMo+u5UEywCpcxwcAIaf8oCinuAXezRuNJRl4nsA3u/5AnqUqPnD/SWCPnVImgBSKNIO7nBJNbjsFow+SOfPAI9pFglikOSeisvWBSudkdQAai3t3bzw+k3cqx1yMLe6qAAMiL0/3bnboLCLpRVNUUyjACNtrJ8uNrKlnSCZS6HRWV8AaaxzLWKAkWuqSf9MsnIsXQCH4mTzYg0gYOeBJpf0MmM5ADpc99wZiGNlt7E1crxBYfoAX2rtPsrW0Y13od6hqytCDwAWj0T20S+Nvz+/M8ZsZvCFADOLpa4b8kJpgxQsVZPHaecA2h2Rq7+oyWqBH/I2IGDsuQDt8PcJ60Nc1IsOWhkW4JOBAIQSLhbJUOGQdcOzd07F8fwAGtpdFYjDNlwzjSOcxYiqVwDQ7CJNXOritQTAx7/US7ivAMhgT2qv2nP29zoyT7eY2NkACiFg1UJWZFozET4VdttUyACtbOF+XkhBiGq0iWfM6RZBAL7GYU/xFg9qsEwwxMNCwO8Aa6DhJqskk2mQIgDBvybImQDwm7plZ8R1BAF/6zH0iFsqAN9OQ74iXMCBSXAco7mob3UApi1Pt/Sa2nqXBbrhTFBPwgCPJCtZt65/VnSutSjIkxQOAI0+QWfPN9eanZcwcI4/txwAlJF70/oI0QBUImiAWrbr1gCEhQnupr8b3MqDf9Ez8XJhAFReH8nuGos660Fh4e/HCZ0As0hPYXZP8j1fLaJ4NgJBSwDVo7RN4ytltwbGkgwaBC6OAOIMAI00992Uh+3t92pfAYYAwaBWAEiRcMuKn5OOuXh4DQCodS0HQ7604LbW65nQP9urABxMmrM2JkmzB46RWOEU+coAuWTSwQ+SeQMz17+PXW5qTABGVmDP8rPIbVhJCLi327Z8AC0PJPsIuuZGtd1odh3qEXMAEreibNShU94ZEyGyjssPTABf4ZxQbfdHburqKI+EqU87AFwagLIPkxCTCf6YHOdaQLcAKhf+g+7M+VkEZZrsE2z5UwAshMY0wu7PSBErT4KkEnzFAIPcv3cnnV00g7gkxKl8ILsAohHG1Hs+/dAP8Ur3JnnpGABCOgMPgjyTd141c+LoFKGMANxJQypjHgenRz8ZQrN+SrXZgP9i6s4L0gAAAABJRU5ErkJggg==");
 }
 
@@ -159,11 +164,9 @@ strong {
 }
 
 /* --------------------------------------------------------------------------
-   6-Piece Interlocking Architectural Jigsaw Puzzle Layer
+   6-Piece Interlocking Architectural Jigsaw Puzzle Layer (HiDPI GPU Canvas)
    -------------------------------------------------------------------------- */
 .puzzle-layer {
-  --puzzle-focus: 0;
-  --puzzle-hud-op: 0;
   position: fixed;
   inset: 0;
   z-index: 1;
@@ -173,6 +176,7 @@ strong {
   padding: 72px clamp(14px, 3.8vw, 48px) 64px;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
 .puzzle-layer.is-finale {
@@ -185,158 +189,19 @@ strong {
   width: min(86vw, 1020px);
   max-height: calc(100svh - 150px);
   aspect-ratio: 1200 / 720;
-  opacity: calc(0.42 + var(--puzzle-focus) * 0.58);
-  transform: scale(calc(0.955 + var(--puzzle-focus) * 0.045));
-  transform-origin: center center;
-  will-change: opacity, transform;
-}
-
-.puzzle-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
-}
-
-.pz-board-frame {
-  fill: rgba(255, 255, 255, 0.20);
-  stroke: rgba(21, 32, 28, 0.24);
-  stroke-width: 1.6;
-}
-
-.pz-slot {
-  fill: rgba(255, 255, 255, 0.22);
-  stroke: rgba(21, 32, 28, 0.34);
-  stroke-width: 1.6;
-  stroke-dasharray: 8 6;
-  transition: fill 0.28s ease, stroke 0.28s ease, stroke-width 0.28s ease;
-}
-
-.pz-slot.is-target {
-  fill: rgba(200, 90, 50, 0.11);
-  stroke: rgba(200, 90, 50, 0.80);
-  stroke-width: 2.6;
-  stroke-dasharray: 9 5;
-}
-
-.pz-slot-num {
-  font-family: var(--mono);
-  font-size: 32px;
-  font-weight: 700;
-  fill: rgba(21, 32, 28, 0.20);
-  text-anchor: middle;
-  letter-spacing: 0.12em;
-}
-
-.pz-slot-name {
-  font-family: var(--serif);
-  font-size: 16px;
-  font-weight: 600;
-  fill: rgba(21, 32, 28, 0.28);
-  text-anchor: middle;
-  letter-spacing: 0.14em;
-}
-
-.pz-piece-group.is-flying {
-  will-change: transform, opacity;
-}
-
-.pz-piece-shadow-1,
-.pz-piece-shadow-2 {
-  fill: #15201c;
-  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
-.pz-piece-seam {
-  fill: none;
-  stroke: rgba(21, 32, 28, 0.28);
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-  transition: stroke 0.25s ease, stroke-width 0.25s ease;
-}
-
-.pz-piece-inner-hi {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.72);
-  stroke-width: 2.2;
-  stroke-linejoin: round;
-}
-
-.pz-trace-outline {
-  fill: none;
-  stroke: var(--copper);
-  stroke-width: 4.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0;
-}
-
-.pz-snap-rim {
-  fill: none;
-  stroke: var(--copper-bright);
-  stroke-width: 8;
-  stroke-linejoin: round;
-  opacity: 0;
-}
-
-.pz-chip-bg {
-  fill: var(--dark-card);
-}
-
-.pz-chip-txt {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  fill: var(--copper-bright);
-  letter-spacing: 0.12em;
-}
-
-.pz-title {
-  font-family: var(--serif);
-  font-size: 23px;
-  font-weight: 700;
-  fill: var(--ink);
-  letter-spacing: 0.03em;
-}
-
-.pz-sub {
-  font-family: var(--sans);
-  font-size: 11.8px;
-  font-weight: 500;
-  fill: var(--ink-soft);
-}
-
-.pz-badge-bg {
-  fill: rgba(255, 255, 255, 0.76);
-  stroke: rgba(21, 32, 28, 0.14);
-  stroke-width: 1;
-}
-
-.pz-badge-txt {
-  font-family: var(--sans);
-  font-size: 11.5px;
-  font-weight: 600;
-  fill: var(--copper-deep);
-}
-
-.pz-reg-mark {
-  stroke: rgba(21, 32, 28, 0.22);
-  stroke-width: 1.1;
-  fill: none;
-}
-
-.puzzle-layer.is-finale .pz-piece-group {
-  cursor: pointer;
-}
-
-.puzzle-layer.is-finale .pz-piece-group:hover .pz-piece-seam {
-  stroke: var(--copper);
-  stroke-width: 3.4;
+.puzzle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .puzzle-hud {
-  --puzzle-hud-op: 0;
   position: fixed;
   z-index: 24;
   left: 50%;
@@ -345,10 +210,15 @@ strong {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  transform: translate3d(-50%, calc((1 - var(--puzzle-hud-op)) * 18px), 0);
-  opacity: var(--puzzle-hud-op);
-  will-change: opacity, transform;
+  transform: translate3d(-50%, 18px, 0);
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
+}
+
+.puzzle-hud.is-visible {
+  visibility: visible;
+  will-change: opacity, transform;
 }
 
 .puzzle-hud-pill {
@@ -357,15 +227,13 @@ strong {
   gap: 8px;
   padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(22, 38, 33, 0.90);
+  background: rgba(22, 38, 33, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 12px 28px -8px rgba(18, 32, 27, 0.32);
+  box-shadow: 0 12px 26px -8px rgba(18, 32, 27, 0.30);
   color: var(--dark-ink);
   font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .puzzle-hud-count {
@@ -385,7 +253,7 @@ strong {
   gap: 12px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-sm);
   font-size: 12px;
@@ -413,72 +281,15 @@ strong {
   transform: translateY(-1px);
 }
 
-/* Fullscreen Edge-Inward Jigsaw Carve Curtain (Sits Above <main> While Screen Edges Contract Into Jigsaw Shape) */
-.puzzle-carve-layer {
+/* Fullscreen Edge-Inward Jigsaw Carve Canvas (Path2D GPU-Accelerated, Hidden When Idle) */
+.puzzle-carve-canvas {
   position: fixed;
   inset: 0;
   z-index: 12;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 72px clamp(14px, 3.8vw, 48px) 64px;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  will-change: opacity;
-}
-
-.puzzle-carve-wrap {
-  position: relative;
-  width: min(86vw, 1020px);
-  max-height: calc(100svh - 150px);
-  aspect-ratio: 1200 / 720;
-}
-
-.puzzle-carve-svg {
   width: 100%;
   height: 100%;
-  display: block;
-  overflow: visible;
-}
-
-.pz-carve-curtain {
-  fill: rgb(var(--bg-mid));
-  fill-rule: evenodd;
-}
-
-.pz-carve-curtain-tint {
-  fill: rgba(21, 32, 28, 0.085);
-  fill-rule: evenodd;
-}
-
-.pz-carve-curtain-grid {
-  fill: url(#pzCarveGrid);
-  fill-rule: evenodd;
-}
-
-.pz-carve-outline-glow {
-  fill: none;
-  stroke: rgba(200, 90, 50, 0.36);
-  stroke-width: 14px;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.pz-carve-outline {
-  fill: none;
-  stroke: var(--copper);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.pz-carve-outline-inner {
-  fill: none;
-  stroke: rgba(21, 32, 28, 0.62);
-  stroke-width: 1.25px;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  display: none;
 }
 
 #mainContent {
@@ -486,7 +297,7 @@ strong {
   z-index: 5;
 }
 
-/* Native GPU Compositor Sticky Runway (::after lives inside content-box so sticky travels full runway!) */
+/* Native GPU Compositor Sticky Runway (Crisp Ergonomic Pacing!) */
 .puzzle-stage-wrap {
   position: relative;
 }
@@ -494,12 +305,12 @@ strong {
 .puzzle-stage-wrap::after {
   content: "";
   display: block;
-  height: 152svh;
+  height: 112svh;
   pointer-events: none;
 }
 
 .puzzle-stage-wrap--finale::after {
-  height: 220svh;
+  height: 155svh;
 }
 
 .puzzle-stage-wrap > .section {
@@ -511,6 +322,7 @@ body.is-measuring .puzzle-stage-wrap > .section {
   position: relative !important;
   top: auto !important;
   transform: none !important;
+  visibility: visible !important;
 }
 
 body.is-measuring .puzzle-stage-wrap > .section > .container {
@@ -563,11 +375,10 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   justify-content: space-between;
   gap: 20px;
   padding: 0 clamp(18px, 4vw, 52px);
-  background: rgba(var(--bg-top), 0.76);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(var(--bg-top), 0.94);
   border-bottom: 1px solid transparent;
-  transition: border-color 0.35s ease, height 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+  transform: translateZ(0);
+  transition: border-color 0.3s ease, height 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
 }
 
 .topbar.is-scrolled {
@@ -751,9 +562,7 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   z-index: 45;
   inset: 0;
   padding: 88px 26px 34px;
-  background: rgba(var(--bg-mid), 0.97);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(var(--bg-mid), 0.98);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -892,8 +701,6 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
 .section {
   position: relative;
   scroll-margin-top: 0;
-  opacity: var(--sec-vis, 1);
-  background: rgba(var(--sec-bg, 248, 236, 220), var(--sec-matte, 0));
 }
 
 .section.is-puzzle-hidden {
@@ -909,17 +716,7 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
 }
 
 .dock-section {
-  --dock-runway: 70svh;
-  --dock-chrome: 1;
-  --dock-stage-opacity: 0;
-  --dock-stage-y: 0px;
-  --right-opacity: 1;
-  --right-y: 0px;
-  --actor-full-w: 480px;
-  --actor-dx: 0px;
-  --actor-dy: 0px;
-  --actor-scale: 0.43;
-  --left-col-x: 48px;
+  --dock-runway: 50svh;
 }
 
 #home.dock-section {
@@ -954,14 +751,16 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   min-width: 0;
   padding-top: var(--dock-runway);
   min-height: calc(var(--dock-runway) + 100svh - 108px);
-  opacity: var(--right-opacity);
-  transform: translate3d(0, var(--right-y), 0);
 }
 
 .dock-section.is-dock-animating .module-right,
 .dock-section.is-dock-animating .dock-stage-headline,
 .dock-section.is-dock-animating .left-art-card {
   will-change: opacity, transform;
+}
+
+.dock-section.is-dock-animating .left-card-bg {
+  will-change: opacity;
 }
 
 .dock-section.is-dock-animating .dock-actor {
@@ -974,15 +773,16 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   justify-content: center;
 }
 
-/* Fullscreen Opening Stage Headline (Visible while character fills screen, fades out during shrink!) */
+/* Fullscreen Opening Stage Headline (Controlled directly on compositor by JS — zero CSS var cascade!) */
 .dock-stage-headline {
   position: absolute;
   z-index: 10;
   top: calc(46svh - 84px);
-  left: calc(56vw - var(--left-col-x));
+  left: 0;
   width: min(37vw, 440px);
-  transform: translate3d(0, calc(-50% + var(--dock-stage-y)), 0);
-  opacity: var(--dock-stage-opacity);
+  transform: translate3d(0, -50%, 0);
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -1029,13 +829,13 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   padding: 10px 20px;
   border-radius: 999px;
   border: 1.5px solid var(--dark-card);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--ink);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.05em;
-  backdrop-filter: blur(8px);
-  transition: all 0.25s var(--ease-out-expo);
+  box-shadow: 0 6px 18px -8px rgba(21, 32, 28, 0.16);
+  transition: transform 0.25s var(--ease-out-expo), background-color 0.2s ease, color 0.2s ease;
 }
 
 .stage-skip-btn i {
@@ -1091,51 +891,16 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   border-radius: var(--radius-md);
 }
 
-/* Card glass frame lives on ::before so it fades cleanly from 0 (fullscreen) -> 1 (docked) */
-.left-visual-card::before {
-  content: "";
+/* Card surface element controlled directly on GPU opacity (zero backdrop-filter stall!) */
+.left-card-bg {
   position: absolute;
   z-index: 0;
   inset: 0;
   border-radius: inherit;
-  background: rgba(255, 255, 255, 0.64);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  box-shadow: 0 10px 28px -10px rgba(21, 32, 28, 0.11);
-  opacity: var(--dock-chrome);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 26px -10px rgba(21, 32, 28, 0.11);
   pointer-events: none;
-}
-
-.left-motto {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 1px 3px 8px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid var(--line);
-  opacity: var(--dock-chrome);
-}
-
-.motto-idx {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--copper);
-  white-space: nowrap;
-}
-
-.left-motto strong {
-  font-family: var(--serif);
-  font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  white-space: nowrap;
 }
 
 /* Fixed target slot inside top left card where the fullscreen character lands */
@@ -1148,18 +913,14 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   margin-inline: auto;
 }
 
-/* High-res intrinsic fullscreen actor (scale 1.0 at fullscreen -> scale ~0.36 docked: ZERO blur!) */
+/* High-res intrinsic fullscreen actor (direct translate3d + scale on compositor — zero CSS vars!) */
 .dock-actor {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--actor-full-w);
+  width: 480px;
   aspect-ratio: 700 / 938;
-  transform: translate3d(
-    calc(-50% + var(--actor-dx)),
-    calc(-50% + var(--actor-dy)),
-    0
-  ) scale(var(--actor-scale));
+  transform: translate3d(-50%, -50%, 0) scale(0.43);
   transform-origin: center center;
   z-index: 12;
 }
@@ -1175,13 +936,9 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   z-index: 2;
   padding: 11px 12px 10px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.64);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.68);
-  box-shadow: 0 10px 28px -10px rgba(21, 32, 28, 0.11);
-  opacity: var(--dock-chrome);
-  transform: translate3d(0, calc((1 - var(--dock-chrome)) * 18px), 0);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 26px -10px rgba(21, 32, 28, 0.11);
 }
 
 .dock-section:not(.is-docked) .left-art-card {
@@ -1552,6 +1309,13 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
 @keyframes compass-spin-rev {
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg); }
+}
+
+/* Pause main-thread SVG stroke-dashoffset repaints during active fast scroll (resumes immediately on pause) */
+body.is-scrolling .fx-cad-stroke,
+body.is-scrolling .fx-draw-line,
+body.is-scrolling .fx-drop-guide {
+  animation-play-state: paused !important;
 }
 
 /* Compact Telemetry Tag & Mini Switcher */
@@ -3481,23 +3245,21 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
     display: none;
   }
 
-  .puzzle-layer,
-  .puzzle-carve-layer {
+  .puzzle-layer {
     padding: 64px 10px 58px;
   }
 
-  .puzzle-board-wrap,
-  .puzzle-carve-wrap {
+  .puzzle-board-wrap {
     width: 94vw;
     max-height: calc(100svh - 140px);
   }
 
   .puzzle-stage-wrap::after {
-    height: 128svh;
+    height: 96svh;
   }
 
   .puzzle-stage-wrap--finale::after {
-    height: 185svh;
+    height: 138svh;
   }
 
   .puzzle-finale-bar {
@@ -3511,14 +3273,14 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
     gap: 16px;
   }
 
-  /* On phone, left track holds the 56svh fullscreen shrink runway + compact 140px docked banner! */
+  /* On phone, left track holds the 42svh fullscreen shrink runway + compact docked banner! */
   .module-section,
   #home.dock-section {
     padding-top: 66px;
   }
 
   .dock-section {
-    --dock-runway: 56svh;
+    --dock-runway: 42svh;
   }
 
   .module-left-track {
@@ -3541,9 +3303,7 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
 
   .dock-stage-headline {
     top: calc(73svh - 66px);
-    left: calc(50vw - var(--left-col-x));
     width: min(88vw, 340px);
-    transform: translate3d(-50%, calc(-50% + var(--dock-stage-y)), 0);
     text-align: center;
   }
 
@@ -3620,12 +3380,8 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   }
   .dock-section {
     --dock-runway: 0px !important;
-    --dock-chrome: 1 !important;
-    --dock-stage-opacity: 0 !important;
-    --right-opacity: 1 !important;
-    --right-y: 0px !important;
   }
-  .puzzle-carve-layer,
+  .puzzle-carve-canvas,
   .puzzle-hud {
     display: none !important;
   }
@@ -3637,15 +3393,15 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
     position: relative !important;
     top: auto !important;
   }
-  .puzzle-layer {
-    --puzzle-focus: 0 !important;
-    --puzzle-hud-op: 0 !important;
-  }
   .section,
-  .section > .container {
+  .section > .container,
+  .module-right,
+  .left-art-card,
+  .left-card-bg {
     opacity: 1 !important;
+    visibility: visible !important;
     transform: none !important;
-    background: transparent !important;
+    background-color: transparent !important;
     pointer-events: auto !important;
   }
   .dock-stage-headline {
@@ -3678,7 +3434,7 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
 
   .ambient-canvas,
   .puzzle-layer,
-  .puzzle-carve-layer,
+  .puzzle-carve-canvas,
   .puzzle-hud,
   .progress-track,
   .topbar,
@@ -3743,12 +3499,8 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
 
   .dock-section {
     --dock-runway: 0px !important;
-    --dock-chrome: 1 !important;
-    --dock-stage-opacity: 0 !important;
-    --right-opacity: 1 !important;
-    --right-y: 0px !important;
   }
-  .puzzle-carve-layer,
+  .puzzle-carve-canvas,
   .puzzle-hud {
     display: none !important;
   }
@@ -3760,15 +3512,15 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
     position: relative !important;
     top: auto !important;
   }
-  .puzzle-layer {
-    --puzzle-focus: 0 !important;
-    --puzzle-hud-op: 0 !important;
-  }
   .section,
-  .section > .container {
+  .section > .container,
+  .module-right,
+  .left-art-card,
+  .left-card-bg {
     opacity: 1 !important;
+    visibility: visible !important;
     transform: none !important;
-    background: transparent !important;
+    background-color: transparent !important;
     pointer-events: auto !important;
   }
   .dock-stage-headline {

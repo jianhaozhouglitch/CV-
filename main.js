@@ -4,7 +4,7 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     Project Data (Ordered 01 -> 08 Matching Project Card Grid Order)
+     Project Data (Ordered 01 -> 09 Matching Project Card Grid Order)
      ------------------------------------------------------------------------ */
   var PROJECTS = [
     {
@@ -236,10 +236,10 @@
   ];
 
   /* ------------------------------------------------------------------------
-     DOM References
+     DOM References & Layout Cache
      ------------------------------------------------------------------------ */
-  var root = document.documentElement;
-  var ambientCanvas = document.querySelector(".ambient-canvas");
+  var ambientBgCanvas = document.getElementById("ambientBgCanvas");
+  var ambientBgCtx = ambientBgCanvas ? ambientBgCanvas.getContext("2d", { alpha: false }) : null;
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   var topbar = document.getElementById("topbar");
   var mobileMenuBtn = document.getElementById("mobileMenuBtn");
@@ -252,33 +252,22 @@
   var dockSectionEls = Array.prototype.slice.call(document.querySelectorAll("[data-dock-section]"));
   var puzzleLayer = document.getElementById("puzzleLayer");
   var puzzleBoardWrap = document.getElementById("puzzleBoardWrap");
-  var puzzleSvg = document.getElementById("puzzleSvg");
-  var puzzleCarveLayer = document.getElementById("puzzleCarveLayer");
-  var puzzleCarveSvg = document.getElementById("puzzleCarveSvg");
+  var puzzleCanvas = document.getElementById("puzzleCanvas");
+  var puzzleCtx = puzzleCanvas ? puzzleCanvas.getContext("2d") : null;
+  var carveCanvas = document.getElementById("carveCanvas");
+  var carveCtx = carveCanvas ? carveCanvas.getContext("2d") : null;
   var puzzleHud = document.getElementById("puzzleHud");
   var puzzleHudCount = document.getElementById("puzzleHudCount");
   var puzzleHudText = document.getElementById("puzzleHudText");
   var stageWrapEls = Array.prototype.slice.call(document.querySelectorAll("[data-puzzle-stage]"));
   var toastEl = document.getElementById("toast");
 
-  // Cached viewport & document layout metrics (refreshed on load/resize/filter — zero reflows during scroll!)
   var cachedVW = window.innerWidth || 1280;
   var cachedVH = window.innerHeight || 800;
+  var cachedDpr = Math.min(window.devicePixelRatio || 1, 2);
   var cachedScrollH = document.documentElement.scrollHeight || 1;
   var cachedMaxScroll = Math.max(1, cachedScrollH - cachedVH);
   var cachedSectionTops = [];
-
-  function scrollToSectionId(id) {
-    if (!id) return;
-    var sec = document.getElementById(id);
-    if (!sec) return;
-    var wrap = sec.closest ? sec.closest("[data-puzzle-stage]") : sec.parentElement;
-    var targetY = wrap ? wrap.offsetTop : sec.offsetTop;
-    window.scrollTo({
-      top: Math.max(0, targetY),
-      behavior: reducedMotion ? "auto" : "smooth"
-    });
-  }
 
   function clamp01(v) {
     return v < 0 ? 0 : (v > 1 ? 1 : v);
@@ -289,8 +278,37 @@
     return c * c * c * (c * (c * 6 - 15) + 10);
   }
 
+  function scrollToSectionId(id) {
+    if (!id) return;
+    var sec = document.getElementById(id);
+    if (!sec) return;
+    var idx = sections.indexOf(sec);
+    var targetY = (idx >= 0 && cachedSectionTops[idx] !== undefined)
+      ? cachedSectionTops[idx]
+      : (sec.parentElement ? sec.parentElement.offsetTop : sec.offsetTop);
+    window.scrollTo({
+      top: Math.max(0, targetY),
+      behavior: reducedMotion ? "auto" : "smooth"
+    });
+  }
+
+  function drawRoundedRectPath(ctx, x, y, w, h, r) {
+    var rad = Math.min(r, w * 0.5, h * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+  }
+
   /* ------------------------------------------------------------------------
-     0. 6-Piece Interlocking Jigsaw Puzzle Builder & Scroll Choreography
+     0. 6-Piece Interlocking Jigsaw Geometry + HiDPI Pre-Rendered Sprite Engine
      ------------------------------------------------------------------------ */
   var PUZZLE_META = [
     {
@@ -390,7 +408,7 @@
   var PZ_BW = 1200;
   var PZ_BH = 720;
   var PZ_CR = 24;
-  // Balanced alternating internal edge tabs (at most 1-2 inward blanks per piece for generous safe typography!)
+  var PZ_PAD = 96; // Generous margin around cell for protruding jigsaw tabs
   var PZ_V_TABS = [
     [1, 1],
     [-1, -1]
@@ -398,20 +416,11 @@
   var PZ_H_TABS = [
     [-1, 1, -1]
   ];
+  var CARVE_OUTER_RECT = "M -8000 -8000 H 9200 V 8720 H -8000 Z ";
 
-  function createSvgEl(tag, attrs) {
-    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    if (attrs) {
-      Object.keys(attrs).forEach(function (k) {
-        if (k === "xlink:href") {
-          el.setAttributeNS("http://www.w3.org/1999/xlink", "href", attrs[k]);
-        } else {
-          el.setAttribute(k, attrs[k]);
-        }
-      });
-    }
-    return el;
-  }
+  var FONT_SERIF = '"Noto Serif SC", "Cormorant Garamond", "Songti SC", "STSong", Georgia, serif';
+  var FONT_SANS = '"Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif';
+  var FONT_MONO = '"JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace';
 
   function buildJigsawEdgeCubics(x0, y0, x1, y1, nx, ny, sign) {
     var dx = x1 - x0;
@@ -480,673 +489,738 @@
     var blRound = col === 0 && row === 1;
 
     var d = [];
-    // Start point on top edge
     d.push("M " + (tlRound ? (x0 + r) : x0) + " " + y0);
 
-    // 1. TOP EDGE (left -> right)
     if (row === 0) {
       d.push("L " + (trRound ? (x1 - r) : x1) + " " + y0);
-      if (trRound) {
-        d.push("Q " + x1 + " " + y0 + " " + x1 + " " + (y0 + r));
-      }
+      if (trRound) d.push("Q " + x1 + " " + y0 + " " + x1 + " " + (y0 + r));
     } else {
-      var topCubics = buildJigsawEdgeCubics(x0, y0, x1, y0, 0, 1, PZ_H_TABS[0][col]);
-      appendCubics(d, topCubics, false);
+      appendCubics(d, buildJigsawEdgeCubics(x0, y0, x1, y0, 0, 1, PZ_H_TABS[0][col]), false);
     }
 
-    // 2. RIGHT EDGE (top -> bottom)
     if (col === 2) {
       d.push("L " + x1 + " " + (brRound ? (y1 - r) : y1));
-      if (brRound) {
-        d.push("Q " + x1 + " " + y1 + " " + (x1 - r) + " " + y1);
-      }
+      if (brRound) d.push("Q " + x1 + " " + y1 + " " + (x1 - r) + " " + y1);
     } else {
-      var rightCubics = buildJigsawEdgeCubics(x1, y0, x1, y1, 1, 0, PZ_V_TABS[row][col]);
-      appendCubics(d, rightCubics, false);
+      appendCubics(d, buildJigsawEdgeCubics(x1, y0, x1, y1, 1, 0, PZ_V_TABS[row][col]), false);
     }
 
-    // 3. BOTTOM EDGE (right -> left)
     if (row === 1) {
       d.push("L " + (blRound ? (x0 + r) : x0) + " " + y1);
-      if (blRound) {
-        d.push("Q " + x0 + " " + y1 + " " + x0 + " " + (y1 - r));
-      }
+      if (blRound) d.push("Q " + x0 + " " + y1 + " " + x0 + " " + (y1 - r));
     } else {
-      var botCubics = buildJigsawEdgeCubics(x0, y1, x1, y1, 0, 1, PZ_H_TABS[0][col]);
-      appendCubics(d, botCubics, true);
+      appendCubics(d, buildJigsawEdgeCubics(x0, y1, x1, y1, 0, 1, PZ_H_TABS[0][col]), true);
     }
 
-    // 4. LEFT EDGE (bottom -> top)
     if (col === 0) {
       d.push("L " + x0 + " " + (tlRound ? (y0 + r) : y0));
-      if (tlRound) {
-        d.push("Q " + x0 + " " + y0 + " " + (x0 + r) + " " + y0);
-      }
+      if (tlRound) d.push("Q " + x0 + " " + y0 + " " + (x0 + r) + " " + y0);
     } else {
-      var leftCubics = buildJigsawEdgeCubics(x0, y0, x0, y1, 1, 0, PZ_V_TABS[row][col - 1]);
-      appendCubics(d, leftCubics, true);
+      appendCubics(d, buildJigsawEdgeCubics(x0, y0, x0, y1, 1, 0, PZ_V_TABS[row][col - 1]), true);
     }
 
     d.push("Z");
     return d.join(" ");
   }
 
-  var puzzlePieces = [];
-  var puzzlePiecesLayer = null;
-  var carveGroupEl = null;
-  var carveCurtainEl = null;
-  var carveCurtainTintEl = null;
-  var carveCurtainGridEl = null;
-  var carveGlowEl = null;
-  var carveOutlineEl = null;
-  var carveInnerEl = null;
-  var activeCarveIdx = -1;
+  // Tiny reusable 32x32 architectural drafting micro-grid pattern for pieces & 40x40 grid for carve curtain
+  function makeGridTile(size, stroke) {
+    var c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    var g = c.getContext("2d");
+    g.strokeStyle = stroke;
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(0.5, size);
+    g.lineTo(0.5, 0.5);
+    g.lineTo(size, 0.5);
+    g.stroke();
+    return c;
+  }
+
+  var pieceGridTile = makeGridTile(32, "rgba(21,32,28,0.048)");
+  var carveGridTile = makeGridTile(40, "rgba(21,32,28,0.055)");
+  var carveGridPattern = carveCtx ? carveCtx.createPattern(carveGridTile, "repeat") : null;
+
+  var puzzlePieces = PUZZLE_META.map(function (meta) {
+    var pathD = buildPuzzlePiecePath(meta.col, meta.row);
+    var x0 = meta.col * PZ_CW;
+    var y0 = meta.row * PZ_CH;
+    return {
+      meta: meta,
+      x0: x0,
+      y0: y0,
+      cx: x0 + PZ_CW * 0.5,
+      cy: y0 + PZ_CH * 0.5,
+      pathD: pathD,
+      path2D: typeof Path2D !== "undefined" ? new Path2D(pathD) : null,
+      evenOddPath2D: typeof Path2D !== "undefined" ? new Path2D(CARVE_OUTER_RECT + pathD) : null,
+      spriteCanvas: document.createElement("canvas"),
+      imgObj: null,
+      imgLoading: false,
+      imgReady: !meta.img,
+      // Dynamic per-frame render state
+      opacity: 0,
+      dx: 0,
+      dy: 0,
+      scale: 1,
+      rot: 0,
+      lift: 0,
+      snapGlow: 0,
+      isTarget: false
+    };
+  });
+
+  var trayCanvas = document.createElement("canvas");
+  var boardLeft = 0;
+  var boardTop = 0;
+  var boardW = 960;
+  var boardH = 576;
+  var boardCx = 640;
+  var boardCy = 400;
+  var boardScale = 0.8;
+  var spriteScale = 1.6;
+
   var carveStartScale = 6.8;
-  var CARVE_OUTER_RECT = "M -8000 -8000 H 9200 V 8720 H -8000 Z ";
+  var carveFrameScale = 2.18;
+  var carveMidScale = 1.42;
 
-  function buildJigsawBoard() {
-    if (!puzzleSvg) return;
-    puzzleSvg.innerHTML = "";
+  var puzzleFocus = 0;
+  var puzzleFinaleActive = false;
+  var hoveredPieceIdx = -1;
+  var activeTopPieceIdx = -1;
+  var puzzleCanvasNeedsRedraw = true;
 
-    var defs = createSvgEl("defs");
+  function buildTraySprite() {
+    var scale = Math.max(0.5, boardScale * cachedDpr);
+    var tw = Math.max(1, Math.ceil(PZ_BW * scale));
+    var th = Math.max(1, Math.ceil(PZ_BH * scale));
+    if (trayCanvas.width !== tw || trayCanvas.height !== th) {
+      trayCanvas.width = tw;
+      trayCanvas.height = th;
+    }
+    var g = trayCanvas.getContext("2d");
+    g.setTransform(scale, 0, 0, scale, 0, 0);
+    g.clearRect(0, 0, PZ_BW, PZ_BH);
 
-    // Architectural drafting micro-grid pattern
-    var gridPat = createSvgEl("pattern", {
-      id: "pzDraftGrid",
-      width: "32",
-      height: "32",
-      patternUnits: "userSpaceOnUse"
-    });
-    gridPat.appendChild(createSvgEl("path", {
-      d: "M 32 0 L 0 0 0 32",
-      fill: "none",
-      stroke: "rgba(21,32,28,0.048)",
-      "stroke-width": "1"
-    }));
-    defs.appendChild(gridPat);
+    // Recessed architectural puzzle tray frame
+    drawRoundedRectPath(g, 0, 0, PZ_BW, PZ_BH, PZ_CR);
+    g.fillStyle = "rgba(255, 255, 255, 0.20)";
+    g.fill();
+    g.strokeStyle = "rgba(21, 32, 28, 0.24)";
+    g.lineWidth = 1.6;
+    g.stroke();
 
-    PUZZLE_META.forEach(function (meta) {
-      var grad = createSvgEl("linearGradient", {
-        id: "pzGrad" + meta.idx,
-        x1: "0%",
-        y1: "0%",
-        x2: "100%",
-        y2: "100%"
-      });
-      grad.appendChild(createSvgEl("stop", { offset: "0%", "stop-color": meta.bgA }));
-      grad.appendChild(createSvgEl("stop", { offset: "100%", "stop-color": meta.bgB }));
-      defs.appendChild(grad);
-    });
+    // 6 dashed empty sockets with centered chapter numbers & titles
+    for (var i = 0; i < puzzlePieces.length; i++) {
+      var piece = puzzlePieces[i];
+      if (!piece.path2D) continue;
+      g.save();
+      g.fillStyle = "rgba(255, 255, 255, 0.22)";
+      g.fill(piece.path2D);
+      g.strokeStyle = "rgba(21, 32, 28, 0.34)";
+      g.lineWidth = 1.6;
+      g.setLineDash([8, 6]);
+      g.stroke(piece.path2D);
+      g.restore();
 
-    puzzleSvg.appendChild(defs);
+      g.textAlign = "center";
+      g.textBaseline = "alphabetic";
+      g.font = "700 32px " + FONT_MONO;
+      g.fillStyle = "rgba(21, 32, 28, 0.20)";
+      g.fillText(piece.meta.num, piece.cx, piece.cy - 4);
 
-    // Base recessed architectural puzzle board tray
-    var boardGroup = createSvgEl("g", { class: "pz-board-base" });
-    boardGroup.appendChild(createSvgEl("rect", {
-      x: "0",
-      y: "0",
-      width: String(PZ_BW),
-      height: String(PZ_BH),
-      rx: String(PZ_CR),
-      ry: String(PZ_CR),
-      class: "pz-board-frame"
-    }));
-
-    var slotsLayer = createSvgEl("g", { class: "pz-slots-layer" });
-    puzzlePiecesLayer = createSvgEl("g", { class: "pz-pieces-layer" });
-
-    puzzlePieces = PUZZLE_META.map(function (meta) {
-      var pathD = buildPuzzlePiecePath(meta.col, meta.row);
-      var x0 = meta.col * PZ_CW;
-      var y0 = meta.row * PZ_CH;
-      var cx = x0 + PZ_CW * 0.5;
-      var cy = y0 + PZ_CH * 0.5;
-
-      // Clip path in board coordinates
-      var clip = createSvgEl("clipPath", { id: "pzClip" + meta.idx });
-      clip.appendChild(createSvgEl("path", { d: pathD }));
-      defs.appendChild(clip);
-
-      // 1. Empty recessed slot in background board
-      var slotG = createSvgEl("g", { class: "pz-slot-group" });
-      var slotPath = createSvgEl("path", { d: pathD, class: "pz-slot" });
-      slotG.appendChild(slotPath);
-
-      var slotNum = createSvgEl("text", { x: String(cx), y: String(cy - 4), class: "pz-slot-num" });
-      slotNum.textContent = meta.num;
-      slotG.appendChild(slotNum);
-
-      var slotName = createSvgEl("text", { x: String(cx), y: String(cy + 24), class: "pz-slot-name" });
-      slotName.textContent = meta.label;
-      slotG.appendChild(slotName);
-
-      slotsLayer.appendChild(slotG);
-
-      // 2. Complete visual jigsaw piece group
-      var pieceG = createSvgEl("g", {
-        class: "pz-piece-group",
-        "data-piece-idx": String(meta.idx),
-        "data-target-section": meta.sectionId
-      });
-
-      // Fast pure-vector dual shadow layers (GPU-friendly lift depth without CPU feDropShadow blur!)
-      var shadow2 = createSvgEl("path", {
-        d: pathD,
-        class: "pz-piece-shadow-2",
-        transform: "translate(0 18)"
-      });
-      var shadow1 = createSvgEl("path", {
-        d: pathD,
-        class: "pz-piece-shadow-1",
-        transform: "translate(0 9)"
-      });
-      pieceG.appendChild(shadow2);
-      pieceG.appendChild(shadow1);
-
-      var clippedBody = createSvgEl("g", { "clip-path": "url(#pzClip" + meta.idx + ")" });
-
-      // Mineral watercolor paper fill (expanded slightly beyond cell to fill protruding tabs!)
-      clippedBody.appendChild(createSvgEl("rect", {
-        x: String(x0 - 95),
-        y: String(y0 - 95),
-        width: String(PZ_CW + 190),
-        height: String(PZ_CH + 190),
-        fill: "url(#pzGrad" + meta.idx + ")"
-      }));
-      clippedBody.appendChild(createSvgEl("rect", {
-        x: String(x0 - 95),
-        y: String(y0 - 95),
-        width: String(PZ_CW + 190),
-        height: String(PZ_CH + 190),
-        fill: "url(#pzDraftGrid)"
-      }));
-
-      // Compute exact unclipped inner safe box clear of any inward jigsaw blanks
-      var inLeft = meta.col > 0 && PZ_V_TABS[meta.row][meta.col - 1] === 1;
-      var inRight = meta.col < 2 && PZ_V_TABS[meta.row][meta.col] === -1;
-      var inTop = meta.row === 1 && PZ_H_TABS[0][meta.col] === 1;
-      var inBottom = meta.row === 0 && PZ_H_TABS[0][meta.col] === -1;
-
-      var sx = x0 + (inLeft ? 64 : 26);
-      var sy = y0 + (inTop ? 68 : 26);
-      var sw = PZ_CW - (inLeft ? 64 : 26) - (inRight ? 64 : 22);
-      var sh = PZ_CH - (inTop ? 68 : 26) - (inBottom ? 68 : 24);
-      var midY = sy + sh * 0.5;
-
-      // Soft ambient corner wash circle
-      clippedBody.appendChild(createSvgEl("circle", {
-        cx: String(sx + sw * 0.78),
-        cy: String(midY),
-        r: "128",
-        fill: "rgba(255,255,255,0.42)"
-      }));
-
-      // Architectural plate artwork inside each tile's right safe area (deferred until idle/demand so Hero LCP wins bandwidth!)
-      var imgEl = null;
-      if (meta.img) {
-        var artW = Math.min(116, sw * 0.36);
-        var artH = Math.min(sh - 16, artW * 1.38);
-        imgEl = createSvgEl("image", {
-          "data-href": meta.img,
-          x: String(sx + sw - artW - 2),
-          y: String(midY - artH * 0.5),
-          width: artW.toFixed(1),
-          height: artH.toFixed(1),
-          preserveAspectRatio: "xMidYMid meet",
-          opacity: "0.92"
-        });
-        clippedBody.appendChild(imgEl);
-      } else {
-        // Bespoke architectural compass rose + monogram Z seal for Piece 05 (Contact)
-        var sealX = sx + sw - 68;
-        var sealY = midY;
-        clippedBody.appendChild(createSvgEl("circle", {
-          cx: String(sealX), cy: String(sealY), r: "64",
-          fill: "none", stroke: "rgba(21,32,28,0.16)", "stroke-width": "1.2", "stroke-dasharray": "5 5"
-        }));
-        clippedBody.appendChild(createSvgEl("circle", {
-          cx: String(sealX), cy: String(sealY), r: "42",
-          fill: "rgba(22,38,33,0.92)"
-        }));
-        clippedBody.appendChild(createSvgEl("line", {
-          x1: String(sealX - 76), y1: String(sealY), x2: String(sealX + 76), y2: String(sealY),
-          stroke: "rgba(21,32,28,0.14)", "stroke-width": "1"
-        }));
-        clippedBody.appendChild(createSvgEl("line", {
-          x1: String(sealX), y1: String(sealY - 76), x2: String(sealX), y2: String(sealY + 76),
-          stroke: "rgba(21,32,28,0.14)", "stroke-width": "1"
-        }));
-        var sealZ = createSvgEl("text", {
-          x: String(sealX), y: String(sealY + 13),
-          "text-anchor": "middle",
-          fill: "#f5efe6",
-          "font-family": "'Cormorant Garamond', Georgia, serif",
-          "font-size": "38",
-          "font-weight": "600"
-        });
-        sealZ.textContent = "Z";
-        clippedBody.appendChild(sealZ);
-      }
-
-      // Architectural corner drafting crosshairs
-      var tx = sx + 6;
-      var ty = sy + 12;
-      clippedBody.appendChild(createSvgEl("path", {
-        d: "M " + (tx - 7) + " " + ty + " H " + (tx + 7) + " M " + tx + " " + (ty - 7) + " V " + (ty + 7),
-        class: "pz-reg-mark"
-      }));
-
-      // Vertically balanced editorial typography block inside safe box
-      var blockTop = midY - 82;
-
-      // Chapter tag pill
-      var chipRect = createSvgEl("rect", {
-        x: String(sx),
-        y: String(blockTop),
-        width: "130",
-        height: "23",
-        rx: "5",
-        class: "pz-chip-bg"
-      });
-      clippedBody.appendChild(chipRect);
-      var chipTxt = createSvgEl("text", {
-        x: String(sx + 11),
-        y: String(blockTop + 15.5),
-        class: "pz-chip-txt"
-      });
-      chipTxt.textContent = meta.eyebrow;
-      clippedBody.appendChild(chipTxt);
-
-      // Chapter Serif title
-      var titleEl = createSvgEl("text", {
-        x: String(sx),
-        y: String(blockTop + 60),
-        class: "pz-title"
-      });
-      titleEl.textContent = meta.label;
-      clippedBody.appendChild(titleEl);
-
-      // Divider rule
-      clippedBody.appendChild(createSvgEl("line", {
-        x1: String(sx),
-        y1: String(blockTop + 76),
-        x2: String(sx + 148),
-        y2: String(blockTop + 76),
-        stroke: meta.accent,
-        "stroke-width": "2",
-        opacity: "0.75"
-      }));
-
-      // Subtitle
-      var subEl = createSvgEl("text", {
-        x: String(sx),
-        y: String(blockTop + 102),
-        class: "pz-sub"
-      });
-      subEl.textContent = meta.sub;
-      clippedBody.appendChild(subEl);
-
-      // Key highlight badge pill (auto-sized to exact rendered text width)
-      var badgeRect = createSvgEl("rect", {
-        x: String(sx),
-        y: String(blockTop + 122),
-        width: "168",
-        height: "27",
-        rx: "13.5",
-        class: "pz-badge-bg"
-      });
-      clippedBody.appendChild(badgeRect);
-      var badgeTxt = createSvgEl("text", {
-        x: String(sx + 14),
-        y: String(blockTop + 139.5),
-        class: "pz-badge-txt"
-      });
-      badgeTxt.textContent = meta.badge;
-      clippedBody.appendChild(badgeTxt);
-
-      // Subtle inner highlight along puzzle edge
-      clippedBody.appendChild(createSvgEl("path", { d: pathD, class: "pz-piece-inner-hi" }));
-      pieceG.appendChild(clippedBody);
-
-      // Crisp interlocking seam outline
-      var seamPath = createSvgEl("path", { d: pathD, class: "pz-piece-seam" });
-      pieceG.appendChild(seamPath);
-
-      // Animated contour drawing stroke (traces jigsaw shape during Phase 1)
-      var tracePath = createSvgEl("path", { d: pathD, class: "pz-trace-outline" });
-      pieceG.appendChild(tracePath);
-
-      // Magnetic snap golden shimmer stroke
-      var snapRim = createSvgEl("path", { d: pathD, class: "pz-snap-rim" });
-      pieceG.appendChild(snapRim);
-
-      // Click-to-jump when finale is active
-      pieceG.addEventListener("click", function () {
-        if (!puzzleLayer || !puzzleLayer.classList.contains("is-finale")) return;
-        scrollToSectionId(meta.sectionId);
-      });
-
-      puzzlePiecesLayer.appendChild(pieceG);
-
-      var pathLen = 1900;
-      try {
-        if (typeof tracePath.getTotalLength === "function") {
-          pathLen = Math.ceil(tracePath.getTotalLength());
-        }
-      } catch (e) {
-        pathLen = 1900;
-      }
-      tracePath.style.strokeDasharray = String(pathLen);
-      tracePath.style.strokeDashoffset = String(pathLen);
-
-      return {
-        meta: meta,
-        pathD: pathD,
-        cx: cx,
-        cy: cy,
-        group: pieceG,
-        shadow1: shadow1,
-        shadow2: shadow2,
-        imgEl: imgEl,
-        _imgLoaded: !imgEl,
-        chipRect: chipRect,
-        chipTxt: chipTxt,
-        badgeRect: badgeRect,
-        badgeTxt: badgeTxt,
-        slotPath: slotPath,
-        tracePath: tracePath,
-        snapRim: snapRim,
-        pathLen: pathLen,
-        _state: "",
-        _op: "",
-        _xform: "",
-        _shadowOp: "",
-        _target: false,
-        _rimOp: "",
-        _flying: false
-      };
-    });
-
-    boardGroup.appendChild(slotsLayer);
-    boardGroup.appendChild(puzzlePiecesLayer);
-    puzzleSvg.appendChild(boardGroup);
-    fitPuzzlePillWidths();
-
-    // Build fullscreen edge-inward jigsaw carve overlay SVG (sits above <main> during contraction)
-    if (puzzleCarveSvg) {
-      puzzleCarveSvg.innerHTML = "";
-      var cDefs = createSvgEl("defs");
-      var cGrid = createSvgEl("pattern", {
-        id: "pzCarveGrid",
-        width: "40",
-        height: "40",
-        patternUnits: "userSpaceOnUse"
-      });
-      cGrid.appendChild(createSvgEl("path", {
-        d: "M 40 0 L 0 0 0 40",
-        fill: "none",
-        stroke: "rgba(21,32,28,0.055)",
-        "stroke-width": "1"
-      }));
-      cDefs.appendChild(cGrid);
-      puzzleCarveSvg.appendChild(cDefs);
-
-      carveGroupEl = createSvgEl("g", { id: "pzCarveGroup" });
-      carveCurtainEl = createSvgEl("path", { class: "pz-carve-curtain" });
-      carveCurtainTintEl = createSvgEl("path", { class: "pz-carve-curtain-tint" });
-      carveCurtainGridEl = createSvgEl("path", { class: "pz-carve-curtain-grid" });
-      carveGlowEl = createSvgEl("path", { class: "pz-carve-outline-glow" });
-      carveOutlineEl = createSvgEl("path", { class: "pz-carve-outline" });
-      carveInnerEl = createSvgEl("path", { class: "pz-carve-outline-inner" });
-
-      carveGroupEl.appendChild(carveCurtainEl);
-      carveGroupEl.appendChild(carveCurtainTintEl);
-      carveGroupEl.appendChild(carveCurtainGridEl);
-      carveGroupEl.appendChild(carveGlowEl);
-      carveGroupEl.appendChild(carveOutlineEl);
-      carveGroupEl.appendChild(carveInnerEl);
-      puzzleCarveSvg.appendChild(carveGroupEl);
+      g.font = "600 16px " + FONT_SERIF;
+      g.fillStyle = "rgba(21, 32, 28, 0.28)";
+      g.fillText(piece.meta.label, piece.cx, piece.cy + 24);
     }
   }
 
-  function fitPuzzlePillWidths() {
-    puzzlePieces.forEach(function (piece) {
-      if (piece.chipRect && piece.chipTxt && typeof piece.chipTxt.getComputedTextLength === "function") {
-        var cw = piece.chipTxt.getComputedTextLength();
-        if (cw > 10) {
-          piece.chipRect.setAttribute("width", String(Math.ceil(cw) + 22));
-        }
+  function rebuildPieceSprite(piece) {
+    if (!piece || !piece.path2D) return;
+    var meta = piece.meta;
+    var x0 = piece.x0;
+    var y0 = piece.y0;
+    var swTotal = PZ_CW + PZ_PAD * 2;
+    var shTotal = PZ_CH + PZ_PAD * 2;
+    var pw = Math.max(1, Math.ceil(swTotal * spriteScale));
+    var ph = Math.max(1, Math.ceil(shTotal * spriteScale));
+
+    var c = piece.spriteCanvas;
+    if (c.width !== pw || c.height !== ph) {
+      c.width = pw;
+      c.height = ph;
+    }
+    var g = c.getContext("2d");
+    g.setTransform(spriteScale, 0, 0, spriteScale, 0, 0);
+    g.clearRect(0, 0, swTotal, shTotal);
+    g.translate(PZ_PAD - x0, PZ_PAD - y0);
+
+    // 1. Clipped piece body (mineral gradient + micro-grid + safe typography + plate artwork)
+    g.save();
+    g.clip(piece.path2D);
+
+    var grad = g.createLinearGradient(x0 - 40, y0 - 40, x0 + PZ_CW + 40, y0 + PZ_CH + 40);
+    grad.addColorStop(0, meta.bgA);
+    grad.addColorStop(1, meta.bgB);
+    g.fillStyle = grad;
+    g.fillRect(x0 - PZ_PAD, y0 - PZ_PAD, swTotal, shTotal);
+
+    var gridPat = g.createPattern(pieceGridTile, "repeat");
+    if (gridPat) {
+      g.fillStyle = gridPat;
+      g.fillRect(x0 - PZ_PAD, y0 - PZ_PAD, swTotal, shTotal);
+    }
+
+    // Compute exact unclipped inner safe box clear of inward jigsaw blanks
+    var inLeft = meta.col > 0 && PZ_V_TABS[meta.row][meta.col - 1] === 1;
+    var inRight = meta.col < 2 && PZ_V_TABS[meta.row][meta.col] === -1;
+    var inTop = meta.row === 1 && PZ_H_TABS[0][meta.col] === 1;
+    var inBottom = meta.row === 0 && PZ_H_TABS[0][meta.col] === -1;
+
+    var sx = x0 + (inLeft ? 64 : 26);
+    var sy = y0 + (inTop ? 68 : 26);
+    var sw = PZ_CW - (inLeft ? 64 : 26) - (inRight ? 64 : 22);
+    var sh = PZ_CH - (inTop ? 68 : 26) - (inBottom ? 68 : 24);
+    var midY = sy + sh * 0.5;
+
+    // Soft ambient corner wash circle
+    g.beginPath();
+    g.arc(sx + sw * 0.78, midY, 128, 0, Math.PI * 2);
+    g.fillStyle = "rgba(255, 255, 255, 0.42)";
+    g.fill();
+
+    // Right safe-area artwork or Z seal
+    if (meta.img) {
+      if (piece.imgReady && piece.imgObj && piece.imgObj.naturalWidth > 0) {
+        var artW = Math.min(116, sw * 0.36);
+        var artH = Math.min(sh - 16, artW * 1.38);
+        var artX = sx + sw - artW - 2;
+        var artY = midY - artH * 0.5;
+        var iw = piece.imgObj.naturalWidth;
+        var ih = piece.imgObj.naturalHeight;
+        var fit = Math.min(artW / iw, artH / ih);
+        var dw = iw * fit;
+        var dh = ih * fit;
+        g.save();
+        g.globalAlpha = 0.92;
+        g.drawImage(piece.imgObj, artX + (artW - dw) * 0.5, artY + (artH - dh) * 0.5, dw, dh);
+        g.restore();
       }
-      if (piece.badgeRect && piece.badgeTxt && typeof piece.badgeTxt.getComputedTextLength === "function") {
-        var bw = piece.badgeTxt.getComputedTextLength();
-        if (bw > 10) {
-          piece.badgeRect.setAttribute("width", String(Math.ceil(bw) + 28));
-        }
-      }
-    });
+    } else {
+      var sealX = sx + sw - 68;
+      var sealY = midY;
+      g.save();
+      g.beginPath();
+      g.arc(sealX, sealY, 64, 0, Math.PI * 2);
+      g.strokeStyle = "rgba(21, 32, 28, 0.16)";
+      g.lineWidth = 1.2;
+      g.setLineDash([5, 5]);
+      g.stroke();
+      g.setLineDash([]);
+
+      g.beginPath();
+      g.arc(sealX, sealY, 42, 0, Math.PI * 2);
+      g.fillStyle = "rgba(22, 38, 33, 0.92)";
+      g.fill();
+
+      g.beginPath();
+      g.moveTo(sealX - 76, sealY);
+      g.lineTo(sealX + 76, sealY);
+      g.moveTo(sealX, sealY - 76);
+      g.lineTo(sealX, sealY + 76);
+      g.strokeStyle = "rgba(21, 32, 28, 0.14)";
+      g.lineWidth = 1;
+      g.stroke();
+
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.font = "600 38px " + FONT_SERIF;
+      g.fillStyle = "#f5efe6";
+      g.fillText("Z", sealX, sealY + 2);
+      g.restore();
+    }
+
+    // Architectural drafting corner crosshair
+    var tx = sx + 6;
+    var ty = sy + 12;
+    g.beginPath();
+    g.moveTo(tx - 7, ty);
+    g.lineTo(tx + 7, ty);
+    g.moveTo(tx, ty - 7);
+    g.lineTo(tx, ty + 7);
+    g.strokeStyle = "rgba(21, 32, 28, 0.22)";
+    g.lineWidth = 1.1;
+    g.stroke();
+
+    var blockTop = midY - 82;
+    g.textAlign = "left";
+    g.textBaseline = "alphabetic";
+
+    // Auto-fitted dark chapter chip
+    g.font = "600 11px " + FONT_MONO;
+    var chipW = Math.ceil(g.measureText(meta.eyebrow).width) + 24;
+    drawRoundedRectPath(g, sx, blockTop, chipW, 23, 5);
+    g.fillStyle = "#162621";
+    g.fill();
+    g.fillStyle = "#e8845d";
+    g.fillText(meta.eyebrow, sx + 11, blockTop + 15.5);
+
+    // Chapter serif title
+    g.font = "700 23px " + FONT_SERIF;
+    g.fillStyle = "#15201c";
+    g.fillText(meta.label, sx, blockTop + 60);
+
+    // Accent divider line
+    g.beginPath();
+    g.moveTo(sx, blockTop + 76);
+    g.lineTo(sx + 148, blockTop + 76);
+    g.strokeStyle = meta.accent;
+    g.globalAlpha = 0.75;
+    g.lineWidth = 2;
+    g.stroke();
+    g.globalAlpha = 1;
+
+    // Subtitle
+    g.font = "500 11.8px " + FONT_SANS;
+    g.fillStyle = "#33403b";
+    g.fillText(meta.sub, sx, blockTop + 102);
+
+    // Auto-fitted highlight badge pill
+    g.font = "600 11.5px " + FONT_SANS;
+    var badgeW = Math.ceil(g.measureText(meta.badge).width) + 28;
+    drawRoundedRectPath(g, sx, blockTop + 122, badgeW, 27, 13.5);
+    g.fillStyle = "rgba(255, 255, 255, 0.80)";
+    g.fill();
+    g.strokeStyle = "rgba(21, 32, 28, 0.14)";
+    g.lineWidth = 1;
+    g.stroke();
+    g.fillStyle = "#9f401d";
+    g.fillText(meta.badge, sx + 14, blockTop + 139.5);
+
+    // Inner bright bevel highlight
+    g.strokeStyle = "rgba(255, 255, 255, 0.72)";
+    g.lineWidth = 2.4;
+    g.lineJoin = "round";
+    g.stroke(piece.path2D);
+
+    g.restore();
+
+    // Crisp outer interlocking seam
+    g.strokeStyle = "rgba(21, 32, 28, 0.28)";
+    g.lineWidth = 1.8;
+    g.lineJoin = "round";
+    g.stroke(piece.path2D);
+  }
+
+  function rebuildAllPuzzleSprites() {
+    buildTraySprite();
+    for (var i = 0; i < puzzlePieces.length; i++) {
+      rebuildPieceSprite(puzzlePieces[i]);
+    }
+    puzzleCanvasNeedsRedraw = true;
   }
 
   function hydratePieceImage(piece) {
-    if (!piece || piece._imgLoaded || !piece.imgEl) return;
-    var src = piece.imgEl.getAttribute("data-href");
-    if (src) {
-      piece.imgEl.setAttribute("href", src);
-      piece.imgEl.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", src);
-    }
-    piece._imgLoaded = true;
+    if (!piece || piece.imgReady || piece.imgLoading || !piece.meta.img) return;
+    piece.imgLoading = true;
+    var img = new Image();
+    img.decoding = "async";
+    img.onload = function () {
+      piece.imgObj = img;
+      piece.imgReady = true;
+      piece.imgLoading = false;
+      rebuildPieceSprite(piece);
+      puzzleCanvasNeedsRedraw = true;
+      drawPuzzleCanvas();
+    };
+    img.onerror = function () {
+      piece.imgLoading = false;
+    };
+    img.src = piece.meta.img;
   }
 
   function hydrateAllPuzzleImages() {
-    puzzlePieces.forEach(hydratePieceImage);
+    for (var i = 0; i < puzzlePieces.length; i++) {
+      hydratePieceImage(puzzlePieces[i]);
+    }
   }
 
-  buildJigsawBoard();
+  function drawPuzzleCanvas() {
+    if (!puzzleCtx || !puzzleCanvas) return;
+    if (!puzzleCanvasNeedsRedraw) return;
+    puzzleCanvasNeedsRedraw = false;
 
-  // Quietly preload puzzle plate thumbnails right after Hero paints
-  if (typeof window.requestIdleCallback === "function") {
-    window.requestIdleCallback(hydrateAllPuzzleImages, { timeout: 900 });
-  } else {
-    window.setTimeout(hydrateAllPuzzleImages, 420);
+    var dpr = cachedDpr;
+    puzzleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    puzzleCtx.clearRect(0, 0, cachedVW, cachedVH);
+
+    var boardAlpha = 0.42 + puzzleFocus * 0.58;
+    var focusScale = 0.955 + puzzleFocus * 0.045;
+    var trayS = boardScale * focusScale;
+
+    // 1. Draw recessed board tray + dashed sockets (single fast drawImage!)
+    puzzleCtx.save();
+    puzzleCtx.globalAlpha = boardAlpha;
+    puzzleCtx.translate(boardCx, boardCy);
+    puzzleCtx.scale(trayS, trayS);
+    puzzleCtx.translate(-PZ_BW * 0.5, -PZ_BH * 0.5);
+    puzzleCtx.drawImage(trayCanvas, 0, 0, PZ_BW, PZ_BH);
+
+    // Highlight active drop target socket
+    for (var t = 0; t < puzzlePieces.length; t++) {
+      var tp = puzzlePieces[t];
+      if (tp.isTarget && tp.path2D) {
+        puzzleCtx.save();
+        puzzleCtx.fillStyle = "rgba(200, 90, 50, 0.11)";
+        puzzleCtx.fill(tp.path2D);
+        puzzleCtx.strokeStyle = "rgba(200, 90, 50, 0.80)";
+        puzzleCtx.lineWidth = 2.6;
+        puzzleCtx.setLineDash([9, 5]);
+        puzzleCtx.stroke(tp.path2D);
+        puzzleCtx.restore();
+      }
+    }
+
+    // 2. Draw all locked/background pieces cleanly inside board transform
+    var spriteW = PZ_CW + PZ_PAD * 2;
+    var spriteH = PZ_CH + PZ_PAD * 2;
+    for (var i = 0; i < puzzlePieces.length; i++) {
+      if (i === activeTopPieceIdx) continue;
+      var p = puzzlePieces[i];
+      if (p.opacity <= 0.002) continue;
+      puzzleCtx.save();
+      puzzleCtx.globalAlpha = boardAlpha * p.opacity;
+      puzzleCtx.drawImage(p.spriteCanvas, p.x0 - PZ_PAD, p.y0 - PZ_PAD, spriteW, spriteH);
+      if (p.snapGlow > 0.01 && p.path2D) {
+        puzzleCtx.globalAlpha = boardAlpha * p.snapGlow;
+        puzzleCtx.strokeStyle = "#e8845d";
+        puzzleCtx.lineWidth = 8;
+        puzzleCtx.lineJoin = "round";
+        puzzleCtx.stroke(p.path2D);
+      }
+      if (puzzleFinaleActive && hoveredPieceIdx === i && p.path2D) {
+        puzzleCtx.globalAlpha = 1;
+        puzzleCtx.strokeStyle = "#c85a32";
+        puzzleCtx.lineWidth = 3.6;
+        puzzleCtx.lineJoin = "round";
+        puzzleCtx.stroke(p.path2D);
+      }
+      puzzleCtx.restore();
+    }
+    puzzleCtx.restore();
+
+    // 3. Draw active transitioning/flying piece on top (0.00px aligned with carveCanvas at boardScale!)
+    if (activeTopPieceIdx >= 0) {
+      var ap = puzzlePieces[activeTopPieceIdx];
+      if (ap && ap.opacity > 0.002) {
+        // Blend cleanly from exact carve boardScale into board tray focusScale as it snaps home
+        var activeS = (ap.scale > 1.005 || Math.abs(ap.dx) > 1 || Math.abs(ap.dy) > 1) ? boardScale : trayS;
+        puzzleCtx.save();
+        puzzleCtx.translate(boardCx, boardCy);
+        puzzleCtx.scale(activeS, activeS);
+        puzzleCtx.translate(-PZ_BW * 0.5 + ap.cx + ap.dx, -PZ_BH * 0.5 + ap.cy + ap.dy);
+        if (Math.abs(ap.rot) > 0.02) {
+          puzzleCtx.rotate(ap.rot * Math.PI / 180);
+        }
+        if (Math.abs(ap.scale - 1) > 0.0005) {
+          puzzleCtx.scale(ap.scale, ap.scale);
+        }
+        puzzleCtx.translate(-ap.cx, -ap.cy);
+
+        // Lightweight dual vector drop shadow while airborne (0ms CPU blur!)
+        if (ap.lift > 0.01 && ap.path2D) {
+          puzzleCtx.fillStyle = "#15201c";
+          puzzleCtx.save();
+          puzzleCtx.globalAlpha = ap.opacity * ap.lift * 0.075;
+          puzzleCtx.translate(0, 18);
+          puzzleCtx.fill(ap.path2D);
+          puzzleCtx.restore();
+          puzzleCtx.save();
+          puzzleCtx.globalAlpha = ap.opacity * ap.lift * 0.14;
+          puzzleCtx.translate(0, 9);
+          puzzleCtx.fill(ap.path2D);
+          puzzleCtx.restore();
+        }
+
+        puzzleCtx.globalAlpha = boardAlpha * ap.opacity;
+        puzzleCtx.drawImage(ap.spriteCanvas, ap.x0 - PZ_PAD, ap.y0 - PZ_PAD, spriteW, spriteH);
+
+        if (ap.snapGlow > 0.01 && ap.path2D) {
+          puzzleCtx.globalAlpha = ap.snapGlow;
+          puzzleCtx.strokeStyle = "#e8845d";
+          puzzleCtx.lineWidth = 8;
+          puzzleCtx.lineJoin = "round";
+          puzzleCtx.stroke(ap.path2D);
+        }
+        if (puzzleFinaleActive && hoveredPieceIdx === activeTopPieceIdx && ap.path2D) {
+          puzzleCtx.globalAlpha = 1;
+          puzzleCtx.strokeStyle = "#c85a32";
+          puzzleCtx.lineWidth = 3.6;
+          puzzleCtx.lineJoin = "round";
+          puzzleCtx.stroke(ap.path2D);
+        }
+        puzzleCtx.restore();
+      }
+    }
   }
 
-  sections.forEach(function (sec) {
-    sec.style.setProperty("--sec-bg", sec.getAttribute("data-bg") || "248,236,220");
-  });
+  // Finale hover & click-to-jump hit testing directly against exact Path2D silhouettes
+  function hitTestPuzzlePiece(clientX, clientY) {
+    if (!puzzleFinaleActive || !puzzleCtx) return -1;
+    var focusScale = 0.955 + puzzleFocus * 0.045;
+    var s = boardScale * focusScale;
+    if (s <= 0) return -1;
+    var bx = PZ_BW * 0.5 + (clientX - boardCx) / s;
+    var by = PZ_BH * 0.5 + (clientY - boardCy) / s;
+    if (bx < -80 || bx > PZ_BW + 80 || by < -80 || by > PZ_BH + 80) return -1;
+    puzzleCtx.save();
+    puzzleCtx.setTransform(1, 0, 0, 1, 0, 0);
+    var hitIdx = -1;
+    for (var i = puzzlePieces.length - 1; i >= 0; i--) {
+      if (puzzlePieces[i].path2D && puzzleCtx.isPointInPath(puzzlePieces[i].path2D, bx, by)) {
+        hitIdx = i;
+        break;
+      }
+    }
+    puzzleCtx.restore();
+    return hitIdx;
+  }
 
+  if (puzzleCanvas) {
+    puzzleCanvas.addEventListener("mousemove", function (e) {
+      if (!puzzleFinaleActive) return;
+      var hit = hitTestPuzzlePiece(e.clientX, e.clientY);
+      if (hit !== hoveredPieceIdx) {
+        hoveredPieceIdx = hit;
+        puzzleCanvas.style.cursor = hit >= 0 ? "pointer" : "";
+        puzzleCanvasNeedsRedraw = true;
+        drawPuzzleCanvas();
+      }
+    });
+    puzzleCanvas.addEventListener("mouseleave", function () {
+      if (hoveredPieceIdx >= 0) {
+        hoveredPieceIdx = -1;
+        puzzleCanvas.style.cursor = "";
+        puzzleCanvasNeedsRedraw = true;
+        drawPuzzleCanvas();
+      }
+    });
+    puzzleCanvas.addEventListener("click", function (e) {
+      if (!puzzleFinaleActive) return;
+      var hit = hitTestPuzzlePiece(e.clientX, e.clientY);
+      if (hit >= 0) {
+        scrollToSectionId(PUZZLE_META[hit].sectionId);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     0b. Fullscreen GPU Path2D Carve Canvas (Replaces Heavy SVG Curtain!)
+     ------------------------------------------------------------------------ */
+  var carveVisible = false;
+  var lastCarveKey = "";
+
+  function drawCarveCanvas(pieceIdx, scale, curtainOp, outlineOp, midRgbStr) {
+    if (!carveCanvas || !carveCtx) return;
+    var layerOp = Math.max(curtainOp, outlineOp);
+    if (pieceIdx < 0 || layerOp <= 0.002) {
+      if (carveVisible) {
+        carveCanvas.style.display = "none";
+        carveVisible = false;
+        lastCarveKey = "";
+      }
+      return;
+    }
+
+    var piece = puzzlePieces[pieceIdx];
+    if (!piece || !piece.path2D || !piece.evenOddPath2D) return;
+
+    var key = pieceIdx + "|" + scale.toFixed(4) + "|" + curtainOp.toFixed(3) + "|" + outlineOp.toFixed(3) + "|" + midRgbStr;
+    if (carveVisible && lastCarveKey === key) return;
+    lastCarveKey = key;
+
+    if (!carveVisible) {
+      carveCanvas.style.display = "block";
+      carveVisible = true;
+    }
+
+    var dpr = cachedDpr;
+    carveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    carveCtx.clearRect(0, 0, cachedVW, cachedVH);
+
+    var s = scale * boardScale;
+    if (s <= 0.001) return;
+
+    // 1. 100%-opaque mineral paper curtain outside the contracting jigsaw silhouette
+    if (curtainOp > 0.002) {
+      carveCtx.save();
+      carveCtx.globalAlpha = curtainOp;
+      carveCtx.translate(boardCx, boardCy);
+      carveCtx.scale(s, s);
+      carveCtx.translate(-piece.cx, -piece.cy);
+
+      carveCtx.fillStyle = "rgb(" + (midRgbStr || "248, 236, 220") + ")";
+      carveCtx.fill(piece.evenOddPath2D, "evenodd");
+      carveCtx.fillStyle = "rgba(21, 32, 28, 0.085)";
+      carveCtx.fill(piece.evenOddPath2D, "evenodd");
+
+      if (carveGridPattern) {
+        carveCtx.clip(piece.evenOddPath2D, "evenodd");
+        carveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        carveCtx.fillStyle = carveGridPattern;
+        carveCtx.fillRect(0, 0, cachedVW, cachedVH);
+      }
+      carveCtx.restore();
+    }
+
+    // 2. Crisp constant-pixel-width terracotta jigsaw contour glow & hairline
+    if (outlineOp > 0.002) {
+      carveCtx.save();
+      carveCtx.translate(boardCx, boardCy);
+      carveCtx.scale(s, s);
+      carveCtx.translate(-piece.cx, -piece.cy);
+      carveCtx.lineJoin = "round";
+
+      carveCtx.globalAlpha = outlineOp * 0.92;
+      carveCtx.strokeStyle = "rgba(200, 90, 50, 0.36)";
+      carveCtx.lineWidth = 14 / s;
+      carveCtx.stroke(piece.path2D);
+
+      carveCtx.globalAlpha = outlineOp;
+      carveCtx.strokeStyle = "#c85a32";
+      carveCtx.lineWidth = 3 / s;
+      carveCtx.stroke(piece.path2D);
+
+      carveCtx.globalAlpha = outlineOp * 0.72;
+      carveCtx.strokeStyle = "rgba(21, 32, 28, 0.62)";
+      carveCtx.lineWidth = 1.25 / s;
+      carveCtx.stroke(piece.path2D);
+
+      carveCtx.restore();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     0c. Bridge Items & Section Transition Choreography (1:1 Direct Scroll)
+     ------------------------------------------------------------------------ */
   var bridgeItems = stageWrapEls.map(function (wrap, idx) {
     var secEl = sections[idx] || wrap.querySelector("[data-section]");
+    var bgRgb = secEl ? (secEl.getAttribute("data-bg") || "248,236,220") : "248,236,220";
     return {
       idx: idx,
       wrap: wrap,
       sec: secEl,
       inner: secEl ? secEl.querySelector(".container") : null,
+      bgRgb: bgRgb,
       isFinale: idx === stageWrapEls.length - 1,
       wrapTop: 0,
-      originY: 0,
       innerOriginY: 0,
       startY: 0,
       endY: 1,
       curP: reducedMotion ? 1 : 0,
-      tgtP: reducedMotion ? 1 : 0,
-      initialized: false,
       _lastVis: "",
-      _lastMatte: "",
+      _lastBg: "",
       _lastHidden: false,
+      _lastInvisible: false,
       _lastAnimating: false,
       _lastScale: "",
       _lastOriginY: ""
     };
   });
 
-  var carveFrameScale = 2.18;
-  var carveMidScale = 1.42;
+  var lastHudOpStr = "";
+  var lastHudVisible = false;
+  var lastHudFinale = false;
+  var lastHudCount = "";
+  var lastHudText = "";
 
-  function rebuildPuzzleMetrics() {
-    var vw = window.innerWidth || 1280;
-    var vh = window.innerHeight || 800;
-    var isMobile = vw <= 680;
-    var padTop = isMobile ? 64 : 72;
-    var padBot = isMobile ? 58 : 64;
-    var puzzleCenterY = padTop + (vh - padTop - padBot) * 0.5;
+  var lastSpriteBuildKey = "";
 
-    // Measure untransformed board wrap size for exact screen-to-SVG mapping
-    var bw = Math.min(vw * (isMobile ? 0.94 : 0.86), 1020);
-    var bh = bw * (PZ_BH / PZ_BW);
-    if (puzzleBoardWrap && puzzleBoardWrap.offsetWidth > 40 && puzzleBoardWrap.offsetHeight > 40) {
-      bw = puzzleBoardWrap.offsetWidth;
-      bh = puzzleBoardWrap.offsetHeight;
+  function resizeCanvasesAndMetrics(forceSprites) {
+    cachedVW = window.innerWidth || 1280;
+    cachedVH = window.innerHeight || 800;
+    cachedDpr = Math.min(window.devicePixelRatio || 1, 2);
+    var isMobile = cachedVW <= 680;
+
+    // Resize fullscreen puzzleCanvas & carveCanvas only when viewport changes
+    var cw = Math.max(1, Math.round(cachedVW * cachedDpr));
+    var ch = Math.max(1, Math.round(cachedVH * cachedDpr));
+    if (puzzleCanvas && (puzzleCanvas.width !== cw || puzzleCanvas.height !== ch)) {
+      puzzleCanvas.width = cw;
+      puzzleCanvas.height = ch;
+    }
+    if (carveCanvas && (carveCanvas.width !== cw || carveCanvas.height !== ch)) {
+      carveCanvas.width = cw;
+      carveCanvas.height = ch;
     }
 
-    // 1. Start scale: innermost safe rect sits right outside all 4 viewport edges so contour appears immediately
-    var safeHalfPxW = Math.max(20, (132 / PZ_BW) * bw);
-    var safeHalfPxH = Math.max(20, (112 / PZ_BH) * bh);
-    carveStartScale = Math.max(4.4, Math.min(11.0, Math.max((vw * 0.515) / safeHalfPxW, (vh * 0.515) / safeHalfPxH)));
+    // Measure exact responsive CSS board layout probe
+    if (puzzleBoardWrap) {
+      var rect = puzzleBoardWrap.getBoundingClientRect();
+      if (rect.width > 40 && rect.height > 40) {
+        boardLeft = rect.left;
+        boardTop = rect.top;
+        boardW = rect.width;
+        boardH = rect.height;
+        boardCx = rect.left + rect.width * 0.5;
+        boardCy = rect.top + rect.height * 0.5;
+      } else {
+        boardW = Math.min(cachedVW * (isMobile ? 0.94 : 0.86), 1020);
+        boardH = boardW * (PZ_BH / PZ_BW);
+        boardCx = cachedVW * 0.5;
+        boardCy = (isMobile ? 64 : 72) + (cachedVH - (isMobile ? 122 : 136)) * 0.5;
+        boardLeft = boardCx - boardW * 0.5;
+        boardTop = boardCy - boardH * 0.5;
+      }
+    }
+    boardScale = boardW / PZ_BW;
+    spriteScale = Math.min(2.35, Math.max(0.95, boardScale * cachedDpr * 1.45));
 
-    // 2. Frame scale: outer jigsaw silhouette (with ears) sits cleanly inside viewport around frozen content
-    var outerHalfPxW = Math.max(30, (256 / PZ_BW) * bw);
-    var outerHalfPxH = Math.max(30, (236 / PZ_BH) * bh);
-    carveFrameScale = Math.max(1.78, Math.min(2.55, Math.min((vw * 0.46) / outerHalfPxW, (vh * 0.47) / outerHalfPxH)));
+    // Re-render HiDPI tray & 6 piece sprites only when viewport/DPR or fonts change
+    var spriteKey = Math.round(boardW) + "x" + Math.round(boardH) + "@" + cachedDpr;
+    if (forceSprites || lastSpriteBuildKey !== spriteKey) {
+      lastSpriteBuildKey = spriteKey;
+      rebuildAllPuzzleSprites();
+    }
 
-    // 3. Mid scale: target shrunk scale after content & contour shrink together (~0.62x) before flying to slot
+    // Compute exact edge-inward carve scale thresholds
+    var safeHalfPxW = Math.max(20, (132 / PZ_BW) * boardW);
+    var safeHalfPxH = Math.max(20, (112 / PZ_BH) * boardH);
+    carveStartScale = Math.max(4.4, Math.min(11.0, Math.max((cachedVW * 0.515) / safeHalfPxW, (cachedVH * 0.515) / safeHalfPxH)));
+
+    var outerHalfPxW = Math.max(30, (256 / PZ_BW) * boardW);
+    var outerHalfPxH = Math.max(30, (236 / PZ_BH) * boardH);
+    carveFrameScale = Math.max(1.78, Math.min(2.55, Math.min((cachedVW * 0.46) / outerHalfPxW, (cachedVH * 0.47) / outerHalfPxH)));
     carveMidScale = Math.max(1.24, Math.min(1.68, carveFrameScale * 0.62));
 
-    bridgeItems.forEach(function (b) {
-      if (!b.wrap || !b.sec) return;
+    var puzzleCenterY = boardCy;
+    for (var i = 0; i < bridgeItems.length; i++) {
+      var b = bridgeItems[i];
+      if (!b.wrap || !b.sec) continue;
       var wrapTop = b.wrap.offsetTop;
       var wrapH = b.wrap.offsetHeight;
       var secH = b.sec.offsetHeight;
 
-      // Native GPU compositor sticky offset: scroll normally until bottom hits viewport bottom, then freeze!
-      var stickyTop = Math.min(0, vh - secH);
+      var stickyTop = Math.min(0, cachedVH - secH);
       b.sec.style.setProperty("--sec-sticky-top", stickyTop.toFixed(1) + "px");
 
       b.wrapTop = wrapTop;
-      b.startY = wrapTop + Math.max(0, secH - vh);
-      b.originY = Math.max(0, Math.max(0, secH - vh) + puzzleCenterY);
-      b.innerOriginY = b.inner ? Math.max(0, b.originY - b.inner.offsetTop) : b.originY;
+      b.startY = wrapTop + Math.max(0, secH - cachedVH);
+      var originY = Math.max(0, Math.max(0, secH - cachedVH) + puzzleCenterY);
+      b.innerOriginY = b.inner ? Math.max(0, originY - b.inner.offsetTop) : originY;
 
       if (b.isFinale) {
-        b.endY = Math.max(b.startY + vh * 0.90, wrapTop + wrapH - vh * 1.02);
+        b.endY = Math.max(b.startY + cachedVH * 0.80, wrapTop + wrapH - cachedVH * 1.02);
       } else {
-        b.endY = Math.max(b.startY + vh * 1.10, wrapTop + wrapH);
+        b.endY = Math.max(b.startY + cachedVH * 0.85, wrapTop + wrapH);
       }
-
-      var raw = reducedMotion
-        ? 1
-        : clamp01((window.scrollY - b.startY) / Math.max(1, b.endY - b.startY));
-      b.tgtP = raw;
-      if (!b.initialized || reducedMotion) {
-        b.curP = raw;
-        b.initialized = true;
-      }
-    });
-  }
-
-  function setPieceTransform(piece, dx, dy, scale, rotDeg) {
-    var t = "";
-    if (!(Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05 && Math.abs(scale - 1) < 0.0005 && Math.abs(rotDeg) < 0.02)) {
-      t = "translate(" + (piece.cx + dx).toFixed(2) + " " + (piece.cy + dy).toFixed(2) + ") "
-        + "rotate(" + rotDeg.toFixed(2) + ") "
-        + "scale(" + scale.toFixed(4) + ") "
-        + "translate(" + (-piece.cx).toFixed(2) + " " + (-piece.cy).toFixed(2) + ")";
-    }
-    if (piece._xform === t) return;
-    piece._xform = t;
-    if (t) {
-      piece.group.setAttribute("transform", t);
-    } else {
-      piece.group.removeAttribute("transform");
     }
   }
 
-  function setPieceLiftShadow(piece, strength) {
-    var key = strength > 0.01 ? strength.toFixed(2) : "0";
-    if (piece._shadowOp === key) return;
-    piece._shadowOp = key;
-    if (piece.shadow1) piece.shadow1.style.opacity = key === "0" ? "0" : (strength * 0.14).toFixed(3);
-    if (piece.shadow2) piece.shadow2.style.opacity = key === "0" ? "0" : (strength * 0.075).toFixed(3);
-  }
-
-  var lastCarveVisible = false;
-  var lastCarveXform = "";
-  var lastCarveCurtain = "";
-  var lastCarveOutline = "";
-  var lastCarveFill = "";
-
-  function updateCarveOverlay(pieceIdx, scale, curtainOp, outlineOp) {
-    if (!puzzleCarveLayer || !carveGroupEl) return;
-    var layerOp = Math.max(curtainOp, outlineOp);
-    if (pieceIdx < 0 || layerOp <= 0.002) {
-      if (lastCarveVisible) {
-        puzzleCarveLayer.style.opacity = "0";
-        lastCarveVisible = false;
-      }
-      return;
-    }
-    var piece = puzzlePieces[pieceIdx];
-    if (!piece) {
-      if (lastCarveVisible) {
-        puzzleCarveLayer.style.opacity = "0";
-        lastCarveVisible = false;
-      }
-      return;
-    }
-    if (activeCarveIdx !== pieceIdx) {
-      var evenOddD = CARVE_OUTER_RECT + piece.pathD;
-      carveCurtainEl.setAttribute("d", evenOddD);
-      carveCurtainTintEl.setAttribute("d", evenOddD);
-      carveCurtainGridEl.setAttribute("d", evenOddD);
-      carveGlowEl.setAttribute("d", piece.pathD);
-      carveOutlineEl.setAttribute("d", piece.pathD);
-      carveInnerEl.setAttribute("d", piece.pathD);
-      activeCarveIdx = pieceIdx;
-    }
-
-    if (lastBgMidStr && lastCarveFill !== lastBgMidStr) {
-      carveCurtainEl.style.fill = "rgb(" + lastBgMidStr + ")";
-      lastCarveFill = lastBgMidStr;
-    }
-
-    // Center piece's jigsaw contour at board center (600, 360) with exact contracting scale
-    var t = "translate(" + (PZ_BW * 0.5).toFixed(2) + " " + (PZ_BH * 0.5).toFixed(2) + ") "
-      + "scale(" + scale.toFixed(4) + ") "
-      + "translate(" + (-piece.cx).toFixed(2) + " " + (-piece.cy).toFixed(2) + ")";
-    if (lastCarveXform !== t) {
-      carveGroupEl.setAttribute("transform", t);
-      lastCarveXform = t;
-    }
-
-    if (!lastCarveVisible) {
-      puzzleCarveLayer.style.opacity = "1";
-      lastCarveVisible = true;
-    }
-    var cOpStr = curtainOp.toFixed(3);
-    if (lastCarveCurtain !== cOpStr) {
-      carveCurtainEl.style.opacity = cOpStr;
-      carveCurtainTintEl.style.opacity = cOpStr;
-      carveCurtainGridEl.style.opacity = cOpStr;
-      lastCarveCurtain = cOpStr;
-    }
-    var oOpStr = outlineOp.toFixed(3);
-    if (lastCarveOutline !== oOpStr) {
-      carveGlowEl.style.opacity = (outlineOp * 0.92).toFixed(3);
-      carveOutlineEl.style.opacity = oOpStr;
-      carveInnerEl.style.opacity = (outlineOp * 0.72).toFixed(3);
-      lastCarveOutline = oOpStr;
-    }
-  }
-
-  var lastTopPieceIdx = -1;
-  var lastPuzzleFocusStr = "";
-  var lastPuzzleFinale = false;
-  var lastPuzzleHudOpStr = "";
-  var lastPuzzleHudCount = "";
-  var lastPuzzleHudText = "";
-
-  function applySectionScale(idx, scale, active) {
-    var b = bridgeItems[idx];
+  function applySectionTransform(b, scale, active) {
     if (!b || !b.inner) return;
-    // Scale ONLY the inner .container while keeping <section> full 100vw x >=100svh so sides NEVER expose background!
     if (!active || Math.abs(scale - 1) < 0.0005) {
       if (b._lastScale) {
         b.inner.style.transform = "";
@@ -1157,7 +1231,7 @@
       return;
     }
     var originStr = "50% " + b.innerOriginY.toFixed(1) + "px";
-    var scaleStr = "scale(" + scale.toFixed(4) + ")";
+    var scaleStr = "translate3d(0,0,0) scale(" + scale.toFixed(4) + ")";
     if (b._lastOriginY !== originStr) {
       b.inner.style.transformOrigin = originStr;
       b._lastOriginY = originStr;
@@ -1168,34 +1242,38 @@
     }
   }
 
-  function renderPuzzleFrame() {
+  function renderPuzzleState(forceRedraw) {
     if (!puzzleLayer || !puzzlePieces.length) return;
 
     if (reducedMotion) {
       hydrateAllPuzzleImages();
-      puzzleLayer.style.setProperty("--puzzle-focus", "0");
+      puzzleFocus = 0;
+      puzzleFinaleActive = false;
+      activeTopPieceIdx = -1;
       puzzleLayer.classList.remove("is-finale");
-      if (puzzleHud) {
-        puzzleHud.style.setProperty("--puzzle-hud-op", "0");
-        puzzleHud.classList.remove("is-finale");
+      drawCarveCanvas(-1, 1, 0, 0, lastBgMidStr);
+      for (var r = 0; r < puzzlePieces.length; r++) {
+        var rp = puzzlePieces[r];
+        rp.opacity = 1;
+        rp.dx = 0;
+        rp.dy = 0;
+        rp.scale = 1;
+        rp.rot = 0;
+        rp.lift = 0;
+        rp.snapGlow = 0;
+        rp.isTarget = false;
       }
-      updateCarveOverlay(-1, 1, 0, 0);
-      puzzlePieces.forEach(function (piece) {
-        piece.group.style.opacity = "1";
-        piece.group.classList.remove("is-flying");
-        setPieceLiftShadow(piece, 0);
-        piece.slotPath.classList.remove("is-target");
-        piece.tracePath.style.opacity = "0";
-        piece.snapRim.style.opacity = "0";
-        setPieceTransform(piece, 0, 0, 1, 0);
-        piece._state = "locked";
-      });
-      sections.forEach(function (sec, idx) {
-        sec.style.setProperty("--sec-vis", "1");
-        sec.style.setProperty("--sec-matte", "0");
-        sec.classList.remove("is-puzzle-hidden", "is-puzzle-animating");
-        applySectionScale(idx, 1, false);
-      });
+      for (var rs = 0; rs < bridgeItems.length; rs++) {
+        var rb = bridgeItems[rs];
+        if (!rb.sec) continue;
+        rb.sec.style.opacity = "1";
+        rb.sec.style.visibility = "visible";
+        rb.sec.style.backgroundColor = "transparent";
+        rb.sec.classList.remove("is-puzzle-hidden", "is-puzzle-animating");
+        applySectionTransform(rb, 1, false);
+      }
+      puzzleCanvasNeedsRedraw = true;
+      drawPuzzleCanvas();
       return;
     }
 
@@ -1203,7 +1281,8 @@
     var hudOp = 0;
     var isFinaleActive = false;
     var activeBridge = null;
-    var snappedCount = 0;
+    var newTopIdx = -1;
+
     var secVis = [1, 1, 1, 1, 1, 1];
     var secMatte = [0, 0, 0, 0, 0, 0];
     var secScale = [1, 1, 1, 1, 1, 1];
@@ -1215,49 +1294,29 @@
     var carveCurtainOp = 0;
     var carveOutlineOp = 0;
 
+    var piecesChanged = !!forceRedraw;
+
     for (var i = 0; i < bridgeItems.length; i++) {
       var b = bridgeItems[i];
       var p = b.curP;
       var piece = puzzlePieces[i];
       if (!piece) continue;
 
+      var nextOp = 0, nextDx = 0, nextDy = 0, nextSc = 1, nextRot = 0, nextLift = 0, nextGlow = 0, nextTarget = false;
+
       if (p <= 0.002) {
-        // Waiting in background as empty dashed socket (skip all DOM writes if already idle!)
-        if (piece._state !== "idle") {
-          piece._state = "idle";
-          piece.group.style.opacity = "0";
-          piece._op = "0";
-          if (piece._flying) { piece.group.classList.remove("is-flying"); piece._flying = false; }
-          setPieceLiftShadow(piece, 0);
-          if (piece._target) { piece.slotPath.classList.remove("is-target"); piece._target = false; }
-          if (piece._rimOp !== "0") { piece.snapRim.style.opacity = "0"; piece._rimOp = "0"; }
-          setPieceTransform(piece, 0, 0, 1, 0);
-        }
+        nextOp = 0;
       } else if (!b.isFinale && p >= 0.998) {
-        // Permanently locked into the background puzzle board (skip all DOM writes if already locked!)
-        snappedCount++;
-        if (piece._state !== "locked") {
-          hydratePieceImage(piece);
-          piece._state = "locked";
-          piece.group.style.opacity = "1";
-          piece._op = "1";
-          if (piece._flying) { piece.group.classList.remove("is-flying"); piece._flying = false; }
-          setPieceLiftShadow(piece, 0);
-          if (piece._target) { piece.slotPath.classList.remove("is-target"); piece._target = false; }
-          if (piece._rimOp !== "0") { piece.snapRim.style.opacity = "0"; piece._rimOp = "0"; }
-          setPieceTransform(piece, 0, 0, 1, 0);
-        }
+        hydratePieceImage(piece);
+        nextOp = 1;
+        // Completely completed earlier section: hide cleanly so browser frees compositor tiles!
+        secVis[i] = 0;
       } else {
         hydratePieceImage(piece);
-        piece._state = "active";
         activeBridge = b;
+        newTopIdx = i;
         secAnimating[i] = true;
-        if (puzzlePiecesLayer && lastTopPieceIdx !== i) {
-          puzzlePiecesLayer.appendChild(piece.group);
-          lastTopPieceIdx = i;
-        }
 
-        // Unified Simultaneous Contraction -> Cover-Reveal -> Curtain-Lift -> Snap -> Recede:
         var shrinkEnd = 0.46;
         var coverStart = 0.26;
         var coverEnd = 0.38;
@@ -1271,9 +1330,8 @@
         var contentScale = Math.pow(0.56, shrinkE);
 
         var coverT = smootherstep((p - coverStart) / (coverEnd - coverStart));
-        var secFadeOut = coverT;
         var curtainFadeOut = smootherstep((p - curtainFadeStart) / (curtainFadeEnd - curtainFadeStart));
-        var visNow = 1 - secFadeOut;
+        var visNow = 1 - coverT;
 
         secVis[i] = Math.min(secVis[i], visNow);
         if (visNow > 0.005) {
@@ -1321,117 +1379,141 @@
           : 0;
         sc += snapPulse * 0.028;
 
-        var dx = (1 - flyT) * (PZ_BW * 0.5 - piece.cx);
-        var dy = (1 - flyT) * (PZ_BH * 0.5 - piece.cy) - Math.sin(flyT * Math.PI) * 28;
-        var tiltSign = (i % 2 === 0 ? -2.6 : 2.6);
-        var rot = Math.sin(flyT * Math.PI) * tiltSign;
-
-        var opStr = coverT.toFixed(3);
-        if (piece._op !== opStr) {
-          piece.group.style.opacity = opStr;
-          piece._op = opStr;
-        }
-        var isFlying = coverT > 0.02 && flyT < 0.98;
-        if (piece._flying !== isFlying) {
-          piece.group.classList.toggle("is-flying", isFlying);
-          piece._flying = isFlying;
-        }
-        var liftStrength = (flyT > 0.02 && flyT < 0.96) ? Math.sin(flyT * Math.PI) : 0;
-        setPieceLiftShadow(piece, liftStrength);
-        setPieceTransform(piece, dx, dy, sc, rot);
-
-        var isTarget = p > coverStart && p < flyEnd + 0.01;
-        if (piece._target !== isTarget) {
-          piece.slotPath.classList.toggle("is-target", isTarget);
-          piece._target = isTarget;
-        }
-        var rimStr = (snapPulse * 0.95).toFixed(3);
-        if (piece._rimOp !== rimStr) {
-          piece.snapRim.style.opacity = rimStr;
-          piece._rimOp = rimStr;
-        }
-
-        if (p >= flyEnd - 0.02) {
-          snappedCount++;
-        }
+        nextOp = coverT;
+        nextDx = (1 - flyT) * (PZ_BW * 0.5 - piece.cx);
+        nextDy = (1 - flyT) * (PZ_BH * 0.5 - piece.cy) - Math.sin(flyT * Math.PI) * 28;
+        nextSc = sc;
+        nextRot = Math.sin(flyT * Math.PI) * (i % 2 === 0 ? -2.6 : 2.6);
+        nextLift = (flyT > 0.02 && flyT < 0.96) ? Math.sin(flyT * Math.PI) : 0;
+        nextGlow = snapPulse * 0.95;
+        nextTarget = p > coverStart && p < flyEnd + 0.01;
 
         if (b.isFinale && p >= 0.80) {
           isFinaleActive = true;
-          var celeStr = (Math.sin(clamp01((p - 0.80) / 0.18) * Math.PI) * 0.45).toFixed(3);
+          var celeGlow = Math.sin(clamp01((p - 0.80) / 0.18) * Math.PI) * 0.45;
           for (var c = 0; c < puzzlePieces.length - 1; c++) {
-            if (puzzlePieces[c]._rimOp !== celeStr) {
-              puzzlePieces[c].snapRim.style.opacity = celeStr;
-              puzzlePieces[c]._rimOp = celeStr;
+            if (Math.abs(puzzlePieces[c].snapGlow - celeGlow) > 0.002) {
+              puzzlePieces[c].snapGlow = celeGlow;
+              piecesChanged = true;
             }
           }
         }
       }
-    }
 
-    updateCarveOverlay(carveIdx, carveSc, carveCurtainOp, carveOutlineOp);
-
-    var focusStr = focus.toFixed(3);
-    if (lastPuzzleFocusStr !== focusStr) {
-      puzzleLayer.style.setProperty("--puzzle-focus", focusStr);
-      lastPuzzleFocusStr = focusStr;
-    }
-    if (lastPuzzleFinale !== isFinaleActive) {
-      puzzleLayer.classList.toggle("is-finale", isFinaleActive);
-      if (puzzleHud) puzzleHud.classList.toggle("is-finale", isFinaleActive);
-      lastPuzzleFinale = isFinaleActive;
-    }
-    if (puzzleHud) {
-      var hudStr = hudOp.toFixed(3);
-      if (lastPuzzleHudOpStr !== hudStr) {
-        puzzleHud.style.setProperty("--puzzle-hud-op", hudStr);
-        lastPuzzleHudOpStr = hudStr;
+      if (
+        Math.abs(piece.opacity - nextOp) > 0.001 ||
+        Math.abs(piece.dx - nextDx) > 0.05 ||
+        Math.abs(piece.dy - nextDy) > 0.05 ||
+        Math.abs(piece.scale - nextSc) > 0.0004 ||
+        Math.abs(piece.rot - nextRot) > 0.02 ||
+        Math.abs(piece.lift - nextLift) > 0.005 ||
+        Math.abs(piece.snapGlow - nextGlow) > 0.005 ||
+        piece.isTarget !== nextTarget
+      ) {
+        piece.opacity = nextOp;
+        piece.dx = nextDx;
+        piece.dy = nextDy;
+        piece.scale = nextSc;
+        piece.rot = nextRot;
+        piece.lift = nextLift;
+        piece.snapGlow = nextGlow;
+        piece.isTarget = nextTarget;
+        piecesChanged = true;
       }
     }
 
-    for (var s = 0; s < sections.length; s++) {
-      var sec = sections[s];
+    if (Math.abs(puzzleFocus - focus) > 0.001 || puzzleFinaleActive !== isFinaleActive || activeTopPieceIdx !== newTopIdx) {
+      puzzleFocus = focus;
+      activeTopPieceIdx = newTopIdx;
+      if (puzzleFinaleActive !== isFinaleActive) {
+        puzzleFinaleActive = isFinaleActive;
+        puzzleLayer.classList.toggle("is-finale", isFinaleActive);
+        if (!isFinaleActive && hoveredPieceIdx >= 0) {
+          hoveredPieceIdx = -1;
+          if (puzzleCanvas) puzzleCanvas.style.cursor = "";
+        }
+      }
+      piecesChanged = true;
+    }
+
+    if (piecesChanged) {
+      puzzleCanvasNeedsRedraw = true;
+      drawPuzzleCanvas();
+    }
+
+    drawCarveCanvas(carveIdx, carveSc, carveCurtainOp, carveOutlineOp, lastBgMidStr);
+
+    // Update floating bottom HUD directly on compositor (zero CSS var updates!)
+    if (puzzleHud) {
+      var hudVis = hudOp > 0.002;
+      if (lastHudVisible !== hudVis) {
+        puzzleHud.classList.toggle("is-visible", hudVis);
+        lastHudVisible = hudVis;
+      }
+      var hudStr = hudOp.toFixed(3);
+      if (lastHudOpStr !== hudStr) {
+        puzzleHud.style.opacity = hudStr;
+        var ty = (1 - hudOp) * 18;
+        puzzleHud.style.transform = "translate3d(-50%, " + ty.toFixed(1) + "px, 0)";
+        lastHudOpStr = hudStr;
+      }
+      if (lastHudFinale !== isFinaleActive) {
+        puzzleHud.classList.toggle("is-finale", isFinaleActive);
+        lastHudFinale = isFinaleActive;
+      }
+      if (puzzleHudCount && puzzleHudText && activeBridge) {
+        var meta = PUZZLE_META[activeBridge.idx];
+        var nextCount = isFinaleActive ? "6 / 6" : ((activeBridge.idx + 1) + " / 6");
+        var nextText = isFinaleActive ? "周健豪 · 个人简历总览" : meta.label;
+        if (lastHudCount !== nextCount) {
+          puzzleHudCount.textContent = nextCount;
+          lastHudCount = nextCount;
+        }
+        if (lastHudText !== nextText) {
+          puzzleHudText.textContent = nextText;
+          lastHudText = nextText;
+        }
+      }
+    }
+
+    // Direct property updates on sections (zero CSS variable cascade across child cards!)
+    for (var s = 0; s < bridgeItems.length; s++) {
       var bi = bridgeItems[s];
+      if (!bi.sec) continue;
       var v = secVis[s];
       var vStr = v.toFixed(3);
-      var mStr = secMatte[s].toFixed(3);
+      var m = secMatte[s];
+      var bgStr = m > 0.002 ? ("rgba(" + bi.bgRgb + ", " + m.toFixed(3) + ")") : "transparent";
       var isHidden = v < 0.14;
+      var isInvisible = v <= 0.002;
       var isAnim = secAnimating[s];
+
       if (bi._lastVis !== vStr) {
-        sec.style.setProperty("--sec-vis", vStr);
+        bi.sec.style.opacity = vStr;
         bi._lastVis = vStr;
       }
-      if (bi._lastMatte !== mStr) {
-        sec.style.setProperty("--sec-matte", mStr);
-        bi._lastMatte = mStr;
+      if (bi._lastInvisible !== isInvisible) {
+        bi.sec.style.visibility = isInvisible ? "hidden" : "visible";
+        bi._lastInvisible = isInvisible;
+      }
+      if (bi._lastBg !== bgStr) {
+        bi.sec.style.backgroundColor = bgStr;
+        bi._lastBg = bgStr;
       }
       if (bi._lastHidden !== isHidden) {
-        sec.classList.toggle("is-puzzle-hidden", isHidden);
+        bi.sec.classList.toggle("is-puzzle-hidden", isHidden);
         bi._lastHidden = isHidden;
       }
       if (bi._lastAnimating !== isAnim) {
-        sec.classList.toggle("is-puzzle-animating", isAnim);
+        bi.sec.classList.toggle("is-puzzle-animating", isAnim);
         bi._lastAnimating = isAnim;
       }
-      applySectionScale(s, secScale[s], secScaling[s]);
-    }
-
-    if (puzzleHudCount && puzzleHudText && activeBridge) {
-      var meta = PUZZLE_META[activeBridge.idx];
-      var nextCount = isFinaleActive ? "6 / 6" : ((activeBridge.idx + 1) + " / 6");
-      var nextText = isFinaleActive ? "周健豪 · 个人简历总览" : meta.label;
-      if (lastPuzzleHudCount !== nextCount) {
-        puzzleHudCount.textContent = nextCount;
-        lastPuzzleHudCount = nextCount;
-      }
-      if (lastPuzzleHudText !== nextText) {
-        puzzleHudText.textContent = nextText;
-        lastPuzzleHudText = nextText;
-      }
+      applySectionTransform(bi, secScale[s], secScaling[s]);
     }
   }
 
   /* ------------------------------------------------------------------------
-     1. Scroll-Dock Engine: Fullscreen Animated Character -> Smoothly Shrinks to Left
+     1. Scroll-Dock Engine: Direct Compositor Transforms (Zero CSS Vars!)
      ------------------------------------------------------------------------ */
   var dockItems = dockSectionEls.map(function (sec) {
     return {
@@ -1439,35 +1521,38 @@
       track: sec.querySelector(".module-left-track"),
       leftEl: sec.querySelector(".module-left"),
       slot: sec.querySelector(".dock-slot"),
+      actorEl: sec.querySelector(".dock-actor"),
+      headlineEl: sec.querySelector(".dock-stage-headline"),
+      rightEl: sec.querySelector(".module-right"),
+      artCardEl: sec.querySelector(".left-art-card"),
+      charBgEl: sec.querySelector(".left-card-bg"),
       skipBtn: sec.querySelector("[data-dock-skip]"),
       counters: Array.prototype.slice.call(sec.querySelectorAll("[data-count]")),
       startScrollY: 0,
-      runwayPx: 500,
+      runwayPx: 420,
       fullDx: 0,
       fullDy: 0,
       dockScale: 0.43,
-      curP: reducedMotion ? 1 : 0,
-      tgtP: reducedMotion ? 1 : 0,
-      initialized: false,
+      actorHalfW: 240,
+      actorHalfH: 321.6,
+      headlineTx: "0px",
       _lastP: -1,
       _isStageActive: false,
       _isDocked: false,
-      _isDockAnim: false
+      _isDockAnim: false,
+      _headlineHidden: true
     };
   });
 
   function rebuildDockMetrics() {
-    var vw = window.innerWidth || 1280;
-    var vh = window.innerHeight || 800;
+    var vw = cachedVW;
+    var vh = cachedVH;
     var isMobile = vw <= 680;
     var isTablet = vw > 680 && vw <= 980;
     var stickyTop = isMobile ? 66 : 84;
-    var runwayPx = Math.max(260, vh * (isMobile ? 0.56 : 0.70));
+    var runwayPx = Math.max(220, vh * (isMobile ? 0.42 : 0.50));
 
-    // Fullscreen high-res character width (always <= 700px native PNG width -> zero blur!)
-    var actorFullW;
-    var targetCx;
-    var targetCy;
+    var actorFullW, targetCx, targetCy;
     if (isMobile) {
       actorFullW = Math.min(vh * 0.37, vw * 0.72, 290);
       targetCx = vw * 0.50;
@@ -1481,71 +1566,95 @@
       targetCx = vw * 0.37;
       targetCy = vh * 0.52;
     }
+    var actorFullH = actorFullW * (938 / 700);
+    var sy = window.scrollY;
 
-    dockItems.forEach(function (item) {
-      if (!item.track || !item.leftEl || !item.slot) return;
+    for (var i = 0; i < dockItems.length; i++) {
+      var item = dockItems[i];
+      if (!item.track || !item.leftEl || !item.slot) continue;
 
       var trackRect = item.track.getBoundingClientRect();
       var leftRect = item.leftEl.getBoundingClientRect();
       var slotRect = item.slot.getBoundingClientRect();
 
-      var trackTopDocY = trackRect.top + window.scrollY;
+      var trackTopDocY = trackRect.top + sy;
       item.startScrollY = Math.max(0, trackTopDocY - stickyTop);
       item.runwayPx = runwayPx;
 
-      // Slot's fixed local center relative to .module-left (immune to scroll & transform!)
       var localSlotCx = (slotRect.left - leftRect.left) + slotRect.width * 0.5;
       var localSlotCy = (slotRect.top - leftRect.top) + slotRect.height * 0.5;
-
       var dockedViewportCx = leftRect.left + localSlotCx;
       var dockedViewportCy = stickyTop + localSlotCy;
 
       item.fullDx = targetCx - dockedViewportCx;
       item.fullDy = targetCy - dockedViewportCy;
       item.dockScale = slotRect.width > 0 ? (slotRect.width / actorFullW) : 0.43;
+      item.actorHalfW = actorFullW * 0.5;
+      item.actorHalfH = actorFullH * 0.5;
+      item.headlineTx = isMobile ? "-50%" : "0px";
 
-      item.sec.style.setProperty("--actor-full-w", actorFullW.toFixed(1) + "px");
-      item.sec.style.setProperty("--left-col-x", leftRect.left.toFixed(1) + "px");
-
-      // Sync target progress immediately
-      var raw = reducedMotion
-        ? 1
-        : Math.max(0, Math.min(1, (window.scrollY - item.startScrollY) / item.runwayPx));
-      item.tgtP = raw;
-      if (!item.initialized || reducedMotion) {
-        item.curP = raw;
-        item.initialized = true;
+      if (item.actorEl) {
+        item.actorEl.style.width = actorFullW.toFixed(1) + "px";
       }
+      if (item.headlineEl) {
+        var hlLeft = (isMobile ? (vw * 0.50) : (vw * 0.56)) - leftRect.left;
+        item.headlineEl.style.left = hlLeft.toFixed(1) + "px";
+      }
+
       item._lastP = -1;
-      applyDockVars(item, item.curP);
-    });
+      var raw = reducedMotion ? 1 : clamp01((sy - item.startScrollY) / item.runwayPx);
+      applyDockFrame(item, raw);
+    }
   }
 
-  function applyDockVars(item, p) {
-    var clamped = Math.max(0, Math.min(1, p));
-    if (Math.abs(clamped - item._lastP) < 0.0001) return;
+  function applyDockFrame(item, p) {
+    var clamped = clamp01(p);
+    if (Math.abs(clamped - item._lastP) < 0.0002) return;
     item._lastP = clamped;
 
     var e = smootherstep(clamped);
-
-    var dx = (1 - e) * item.fullDx;
-    var dy = (1 - e) * item.fullDy;
+    var tx = -item.actorHalfW + (1 - e) * item.fullDx;
+    var ty = -item.actorHalfH + (1 - e) * item.fullDy;
     var sc = 1 + e * (item.dockScale - 1);
 
-    var stageOp = Math.max(0, Math.min(1, 1 - clamped / 0.46));
+    var stageOp = clamp01(1 - clamped / 0.46);
     var stageY = -(1 - stageOp) * 24;
-    var chromeOp = Math.max(0, Math.min(1, (clamped - 0.62) / 0.38));
-    var rightOp = Math.max(0, Math.min(1, (clamped - 0.22) / 0.56));
+    var chromeOp = clamp01((clamped - 0.62) / 0.38);
+    var rightOp = clamp01((clamped - 0.22) / 0.56);
     var rightY = (1 - rightOp) * 26;
 
-    item.sec.style.setProperty("--actor-dx", dx.toFixed(2) + "px");
-    item.sec.style.setProperty("--actor-dy", dy.toFixed(2) + "px");
-    item.sec.style.setProperty("--actor-scale", sc.toFixed(4));
-    item.sec.style.setProperty("--dock-stage-opacity", stageOp.toFixed(3));
-    item.sec.style.setProperty("--dock-stage-y", stageY.toFixed(1) + "px");
-    item.sec.style.setProperty("--dock-chrome", chromeOp.toFixed(3));
-    item.sec.style.setProperty("--right-opacity", rightOp.toFixed(3));
-    item.sec.style.setProperty("--right-y", rightY.toFixed(1) + "px");
+    if (item.actorEl) {
+      item.actorEl.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + sc.toFixed(4) + ")";
+    }
+
+    if (item.headlineEl) {
+      var hlHidden = stageOp <= 0.002;
+      if (item._headlineHidden !== hlHidden) {
+        item.headlineEl.style.visibility = hlHidden ? "hidden" : "visible";
+        item._headlineHidden = hlHidden;
+      }
+      if (!hlHidden) {
+        item.headlineEl.style.opacity = stageOp.toFixed(3);
+        item.headlineEl.style.transform = "translate3d(" + item.headlineTx + ", calc(-50% + " + stageY.toFixed(1) + "px), 0)";
+      } else {
+        item.headlineEl.style.opacity = "0";
+      }
+    }
+
+    if (item.rightEl) {
+      item.rightEl.style.opacity = rightOp.toFixed(3);
+      item.rightEl.style.transform = rightY > 0.05 ? ("translate3d(0," + rightY.toFixed(1) + "px,0)") : "none";
+    }
+
+    if (item.charBgEl) {
+      item.charBgEl.style.opacity = chromeOp.toFixed(3);
+    }
+
+    if (item.artCardEl) {
+      item.artCardEl.style.opacity = chromeOp.toFixed(3);
+      var artY = (1 - chromeOp) * 18;
+      item.artCardEl.style.transform = artY > 0.05 ? ("translate3d(0," + artY.toFixed(1) + "px,0)") : "none";
+    }
 
     var stageActive = clamped < 0.35;
     if (item._isStageActive !== stageActive) {
@@ -1568,7 +1677,6 @@
     }
   }
 
-  // Click fullscreen "继续下滑 · 查看详情 ↓" pill to smoothly glide into docked view
   dockItems.forEach(function (item) {
     if (!item.skipBtn) return;
     item.skipBtn.addEventListener("click", function () {
@@ -1581,16 +1689,17 @@
   });
 
   /* ------------------------------------------------------------------------
-     2. Two-Plateau 3-Stop Living Background Color Engine
+     2. Micro 2x48 GPU-Upscaled Mineral Background Engine (0.002ms/frame!)
      ------------------------------------------------------------------------ */
   var colorStops = [];
 
   function rebuildColorAnchors() {
-    var vh = window.innerHeight || 800;
+    var vh = cachedVH;
     colorStops = [];
-    sections.forEach(function (sec, idx) {
+    for (var i = 0; i < sections.length; i++) {
+      var sec = sections[i];
       var rgb = (sec.getAttribute("data-bg") || "248,236,220").split(",").map(Number);
-      var wrap = stageWrapEls[idx] || sec;
+      var wrap = stageWrapEls[i] || sec;
       var top = wrap.offsetTop;
       var h = wrap.offsetHeight;
       var enterY = top + Math.min(h * 0.12, vh * 0.24);
@@ -1599,12 +1708,10 @@
       if (exitY > enterY + 40) {
         colorStops.push({ y: exitY, rgb: rgb });
       }
-    });
+    }
   }
 
-  rebuildColorAnchors();
-
-  var initialRgb = colorStops.length ? colorStops[0].rgb.slice() : [248, 236, 220];
+  var initialRgb = [248, 236, 220];
   var curTop = initialRgb.slice();
   var curMid = initialRgb.slice();
   var curBot = initialRgb.slice();
@@ -1612,9 +1719,6 @@
   var tgtMid = initialRgb.slice();
   var tgtBot = initialRgb.slice();
 
-  var currentProgress = 0;
-  var targetProgress = 0;
-  var rafId = null;
   var lastBgTopStr = "";
   var lastBgMidStr = "";
   var lastBgBotStr = "";
@@ -1624,9 +1728,9 @@
 
   function sampleColorAtDocY(docY) {
     if (!colorStops.length) return [248, 236, 220];
-    if (docY <= colorStops[0].y) return colorStops[0].rgb.slice();
+    if (docY <= colorStops[0].y) return colorStops[0].rgb;
     var last = colorStops.length - 1;
-    if (docY >= colorStops[last].y) return colorStops[last].rgb.slice();
+    if (docY >= colorStops[last].y) return colorStops[last].rgb;
     for (var i = 0; i < last; i++) {
       var a = colorStops[i];
       var b = colorStops[i + 1];
@@ -1640,14 +1744,7 @@
         ];
       }
     }
-    return colorStops[last].rgb.slice();
-  }
-
-  function computeTargetViewportColors(sy) {
-    var vh = cachedVH;
-    tgtTop = sampleColorAtDocY(sy + vh * 0.15);
-    tgtMid = sampleColorAtDocY(sy + vh * 0.50);
-    tgtBot = sampleColorAtDocY(sy + vh * 0.85);
+    return colorStops[last].rgb;
   }
 
   function formatRgbTriplet(arr) {
@@ -1662,18 +1759,27 @@
     return "#" + hex(arr[0]) + hex(arr[1]) + hex(arr[2]);
   }
 
+  function paintAmbientBgCanvas(topStr, midStr, botStr) {
+    if (!ambientBgCtx || !ambientBgCanvas) return;
+    var w = ambientBgCanvas.width;
+    var h = ambientBgCanvas.height;
+    var grad = ambientBgCtx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, "rgb(" + topStr + ")");
+    grad.addColorStop(0.5, "rgb(" + midStr + ")");
+    grad.addColorStop(1, "rgb(" + botStr + ")");
+    ambientBgCtx.fillStyle = grad;
+    ambientBgCtx.fillRect(0, 0, w, h);
+  }
+
   function applyAmbientColors() {
     var topStr = formatRgbTriplet(curTop);
     var midStr = formatRgbTriplet(curMid);
     var botStr = formatRgbTriplet(curBot);
 
-    // Direct scoped style writes avoid invalidating :root custom properties across the entire DOM!
     if (topStr !== lastBgTopStr || midStr !== lastBgMidStr || botStr !== lastBgBotStr) {
-      if (ambientCanvas) {
-        ambientCanvas.style.background = "linear-gradient(180deg, rgb(" + topStr + ") 0%, rgb(" + midStr + ") 50%, rgb(" + botStr + ") 100%)";
-      }
+      paintAmbientBgCanvas(topStr, midStr, botStr);
       if (topStr !== lastBgTopStr) {
-        if (topbar) topbar.style.backgroundColor = "rgba(" + topStr + ", 0.76)";
+        if (topbar) topbar.style.backgroundColor = "rgba(" + topStr + ", 0.94)";
         if (themeMeta) {
           var hex = rgbToHex(curTop);
           if (hex !== lastThemeHex) {
@@ -1685,126 +1791,132 @@
       }
       if (midStr !== lastBgMidStr) {
         document.body.style.backgroundColor = "rgb(" + midStr + ")";
-        if (mobileDrawer) mobileDrawer.style.backgroundColor = "rgba(" + midStr + ", 0.97)";
-        if (carveCurtainEl && lastCarveVisible) {
-          carveCurtainEl.style.fill = "rgb(" + midStr + ")";
-          lastCarveFill = midStr;
-        }
+        if (mobileDrawer) mobileDrawer.style.backgroundColor = "rgba(" + midStr + ", 0.98)";
         lastBgMidStr = midStr;
       }
       lastBgBotStr = botStr;
+      return true;
     }
-  }
-
-  function tick() {
-    var colorLerp = reducedMotion ? 1 : 0.11;
-    var dockLerp = reducedMotion ? 1 : 0.16;
-    var diff = 0;
-
-    for (var i = 0; i < 3; i++) {
-      var dt = tgtTop[i] - curTop[i];
-      var dm = tgtMid[i] - curMid[i];
-      var db = tgtBot[i] - curBot[i];
-      if (Math.abs(dt) < 0.35) { curTop[i] = tgtTop[i]; } else { curTop[i] += dt * colorLerp; diff += Math.abs(dt); }
-      if (Math.abs(dm) < 0.35) { curMid[i] = tgtMid[i]; } else { curMid[i] += dm * colorLerp; diff += Math.abs(dm); }
-      if (Math.abs(db) < 0.35) { curBot[i] = tgtBot[i]; } else { curBot[i] += db * colorLerp; diff += Math.abs(db); }
-    }
-
-    var pDiff = targetProgress - currentProgress;
-    if (Math.abs(pDiff) < 0.0005) {
-      currentProgress = targetProgress;
-    } else {
-      currentProgress += pDiff * (reducedMotion ? 1 : 0.18);
-      diff += Math.abs(pDiff) * 100;
-    }
-
-    dockItems.forEach(function (item) {
-      var dp = item.tgtP - item.curP;
-      if (Math.abs(dp) > 0.0004) {
-        item.curP += dp * dockLerp;
-        applyDockVars(item, item.curP);
-        diff += Math.abs(dp) * 140;
-      } else if (item.curP !== item.tgtP) {
-        item.curP = item.tgtP;
-        applyDockVars(item, item.curP);
-      }
-    });
-
-    var puzzleLerp = reducedMotion ? 1 : 0.18;
-    var puzzleDirty = false;
-    bridgeItems.forEach(function (b) {
-      var bp = b.tgtP - b.curP;
-      if (Math.abs(bp) > 0.0004) {
-        b.curP += bp * puzzleLerp;
-        puzzleDirty = true;
-        diff += Math.abs(bp) * 160;
-      } else if (b.curP !== b.tgtP) {
-        b.curP = b.tgtP;
-        puzzleDirty = true;
-      }
-    });
-
-    applyAmbientColors();
-
-    if (puzzleDirty) {
-      renderPuzzleFrame();
-    }
-
-    if (progressBar) {
-      var progStr = "scaleX(" + currentProgress.toFixed(4) + ")";
-      if (lastProgressStr !== progStr) {
-        progressBar.style.transform = progStr;
-        lastProgressStr = progStr;
-      }
-    }
-
-    if (diff > 0.08) {
-      rafId = window.requestAnimationFrame(tick);
-    } else {
-      rafId = null;
-    }
-  }
-
-  function scheduleTick() {
-    var sy = window.scrollY;
-    targetProgress = Math.max(0, Math.min(1, sy / cachedMaxScroll));
-    computeTargetViewportColors(sy);
-
-    for (var i = 0; i < dockItems.length; i++) {
-      var item = dockItems[i];
-      item.tgtP = reducedMotion
-        ? 1
-        : Math.max(0, Math.min(1, (sy - item.startScrollY) / item.runwayPx));
-    }
-
-    for (var j = 0; j < bridgeItems.length; j++) {
-      var b = bridgeItems[j];
-      b.tgtP = reducedMotion
-        ? 1
-        : clamp01((sy - b.startY) / Math.max(1, b.endY - b.startY));
-    }
-
-    if (topbar) {
-      var scrolled = sy > 20;
-      if (lastTopbarScrolled !== scrolled) {
-        topbar.classList.toggle("is-scrolled", scrolled);
-        lastTopbarScrolled = scrolled;
-      }
-    }
-
-    if (!rafId) {
-      rafId = window.requestAnimationFrame(tick);
-    }
+    return false;
   }
 
   /* ------------------------------------------------------------------------
-     3. Sliding Topbar Indicator & Scroll-Spy
+     3. Single-Pass Coalesced rAF Frame Loop (Zero Scroll-Event Reflows!)
+     ------------------------------------------------------------------------ */
+  var rafId = null;
+  var scrollDirty = false;
+  var lastFrameTime = 0;
+  var scrollIdleTimer = null;
+  var isScrollActiveClass = false;
+
+  function frameTick(now) {
+    rafId = null;
+    var dt = lastFrameTime ? Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000)) : 0.016;
+    lastFrameTime = now;
+
+    var sy = window.scrollY;
+    var needPuzzleRender = false;
+
+    if (scrollDirty) {
+      scrollDirty = false;
+
+      // 1. Instant 1:1 progress bar
+      if (progressBar) {
+        var prog = clamp01(sy / cachedMaxScroll);
+        var progStr = "scaleX(" + prog.toFixed(4) + ")";
+        if (lastProgressStr !== progStr) {
+          progressBar.style.transform = progStr;
+          lastProgressStr = progStr;
+        }
+      }
+
+      // 2. Topbar compact scroll state
+      if (topbar) {
+        var scrolled = sy > 20;
+        if (lastTopbarScrolled !== scrolled) {
+          topbar.classList.toggle("is-scrolled", scrolled);
+          lastTopbarScrolled = scrolled;
+        }
+      }
+
+      // 3. Zero-reflow Scroll-Spy
+      updateScrollSpy(sy);
+
+      // 4. Sample target ambient colors
+      tgtTop = sampleColorAtDocY(sy + cachedVH * 0.15);
+      tgtMid = sampleColorAtDocY(sy + cachedVH * 0.50);
+      tgtBot = sampleColorAtDocY(sy + cachedVH * 0.85);
+
+      // 5. Crisp 1:1 direct Scroll-Dock (zero rubber-band muddiness!)
+      for (var d = 0; d < dockItems.length; d++) {
+        var item = dockItems[d];
+        var dp = reducedMotion ? 1 : clamp01((sy - item.startScrollY) / item.runwayPx);
+        applyDockFrame(item, dp);
+      }
+
+      // 6. Crisp 1:1 direct Puzzle choreography (100% locked to native position:sticky!)
+      for (var j = 0; j < bridgeItems.length; j++) {
+        var b = bridgeItems[j];
+        var nextP = reducedMotion ? 1 : clamp01((sy - b.startY) / Math.max(1, b.endY - b.startY));
+        if (Math.abs(nextP - b.curP) > 0.0001) {
+          b.curP = nextP;
+          needPuzzleRender = true;
+        }
+      }
+    }
+
+    // Framerate-independent watercolor background glide (works identically at 60/120/144/240Hz!)
+    var colorAlpha = reducedMotion ? 1 : (1 - Math.exp(-16 * dt));
+    var colorDiff = 0;
+    for (var c = 0; c < 3; c++) {
+      var dTop = tgtTop[c] - curTop[c];
+      var dMid = tgtMid[c] - curMid[c];
+      var dBot = tgtBot[c] - curBot[c];
+      if (Math.abs(dTop) < 0.35) { curTop[c] = tgtTop[c]; } else { curTop[c] += dTop * colorAlpha; colorDiff += Math.abs(dTop); }
+      if (Math.abs(dMid) < 0.35) { curMid[c] = tgtMid[c]; } else { curMid[c] += dMid * colorAlpha; colorDiff += Math.abs(dMid); }
+      if (Math.abs(dBot) < 0.35) { curBot[c] = tgtBot[c]; } else { curBot[c] += dBot * colorAlpha; colorDiff += Math.abs(dBot); }
+    }
+
+    var colorChanged = applyAmbientColors();
+    if (needPuzzleRender || (colorChanged && carveVisible)) {
+      renderPuzzleState(false);
+    }
+
+    if (scrollDirty || colorDiff > 0.35) {
+      rafId = window.requestAnimationFrame(frameTick);
+    } else {
+      lastFrameTime = 0;
+    }
+  }
+
+  function requestFrameUpdate() {
+    scrollDirty = true;
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(frameTick);
+    }
+  }
+
+  function onScroll() {
+    if (!isScrollActiveClass) {
+      document.body.classList.add("is-scrolling");
+      isScrollActiveClass = true;
+    }
+    window.clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = window.setTimeout(function () {
+      document.body.classList.remove("is-scrolling");
+      isScrollActiveClass = false;
+    }, 140);
+    requestFrameUpdate();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Sliding Topbar Indicator & Zero-Reflow Scroll-Spy
      ------------------------------------------------------------------------ */
   var activeSectionId = "home";
 
   function positionNavIndicator(link) {
     if (!navIndicator || !link) return;
-    if (window.innerWidth <= 980) {
+    if (cachedVW <= 980) {
       navIndicator.style.opacity = "0";
       return;
     }
@@ -1814,24 +1926,23 @@
   }
 
   function setActiveSection(id) {
-    if (!id) return;
-    if (id !== activeSectionId) {
-      activeSectionId = id;
-      var activeLink = null;
-      navLinks.forEach(function (link) {
-        var match = link.getAttribute("data-nav") === id;
-        link.classList.toggle("is-active", match);
-        if (match) activeLink = link;
-      });
-      railDots.forEach(function (dot) {
-        dot.classList.toggle("is-active", dot.getAttribute("data-rail") === id);
-      });
-      if (activeLink) positionNavIndicator(activeLink);
+    if (!id || id === activeSectionId) return;
+    activeSectionId = id;
+    var activeLink = null;
+    for (var i = 0; i < navLinks.length; i++) {
+      var link = navLinks[i];
+      var match = link.getAttribute("data-nav") === id;
+      link.classList.toggle("is-active", match);
+      if (match) activeLink = link;
     }
+    for (var j = 0; j < railDots.length; j++) {
+      var dot = railDots[j];
+      dot.classList.toggle("is-active", dot.getAttribute("data-rail") === id);
+    }
+    if (activeLink) positionNavIndicator(activeLink);
   }
 
-  function updateScrollSpy() {
-    var sy = window.scrollY;
+  function updateScrollSpy(sy) {
     var scrollPos = sy + cachedVH * 0.36;
     var current = sections[0] ? sections[0].getAttribute("data-section") : "home";
     for (var i = 0; i < cachedSectionTops.length; i++) {
@@ -1846,7 +1957,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Reveal Choreography & Metric Counter
+     5. Reveal Choreography & Metric Counter
      ------------------------------------------------------------------------ */
   function animateCounter(el) {
     if (el.dataset.counted === "1") return;
@@ -1856,7 +1967,7 @@
       el.textContent = target;
       return;
     }
-    var duration = 900;
+    var duration = 850;
     var startTime = performance.now();
     function step(now) {
       var t = Math.min(1, (now - startTime) / duration);
@@ -1886,17 +1997,13 @@
       },
       { threshold: 0.10, rootMargin: "0px 0px -30px 0px" }
     );
-    revealEls.forEach(function (el) {
-      revealObserver.observe(el);
-    });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
   } else {
-    revealEls.forEach(function (el) {
-      el.classList.add("is-visible");
-    });
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
   /* ------------------------------------------------------------------------
-     5. Character Animations & Universal Dual-View Switcher
+     6. Character Animations (IntersectionObserver + Tab-Visibility Gated)
      ------------------------------------------------------------------------ */
   var charStages = Array.prototype.slice.call(document.querySelectorAll("[data-char-anim]"));
   var measureStage = document.querySelector('[data-char-anim="measure"]');
@@ -1919,9 +2026,9 @@
 
   function applyMeasurePose(frameIdx) {
     var st = MEASURE_STATES[frameIdx] || MEASURE_STATES[0];
-    measureFrames.forEach(function (img, i) {
-      img.classList.toggle("is-current", i === frameIdx);
-    });
+    for (var i = 0; i < measureFrames.length; i++) {
+      measureFrames[i].classList.toggle("is-current", i === frameIdx);
+    }
     if (measureEndExt) {
       measureEndExt.setAttribute("x1", st.x);
       measureEndExt.setAttribute("x2", st.x);
@@ -1942,7 +2049,7 @@
   }
 
   function startMeasureLoop() {
-    if (reducedMotion || measureTimer || !measureFrames.length) return;
+    if (reducedMotion || measureTimer || !measureFrames.length || document.hidden) return;
     measureSeqIdx = 0;
     applyMeasurePose(MEASURE_SEQ[measureSeqIdx]);
     measureTimer = window.setInterval(function () {
@@ -1979,16 +2086,14 @@
       },
       { threshold: 0.08 }
     );
-    charStages.forEach(function (st) {
-      charObserver.observe(st);
-    });
+    charStages.forEach(function (st) { charObserver.observe(st); });
   } else if (!reducedMotion) {
     charStages.forEach(function (st) { st.classList.add("is-playing"); });
     startMeasureLoop();
   }
 
   /* ------------------------------------------------------------------------
-     6. Project Category Filtering
+     7. Project Category Filtering
      ------------------------------------------------------------------------ */
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
   var projectGrid = document.getElementById("projectGrid");
@@ -2014,12 +2119,12 @@
       });
 
       rebuildAllMetrics();
-      scheduleTick();
+      requestFrameUpdate();
     });
   });
 
   /* ------------------------------------------------------------------------
-     7. Project Detail Modal
+     8. Project Detail Modal & High-Res Lightbox
      ------------------------------------------------------------------------ */
   var projectModal = document.getElementById("projectModal");
   var modalEyebrow = document.getElementById("modalEyebrow");
@@ -2157,15 +2262,11 @@
   projectCards.forEach(function (card) {
     var id = card.getAttribute("data-project-id");
     card.addEventListener("click", function (e) {
-      if (e.target && e.target.closest && e.target.closest("[data-external-link]")) {
-        return;
-      }
+      if (e.target && e.target.closest && e.target.closest("[data-external-link]")) return;
       openProjectModal(id);
     });
     card.addEventListener("keydown", function (e) {
-      if (e.target && e.target.closest && e.target.closest("[data-external-link]")) {
-        return;
-      }
+      if (e.target && e.target.closest && e.target.closest("[data-external-link]")) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         openProjectModal(id);
@@ -2182,9 +2283,6 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     8. Illustration Lightbox
-     ------------------------------------------------------------------------ */
   var lightboxModal = document.getElementById("lightboxModal");
   var lightboxImg = document.getElementById("lightboxImg");
   var lightboxCaption = document.getElementById("lightboxCaption");
@@ -2326,9 +2424,8 @@
   });
 
   /* ------------------------------------------------------------------------
-     10. Event Wiring & Initial Sync
+     10. Event Wiring, Metrics Sync & Idle Asset Hydration
      ------------------------------------------------------------------------ */
-  // Intercept in-page chapter links so jumping up/down always lands cleanly at the wrapper top
   Array.prototype.slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function (anchor) {
     anchor.addEventListener("click", function (e) {
       var href = anchor.getAttribute("href");
@@ -2343,13 +2440,10 @@
     });
   });
 
-  function rebuildAllMetrics() {
-    fitPuzzlePillWidths();
+  function rebuildAllMetrics(forceSprites) {
     document.body.classList.add("is-measuring");
-    cachedVW = window.innerWidth || 1280;
-    cachedVH = window.innerHeight || 800;
+    resizeCanvasesAndMetrics(forceSprites);
     rebuildDockMetrics();
-    rebuildPuzzleMetrics();
     rebuildColorAnchors();
     cachedSectionTops = sections.map(function (sec, idx) {
       var wrap = stageWrapEls[idx] || sec;
@@ -2358,19 +2452,29 @@
     document.body.classList.remove("is-measuring");
     cachedScrollH = document.documentElement.scrollHeight || 1;
     cachedMaxScroll = Math.max(1, cachedScrollH - cachedVH);
-    renderPuzzleFrame();
+
+    // Sync initial state immediately for current scrollY (including scroll restoration on reload!)
+    var sy = window.scrollY;
+    var topC = sampleColorAtDocY(sy + cachedVH * 0.15);
+    var midC = sampleColorAtDocY(sy + cachedVH * 0.50);
+    var botC = sampleColorAtDocY(sy + cachedVH * 0.85);
+    curTop = topC.slice(); tgtTop = topC.slice();
+    curMid = midC.slice(); tgtMid = midC.slice();
+    curBot = botC.slice(); tgtBot = botC.slice();
+    lastBgTopStr = ""; lastBgMidStr = ""; lastBgBotStr = "";
     applyAmbientColors();
+
+    for (var j = 0; j < bridgeItems.length; j++) {
+      var b = bridgeItems[j];
+      b.curP = reducedMotion ? 1 : clamp01((sy - b.startY) / Math.max(1, b.endY - b.startY));
+    }
+    renderPuzzleState(true);
+    updateScrollSpy(sy);
   }
 
-  function onScroll() {
-    scheduleTick();
-    updateScrollSpy();
-  }
-
-  function runResizeImmediate() {
-    rebuildAllMetrics();
-    scheduleTick();
-    updateScrollSpy();
+  function runResizeImmediate(forceSprites) {
+    rebuildAllMetrics(forceSprites === true);
+    requestFrameUpdate();
     var currentLink = document.querySelector('.main-nav a[data-nav="' + activeSectionId + '"]');
     if (currentLink) positionNavIndicator(currentLink);
     if (cachedVW > 980) setDrawerOpen(false);
@@ -2384,9 +2488,8 @@
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onResize, { passive: true });
-  window.addEventListener("load", runResizeImmediate);
+  window.addEventListener("load", function () { runResizeImmediate(false); });
 
-  // Pause hero frame-swap interval when browser tab is hidden to save CPU/battery
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
       stopMeasureLoop();
@@ -2395,14 +2498,21 @@
     }
   });
 
-  // Also re-measure once web fonts finish loading so heights & offsets stay pixel-exact
+  // Re-render HiDPI puzzle piece typography & re-measure layout once web fonts finish loading
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(runResizeImmediate);
+    document.fonts.ready.then(function () { runResizeImmediate(true); });
   }
 
   rebuildAllMetrics();
-  scheduleTick();
-  updateScrollSpy();
+  requestFrameUpdate();
+
+  // Quietly hydrate puzzle plate thumbnails right after Hero paints
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(hydrateAllPuzzleImages, { timeout: 900 });
+  } else {
+    window.setTimeout(hydrateAllPuzzleImages, 350);
+  }
+
   var initialLink = document.querySelector(".main-nav a.is-active");
   if (initialLink) {
     window.requestAnimationFrame(function () {

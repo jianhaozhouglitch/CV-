@@ -17,25 +17,21 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <!-- Continuous Multi-Stop Spatial Color Canvas (Smoothly Morphs Across Sections) -->
+  <!-- Continuous Multi-Stop Spatial Color Canvas (Micro 2x48 GPU-Upscaled Gradient — Zero 4K Repaints!) -->
   <div class="ambient-canvas" aria-hidden="true">
+    <canvas class="ambient-bg-canvas" id="ambientBgCanvas" width="2" height="48"></canvas>
     <div class="paper-grain"></div>
     <div class="drafting-axis"></div>
   </div>
 
-  <!-- 6-Piece Interlocking Architectural Jigsaw Background & Transition Stage -->
+  <!-- 6-Piece Interlocking Architectural Jigsaw Background & Transition Stage (HiDPI Pre-Rendered Sprites) -->
   <div class="puzzle-layer" id="puzzleLayer" aria-hidden="true">
-    <div class="puzzle-board-wrap" id="puzzleBoardWrap">
-      <svg class="puzzle-svg" id="puzzleSvg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="六模块建筑空间拼图总览"></svg>
-    </div>
+    <div class="puzzle-board-wrap" id="puzzleBoardWrap" aria-hidden="true"></div>
+    <canvas class="puzzle-canvas" id="puzzleCanvas" role="img" aria-label="六模块建筑空间拼图总览"></canvas>
   </div>
 
-  <!-- Fullscreen Viewport-Edge-Inward Jigsaw Contour Carve Overlay (Runs Above Active Module During Contraction) -->
-  <div class="puzzle-carve-layer" id="puzzleCarveLayer" aria-hidden="true">
-    <div class="puzzle-carve-wrap" id="puzzleCarveWrap">
-      <svg class="puzzle-carve-svg" id="puzzleCarveSvg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid meet"></svg>
-    </div>
-  </div>
+  <!-- Fullscreen Viewport-Edge-Inward Jigsaw Contour Carve Canvas (Path2D GPU-Accelerated, Hidden When Idle) -->
+  <canvas class="puzzle-carve-canvas" id="carveCanvas" aria-hidden="true"></canvas>
 
   <!-- Floating Puzzle Progress & Finale Navigation HUD (Always Above Jigsaw Edges) -->
   <div class="puzzle-hud" id="puzzleHud" aria-hidden="true">
@@ -159,6 +155,7 @@
               <!-- Left Stacked Visual Cards: Pure Artwork (Top = Animated Character, Bottom = Spatial Art) -->
               <div class="left-stack">
                 <div class="left-visual-card left-visual-card--char">
+                  <div class="left-card-bg" aria-hidden="true"></div>
                   <div class="dock-slot">
                     <div class="dock-actor">
                       <div class="visual-box" data-lightbox-src="./assets/char-measure-3.png" data-lightbox-caption="00 · 从构想到落地 — 现场拉尺实测空间尺寸">
@@ -285,6 +282,7 @@
 
               <div class="left-stack">
                 <div class="left-visual-card left-visual-card--char">
+                  <div class="left-card-bg" aria-hidden="true"></div>
                   <div class="dock-slot">
                     <div class="dock-actor">
                       <div class="visual-box" data-lightbox-src="./assets/char-study.png" data-lightbox-caption="01 · 持续学习与成长 — 空间体块研究与跨学科探索">
@@ -442,6 +440,7 @@
 
               <div class="left-stack">
                 <div class="left-visual-card left-visual-card--char">
+                  <div class="left-card-bg" aria-hidden="true"></div>
                   <div class="dock-slot">
                     <div class="dock-actor">
                       <div class="visual-box" data-lightbox-src="./assets/char-model.png" data-lightbox-caption="02 · 让空间讲述故事 — 精细拼装建筑模型与 BIM 建构">
@@ -651,6 +650,7 @@
 
               <div class="left-stack">
                 <div class="left-visual-card left-visual-card--char">
+                  <div class="left-card-bg" aria-hidden="true"></div>
                   <div class="dock-slot">
                     <div class="dock-actor">
                       <div class="visual-box" data-lightbox-src="./assets/char-swatch.png" data-lightbox-caption="03 · 以专业连接细节 — 实地把控室内材质肌理与比例">
@@ -851,6 +851,7 @@
 
               <div class="left-stack">
                 <div class="left-visual-card left-visual-card--char">
+                  <div class="left-card-bg" aria-hidden="true"></div>
                   <div class="dock-slot">
                     <div class="dock-actor">
                       <div class="visual-box" data-lightbox-src="./assets/char-desk.png" data-lightbox-caption="04 · 工作经历 — 坐在设计工位操作电脑进行 3D 建模与渲染深化">
