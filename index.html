@@ -27,7 +27,7 @@
   <!-- 6-Piece Interlocking Architectural Jigsaw Background & Transition Stage (HiDPI Pre-Rendered Sprites) -->
   <div class="puzzle-layer" id="puzzleLayer" aria-hidden="true">
     <div class="puzzle-board-wrap" id="puzzleBoardWrap" aria-hidden="true"></div>
-    <canvas class="puzzle-canvas" id="puzzleCanvas" role="img" aria-label="六模块建筑空间拼图总览"></canvas>
+    <canvas class="puzzle-canvas" id="puzzleCanvas" role="img" aria-label="六模块建筑空间拼图总览" data-i18n-aria="puzzle.canvas"></canvas>
   </div>
 
   <!-- Fullscreen Viewport-Edge-Inward Jigsaw Contour Carve Canvas (Path2D GPU-Accelerated, Hidden When Idle) -->
@@ -38,11 +38,11 @@
     <div class="puzzle-hud-pill">
       <span class="puzzle-hud-count" id="puzzleHudCount">1 / 6</span>
       <span class="puzzle-hud-sep" aria-hidden="true">·</span>
-      <span class="puzzle-hud-text" id="puzzleHudText">概览与亮点</span>
+      <span class="puzzle-hud-text" id="puzzleHudText" data-i18n="hud.initial">概览与亮点</span>
     </div>
     <div class="puzzle-finale-bar" id="puzzleFinaleBar">
-      <span class="puzzle-finale-tip">点击任意拼图模块即可快速跳转回看</span>
-      <a class="puzzle-finale-top" href="#home">返回顶部 ↑</a>
+      <span class="puzzle-finale-tip" data-i18n="hud.finaleTip">点击任意拼图模块即可快速跳转回看</span>
+      <a class="puzzle-finale-top" href="#home" data-i18n="hud.backTop">返回顶部 ↑</a>
     </div>
   </div>
 
@@ -54,81 +54,97 @@
   <!-- Sticky Translucent Architectural Header -->
   <header class="topbar" id="topbar">
     <div class="topbar-left">
-      <a class="brand" href="#home" aria-label="周健豪，返回首页">
+      <a class="brand" href="#home" aria-label="周健豪，返回首页" data-i18n-aria="topbar.brand">
         <span class="brand-mark" aria-hidden="true">Z</span>
-        <span class="brand-name">周健豪</span>
-        <span class="brand-role">INTERIOR DESIGNER</span>
+        <span class="brand-name" data-i18n="topbar.brandName">周健豪</span>
+        <span class="brand-role" data-i18n="topbar.brandRole">INTERIOR DESIGNER</span>
       </a>
     </div>
 
-    <nav class="main-nav" aria-label="页面导航">
-      <a href="#home" data-nav="home" class="is-active">概览</a>
-      <a href="#education" data-nav="education">教育荣誉</a>
-      <a href="#projects" data-nav="projects">代表项目</a>
-      <a href="#skills" data-nav="skills">核心技能</a>
-      <a href="#experience" data-nav="experience">工作经历</a>
-      <a href="#contact" data-nav="contact">联系邀约</a>
+    <nav class="main-nav" aria-label="页面导航" data-i18n-aria="topbar.nav">
+      <a href="#home" data-nav="home" class="is-active" data-i18n="nav.home">概览</a>
+      <a href="#education" data-nav="education" data-i18n="nav.education">教育荣誉</a>
+      <a href="#projects" data-nav="projects" data-i18n="nav.projects">代表项目</a>
+      <a href="#skills" data-nav="skills" data-i18n="nav.skills">核心技能</a>
+      <a href="#experience" data-nav="experience" data-i18n="nav.experience">工作经历</a>
+      <a href="#contact" data-nav="contact" data-i18n="nav.contact">联系邀约</a>
       <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
     </nav>
 
-    <div class="header-actions">
-      <button type="button" class="btn-ghost btn-copy-email" data-copy-email="jianhaozhou930@gmail.com" aria-label="复制联系邮箱">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        <span>复制邮箱</span>
-      </button>
-      <button type="button" class="btn-solid btn-print" data-print-cv aria-label="导出或打印 PDF 简历">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="9" rx="1.5"/><path d="M7 15h10v6H7z"/></svg>
-        <span>导出 PDF</span>
+    <div class="topbar-right">
+      <div class="lang-switcher" role="group" aria-label="语言切换" data-i18n-aria="topbar.langGroup">
+        <button type="button" class="lang-btn is-active" data-lang-btn="zh-Hans" aria-pressed="true" lang="zh-Hans">简</button>
+        <button type="button" class="lang-btn" data-lang-btn="zh-Hant" aria-pressed="false" lang="zh-Hant">繁</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-ghost btn-copy-email" data-copy-email="jianhaozhou930@gmail.com" aria-label="复制联系邮箱" data-i18n-aria="topbar.copyEmail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span data-i18n="topbar.copyEmail">复制邮箱</span>
+        </button>
+        <button type="button" class="btn-solid btn-print" data-print-cv aria-label="导出或打印 PDF 简历" data-i18n-aria="topbar.exportPdf">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="9" rx="1.5"/><path d="M7 15h10v6H7z"/></svg>
+          <span data-i18n="topbar.exportPdf">导出 PDF</span>
+        </button>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开导航菜单" data-i18n-aria="topbar.mobileMenu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span>
+        <span></span>
       </button>
     </div>
-
-    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobileDrawer">
-      <span></span>
-      <span></span>
-    </button>
   </header>
 
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <nav class="mobile-nav" aria-label="移动端导航">
-      <a href="#home" data-mobile-link><span>00</span> 概览与核心亮点</a>
-      <a href="#education" data-mobile-link><span>01</span> 教育背景与荣誉</a>
-      <a href="#projects" data-mobile-link><span>02</span> 代表项目精选</a>
-      <a href="#skills" data-mobile-link><span>03</span> 核心技能与资质</a>
-      <a href="#experience" data-mobile-link><span>04</span> 工作经历（46店落地）</a>
-      <a href="#contact" data-mobile-link><span>05</span> 联系与面试邀约</a>
+    <nav class="mobile-nav" aria-label="移动端导航" data-i18n-aria="mobile.nav">
+      <a href="#home" data-mobile-link><span>00</span> <span class="mobile-nav-label" data-i18n="mobile.home">概览与核心亮点</span></a>
+      <a href="#education" data-mobile-link><span>01</span> <span class="mobile-nav-label" data-i18n="mobile.education">教育背景与荣誉</span></a>
+      <a href="#projects" data-mobile-link><span>02</span> <span class="mobile-nav-label" data-i18n="mobile.projects">代表项目精选</span></a>
+      <a href="#skills" data-mobile-link><span>03</span> <span class="mobile-nav-label" data-i18n="mobile.skills">核心技能与资质</span></a>
+      <a href="#experience" data-mobile-link><span>04</span> <span class="mobile-nav-label" data-i18n="mobile.experience">工作经历（46店落地）</span></a>
+      <a href="#contact" data-mobile-link><span>05</span> <span class="mobile-nav-label" data-i18n="mobile.contact">联系与面试邀约</span></a>
     </nav>
     <div class="mobile-drawer-actions">
-      <button type="button" class="btn-ghost" data-copy-email="jianhaozhou930@gmail.com">复制邮箱：jianhaozhou930@gmail.com</button>
-      <button type="button" class="btn-solid" data-print-cv>导出 / 打印 A4 简历</button>
+      <div class="mobile-lang-row">
+        <span class="mobile-lang-label" data-i18n="mobile.langLabel">界面语言</span>
+        <div class="lang-switcher lang-switcher--drawer" role="group" aria-label="语言切换" data-i18n-aria="topbar.langGroup">
+          <button type="button" class="lang-btn is-active" data-lang-btn="zh-Hans" aria-pressed="true" lang="zh-Hans">简体中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="zh-Hant" aria-pressed="false" lang="zh-Hant">繁體中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" lang="en">English</button>
+        </div>
+      </div>
+      <button type="button" class="btn-ghost" data-copy-email="jianhaozhou930@gmail.com" data-i18n="mobile.copyEmail">复制邮箱：jianhaozhou930@gmail.com</button>
+      <button type="button" class="btn-solid" data-print-cv data-i18n="mobile.exportPdf">导出 / 打印 A4 简历</button>
     </div>
   </div>
 
   <!-- Right Architectural Chapter Index Rail -->
-  <aside class="chapter-rail" aria-label="章节快速索引">
-    <a href="#home" class="rail-dot is-active" data-rail="home" aria-label="概览">
+  <aside class="chapter-rail" aria-label="章节快速索引" data-i18n-aria="rail.aside">
+    <a href="#home" class="rail-dot is-active" data-rail="home" aria-label="概览" data-i18n-aria="rail.home">
       <span class="rail-num">00</span>
-      <span class="rail-tip">概览亮点</span>
+      <span class="rail-tip" data-i18n="rail.home">概览亮点</span>
     </a>
-    <a href="#education" class="rail-dot" data-rail="education" aria-label="教育背景">
+    <a href="#education" class="rail-dot" data-rail="education" aria-label="教育背景" data-i18n-aria="rail.education">
       <span class="rail-num">01</span>
-      <span class="rail-tip">教育荣誉</span>
+      <span class="rail-tip" data-i18n="rail.education">教育荣誉</span>
     </a>
-    <a href="#projects" class="rail-dot" data-rail="projects" aria-label="项目经历">
+    <a href="#projects" class="rail-dot" data-rail="projects" aria-label="项目经历" data-i18n-aria="rail.projects">
       <span class="rail-num">02</span>
-      <span class="rail-tip">代表项目</span>
+      <span class="rail-tip" data-i18n="rail.projects">代表项目</span>
     </a>
-    <a href="#skills" class="rail-dot" data-rail="skills" aria-label="技能与资质">
+    <a href="#skills" class="rail-dot" data-rail="skills" aria-label="技能与资质" data-i18n-aria="rail.skills">
       <span class="rail-num">03</span>
-      <span class="rail-tip">核心技能</span>
+      <span class="rail-tip" data-i18n="rail.skills">核心技能</span>
     </a>
-    <a href="#experience" class="rail-dot" data-rail="experience" aria-label="工作经历">
+    <a href="#experience" class="rail-dot" data-rail="experience" aria-label="工作经历" data-i18n-aria="rail.experience">
       <span class="rail-num">04</span>
-      <span class="rail-tip">工作经历</span>
+      <span class="rail-tip" data-i18n="rail.experience">工作经历</span>
     </a>
-    <a href="#contact" class="rail-dot" data-rail="contact" aria-label="联系">
+    <a href="#contact" class="rail-dot" data-rail="contact" aria-label="联系" data-i18n-aria="rail.contact">
       <span class="rail-num">05</span>
-      <span class="rail-tip">联系邀约</span>
+      <span class="rail-tip" data-i18n="rail.contact">联系邀约</span>
     </a>
   </aside>
 
@@ -143,11 +159,11 @@
             <aside class="module-left">
               <!-- Fullscreen Opening Stage Headline (Fades out smoothly as character shrinks to left!) -->
               <div class="dock-stage-headline" aria-hidden="true">
-                <span class="stage-eyebrow">00 / INTERIOR DESIGNER · 周健豪</span>
-                <p class="stage-motto">从构想到落地</p>
-                <p class="stage-desc">每一次空间营造，都始于现场一毫米一毫米的精准测量</p>
+                <span class="stage-eyebrow" data-i18n="home.stageEyebrow">00 / INTERIOR DESIGNER · 周健豪</span>
+                <p class="stage-motto" data-i18n="home.stageMotto">从构想到落地</p>
+                <p class="stage-desc" data-i18n="home.stageDesc">每一次空间营造，都始于现场一毫米一毫米的精准测量</p>
                 <button type="button" class="stage-skip-btn" data-dock-skip>
-                  <span>继续下滑 · 展开个人概览</span>
+                  <span data-i18n="home.stageSkip">继续下滑 · 展开个人概览</span>
                   <i>↓</i>
                 </button>
               </div>
@@ -158,13 +174,13 @@
                   <div class="left-card-bg" aria-hidden="true"></div>
                   <div class="dock-slot">
                     <div class="dock-actor">
-                      <div class="visual-box" data-lightbox-src="./assets/char-measure-3.png" data-lightbox-caption="00 · 从构想到落地 — 现场拉尺实测空间尺寸">
+                      <div class="visual-box" data-lightbox-src="./assets/char-measure-3.png" data-lightbox-caption="00 · 从构想到落地 — 现场拉尺实测空间尺寸" data-i18n-caption="home.char">
                         <div class="char-stage char-stage--measure" data-char-anim="measure">
                           <div class="char-warm-backer" aria-hidden="true"></div>
                           <div class="char-frame-stack">
-                            <img class="char-frame is-current" data-frame="0" src="./assets/char-measure-1.png" alt="手持卷尺现场量尺寸的室内设计师男孩子（收尺）" width="700" height="938" fetchpriority="high" decoding="async">
-                            <img class="char-frame" data-frame="1" src="./assets/char-measure-2.png" alt="手持卷尺拉开测量的室内设计师男孩子（中展）" width="700" height="938" loading="eager" fetchpriority="low" decoding="async">
-                            <img class="char-frame" data-frame="2" src="./assets/char-measure-3.png" alt="手持卷尺全展测量的室内设计师男孩子（全展）" width="700" height="938" loading="eager" fetchpriority="low" decoding="async">
+                            <img class="char-frame is-current" data-frame="0" src="./assets/char-measure-1.png" alt="手持卷尺现场量尺寸的室内设计师男孩子（收尺）" data-i18n-alt="home.m1" width="700" height="938" fetchpriority="high" decoding="async">
+                            <img class="char-frame" data-frame="1" src="./assets/char-measure-2.png" alt="手持卷尺拉开测量的室内设计师男孩子（中展）" data-i18n-alt="home.m2" width="700" height="938" loading="eager" fetchpriority="low" decoding="async">
+                            <img class="char-frame" data-frame="2" src="./assets/char-measure-3.png" alt="手持卷尺全展测量的室内设计师男孩子（全展）" data-i18n-alt="home.m3" width="700" height="938" loading="eager" fetchpriority="low" decoding="async">
                           </div>
                           <svg class="char-fx char-fx--measure" viewBox="0 0 100 134" aria-hidden="true">
                             <g class="fx-dim-group">
@@ -182,9 +198,9 @@
                 </div>
 
                 <div class="left-art-card">
-                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-hero.png" data-lightbox-caption="PLATE 00 · 设计始于理解 — 商业空间光影与尺度构想">
+                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-hero.png" data-lightbox-caption="PLATE 00 · 设计始于理解 — 商业空间光影与尺度构想" data-i18n-caption="home.art">
                     <div class="char-warm-backer" aria-hidden="true"></div>
-                    <img class="compact-illus" src="./assets/illus-hero.png" alt="暖木拱门与日光穿透商业茶饮空间的建筑水彩手绘插画" width="760" height="1018" loading="lazy" decoding="async">
+                    <img class="compact-illus" src="./assets/illus-hero.png" alt="暖木拱门与日光穿透商业茶饮空间的建筑水彩手绘插画" data-i18n-alt="home.art" width="760" height="1018" loading="lazy" decoding="async">
                   </div>
                 </div>
               </div>
@@ -197,64 +213,64 @@
               <div class="hero-badges">
                 <span class="status-badge">
                   <span class="status-dot" aria-hidden="true"></span>
-                  <span>求职目标：室内设计师 / 商业空间设计</span>
+                  <span data-i18n="home.statusBadge">求职目标：室内设计师 / 商业空间设计</span>
                 </span>
-                <span class="meta-pill">香港岭南大学硕士在读</span>
-                <span class="meta-pill">粤 / 普 / 英三语</span>
+                <span class="meta-pill" data-i18n="home.metaEdu">香港岭南大学硕士在读</span>
+                <span class="meta-pill" data-i18n="home.metaLang">粤 / 普 / 英三语</span>
               </div>
 
-              <h1 class="hero-name">
+              <h1 class="hero-name" data-i18n-html="home.heroName">
                 周健豪
                 <span class="hero-en">JIANHAO ZHOU</span>
               </h1>
 
-              <p class="hero-role">
+              <p class="hero-role" data-i18n-html="home.heroRole">
                 专注<strong>商业饮品空间</strong>与<strong>存量改造</strong> · 全流程方案落地设计师
               </p>
 
-              <p class="hero-lead">
+              <p class="hero-lead" data-i18n-html="home.heroLead">
                 贯通<strong>客户沟通 → 现场实测 → 平面动线 → 3D 建模与渲染定稿</strong>全链路。兼具 <strong>46 个商业饮品门店 100% 落地经验</strong>、<strong>BIM 一级正向建模能力</strong>与<strong>港校 ATB × Vibe Coding 数字交互落地力</strong>，既能高效打造高坪效真实空间，也能以 Web / VR 互动体验赋能商业品牌表达。
               </p>
 
               <div class="hero-actions">
-                <a class="btn-primary" href="mailto:jianhaozhou930@gmail.com?subject=%E9%9D%A2%E8%AF%95%E9%82%80%E7%BA%A6%20-%20%E5%91%A8%E5%81%A5%E8%B1%AA%EF%BC%88%E5%AE%A4%E5%86%85%E8%AE%BE%E8%AE%A1%E5%B8%88%EF%BC%89">
-                  <span>发送面试邀约</span>
+                <a class="btn-primary" data-i18n-href="mailto.interview" href="mailto:jianhaozhou930@gmail.com?subject=%E9%9D%A2%E8%AF%95%E9%82%80%E7%BA%A6%20-%20%E5%91%A8%E5%81%A5%E8%B1%AA%EF%BC%88%E5%AE%A4%E5%86%85%E8%AE%BE%E8%AE%A1%E5%B8%88%EF%BC%89">
+                  <span data-i18n="home.ctaInvite">发送面试邀约</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                 </a>
                 <a class="btn-outline" href="#projects">
-                  <span>直达代表项目</span>
+                  <span data-i18n="home.ctaProjects">直达代表项目</span>
                 </a>
-                <button type="button" class="btn-email-chip" data-copy-email="jianhaozhou930@gmail.com" title="点击复制邮箱">
+                <button type="button" class="btn-email-chip" data-copy-email="jianhaozhou930@gmail.com" title="点击复制邮箱" data-i18n-title="home.emailChip">
                   <span>jianhaozhou930@gmail.com</span>
-                  <em>复制</em>
+                  <em data-i18n="home.ctaCopy">复制</em>
                 </button>
               </div>
             </div>
 
             <!-- Uniform 2x2 Bento Metrics Dashboard -->
-            <div class="hero-bento" aria-label="核心竞争力总览">
+            <div class="hero-bento" aria-label="核心竞争力总览" data-i18n-aria="home.bento">
               <div class="bento-kpi">
-                <span class="kpi-tag kpi-tag--copper">商业实战 · DELIVERY</span>
-                <strong class="kpi-num"><span data-count="46">46</span><em>个落地项目</em></strong>
-                <span class="kpi-sub">商业饮品店 <strong>100% 落地</strong> · 独立推进平面规划、3D 建模与渲染定稿</span>
+                <span class="kpi-tag kpi-tag--copper" data-i18n="home.kpi1Tag">商业实战 · DELIVERY</span>
+                <strong class="kpi-num"><span data-count="46">46</span><em data-i18n="home.kpi1Unit">个落地项目</em></strong>
+                <span class="kpi-sub" data-i18n-html="home.kpi1Sub">商业饮品店 <strong>100% 落地</strong> · 独立推进平面规划、3D 建模与渲染定稿</span>
               </div>
 
               <div class="bento-kpi">
-                <span class="kpi-tag kpi-tag--gold">竞赛斩获 · AWARDS</span>
-                <strong class="kpi-num"><span data-count="4">4</span><em>项大奖</em></strong>
-                <span class="kpi-sub">小别墅 BIM <strong>一等奖</strong> · ICAD <strong>国际银奖</strong> · 全国/省赛二等奖</span>
+                <span class="kpi-tag kpi-tag--gold" data-i18n="home.kpi2Tag">竞赛斩获 · AWARDS</span>
+                <strong class="kpi-num"><span data-count="4">4</span><em data-i18n="home.kpi2Unit">项大奖</em></strong>
+                <span class="kpi-sub" data-i18n-html="home.kpi2Sub">小别墅 BIM <strong>一等奖</strong> · ICAD <strong>国际银奖</strong> · 全国/省赛二等奖</span>
               </div>
 
               <div class="bento-kpi">
-                <span class="kpi-tag kpi-tag--pine">学术背景 · ACADEMIC</span>
-                <strong class="kpi-num kpi-num--text">港校硕士在读</strong>
-                <span class="kpi-sub"><strong>香港岭南大学 ATB</strong> · 广州软件学院环境设计学士（获<strong>优秀毕业设计</strong>）</span>
+                <span class="kpi-tag kpi-tag--pine" data-i18n="home.kpi3Tag">学术背景 · ACADEMIC</span>
+                <strong class="kpi-num kpi-num--text" data-i18n="home.kpi3Num">港校硕士在读</strong>
+                <span class="kpi-sub" data-i18n-html="home.kpi3Sub"><strong>香港岭南大学 ATB</strong> · 广州软件学院环境设计学士（获<strong>优秀毕业设计</strong>）</span>
               </div>
 
               <div class="bento-kpi">
-                <span class="kpi-tag">软件与资质 · STACK</span>
-                <strong class="kpi-num kpi-num--text">BIM 一级认证</strong>
-                <span class="kpi-sub">精通 <strong>CAD / SU / D5 / Enscape / Revit / 3ds Max</strong></span>
+                <span class="kpi-tag" data-i18n="home.kpi4Tag">软件与资质 · STACK</span>
+                <strong class="kpi-num kpi-num--text" data-i18n="home.kpi4Num">BIM 一级认证</strong>
+                <span class="kpi-sub" data-i18n-html="home.kpi4Sub">精通 <strong>CAD / SU / D5 / Enscape / Revit / 3ds Max</strong></span>
               </div>
             </div>
           </div>
@@ -271,11 +287,11 @@
           <div class="module-left-track">
             <aside class="module-left">
               <div class="dock-stage-headline" aria-hidden="true">
-                <span class="stage-eyebrow">01 / EDUCATION &amp; HONORS</span>
-                <p class="stage-motto">持续学习与成长</p>
-                <p class="stage-desc">广州软件学院-环境设计（室内）<br>香港岭南大学-艺术科技与商业（在读）</p>
+                <span class="stage-eyebrow" data-i18n="edu.stageEyebrow">01 / EDUCATION &amp; HONORS</span>
+                <p class="stage-motto" data-i18n="edu.stageMotto">持续学习与成长</p>
+                <p class="stage-desc" data-i18n-html="edu.stageDesc">广州软件学院-环境设计（室内）<br>香港岭南大学-艺术科技与商业（在读）</p>
                 <button type="button" class="stage-skip-btn" data-dock-skip>
-                  <span>继续下滑 · 查看教育与荣誉</span>
+                  <span data-i18n="edu.stageSkip">继续下滑 · 查看教育与荣誉</span>
                   <i>↓</i>
                 </button>
               </div>
@@ -285,10 +301,10 @@
                   <div class="left-card-bg" aria-hidden="true"></div>
                   <div class="dock-slot">
                     <div class="dock-actor">
-                      <div class="visual-box" data-lightbox-src="./assets/char-study.png" data-lightbox-caption="01 · 持续学习与成长 — 空间体块研究与跨学科探索">
+                      <div class="visual-box" data-lightbox-src="./assets/char-study.png" data-lightbox-caption="01 · 持续学习与成长 — 空间体块研究与跨学科探索" data-i18n-caption="edu.char">
                         <div class="char-stage char-stage--study" data-char-anim="study">
                           <div class="char-warm-backer" aria-hidden="true"></div>
-                          <img class="char-single-img char-motion--study" src="./assets/char-study.png" alt="俯身在木桌前研习木质空间体块模型与建筑立面图纸的男孩子" width="700" height="938" loading="lazy" decoding="async">
+                          <img class="char-single-img char-motion--study" src="./assets/char-study.png" alt="俯身在木桌前研习木质空间体块模型与建筑立面图纸的男孩子" data-i18n-alt="edu.char" width="700" height="938" loading="lazy" decoding="async">
                           <svg class="char-fx char-fx--study" viewBox="0 0 100 134" aria-hidden="true">
                             <g class="fx-study-lines">
                               <path class="fx-draw-line fx-draw-1" d="M62 28 L88 21 L88 49 L62 46" />
@@ -304,9 +320,9 @@
                 </div>
 
                 <div class="left-art-card">
-                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-education.png" data-lightbox-caption="PLATE 01 · 空间研习静物 — 手绘透视草图与建筑典籍">
+                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-education.png" data-lightbox-caption="PLATE 01 · 空间研习静物 — 手绘透视草图与建筑典籍" data-i18n-caption="edu.art">
                     <div class="char-warm-backer" aria-hidden="true"></div>
-                    <img class="compact-illus" src="./assets/illus-education.png" alt="室内建筑设计手绘草图本、建筑典籍与木质玻璃模型水彩插画" width="760" height="1018" loading="lazy" decoding="async">
+                    <img class="compact-illus" src="./assets/illus-education.png" alt="室内建筑设计手绘草图本、建筑典籍与木质玻璃模型水彩插画" data-i18n-alt="edu.art" width="760" height="1018" loading="lazy" decoding="async">
                   </div>
                 </div>
               </div>
@@ -316,64 +332,64 @@
           <div class="module-right">
             <header class="section-banner">
               <div class="banner-left">
-                <span class="chapter-chip">01 / EDUCATION &amp; HONORS</span>
-                <h2>教育背景与荣誉</h2>
+                <span class="chapter-chip" data-i18n="edu.chapterChip">01 / EDUCATION &amp; HONORS</span>
+                <h2 data-i18n="edu.title">教育背景与荣誉</h2>
               </div>
-              <p class="banner-summary">港校跨学科硕士在读<br>室内设计科班优秀毕设<br>大二至大四班长与 BIM 工作室骨干</p>
+              <p class="banner-summary" data-i18n-html="edu.bannerSummary">港校跨学科硕士在读<br>室内设计科班优秀毕设<br>大二至大四班长与 BIM 工作室骨干</p>
             </header>
 
             <div class="edu-spotlight-grid">
               <article class="edu-card edu-card--featured">
                 <div class="edu-card-head">
-                  <span class="edu-badge edu-badge--copper">硕士在读 · 跨学科商业与设计</span>
+                  <span class="edu-badge edu-badge--copper" data-i18n="edu.masterBadge">硕士在读 · 跨学科商业与设计</span>
                   <time>2026 — 2027</time>
                 </div>
-                <h3>香港岭南大学 <span class="edu-en">Lingnan University</span></h3>
-                <p class="edu-major">Arts and Technology for Business（ATB）</p>
-                <p class="edu-desc">融合艺术创意、数字科技与商业运营策略，系统学习并实践 <strong>Vibe Coding（AI 协同编程）</strong>与 <strong>WebXR 虚拟空间交互</strong>，已独立及协作上线 2 个可在线体验的数字交互网页作品，赋能商业空间与品牌的数字化体验升级。</p>
+                <h3 data-i18n-html="edu.masterSchool">香港岭南大学 <span class="edu-en">Lingnan University</span></h3>
+                <p class="edu-major" data-i18n="edu.masterMajor">Arts and Technology for Business（ATB）</p>
+                <p class="edu-desc" data-i18n-html="edu.masterDesc">融合艺术创意、数字科技与商业运营策略，系统学习并实践 <strong>Vibe Coding（AI 协同编程）</strong>与 <strong>WebXR 虚拟空间交互</strong>，已独立及协作上线 2 个可在线体验的数字交互网页作品，赋能商业空间与品牌的数字化体验升级。</p>
                 <div class="edu-tags">
-                  <span class="edu-tag">Vibe Coding 实战</span>
-                  <span class="edu-tag">WebXR / 3DGS 空间策展</span>
-                  <a class="edu-tag edu-tag--link" href="#projects">查看 2 个在线作品 ↓</a>
+                  <span class="edu-tag" data-i18n="edu.masterTag1">Vibe Coding 实战</span>
+                  <span class="edu-tag" data-i18n="edu.masterTag2">WebXR / 3DGS 空间策展</span>
+                  <a class="edu-tag edu-tag--link" href="#projects" data-i18n="edu.masterTagLink">查看 2 个在线作品 ↓</a>
                 </div>
               </article>
 
               <article class="edu-card">
                 <div class="edu-card-head">
-                  <span class="edu-badge edu-badge--pine">本科 · 学士 · 获优秀毕业设计</span>
+                  <span class="edu-badge edu-badge--pine" data-i18n="edu.bachelorBadge">本科 · 学士 · 获优秀毕业设计</span>
                   <time>2021 — 2025</time>
                 </div>
-                <h3>广州软件学院</h3>
-                <p class="edu-major">环境设计（室内方向）</p>
-                <p class="edu-desc">科班系统修习室内空间规划、施工制图、三维表现与 BIM 信息模型技术，专业成绩优异。</p>
+                <h3 data-i18n="edu.bachelorSchool">广州软件学院</h3>
+                <p class="edu-major" data-i18n="edu.bachelorMajor">环境设计（室内方向）</p>
+                <p class="edu-desc" data-i18n="edu.bachelorDesc">科班系统修习室内空间规划、施工制图、三维表现与 BIM 信息模型技术，专业成绩优异。</p>
               </article>
             </div>
 
-            <div class="honors-showcase" aria-label="核心荣誉奖项">
+            <div class="honors-showcase" aria-label="核心荣誉奖项" data-i18n-aria="edu.honors">
               <div class="showcase-label">
-                <span>核心荣誉表彰</span>
+                <span data-i18n="edu.honorsTitle">核心荣誉表彰</span>
                 <small>KEY HONORS &amp; AWARDS</small>
               </div>
               <div class="honors-grid">
                 <div class="honor-card">
                   <span class="honor-icon" aria-hidden="true">★</span>
                   <div>
-                    <strong>优秀毕业设计</strong>
-                    <span>本科毕业设计最高成果荣誉</span>
+                    <strong data-i18n="edu.honor1Title">优秀毕业设计</strong>
+                    <span data-i18n="edu.honor1Desc">本科毕业设计最高成果荣誉</span>
                   </div>
                 </div>
                 <div class="honor-card">
                   <span class="honor-icon" aria-hidden="true">★</span>
                   <div>
-                    <strong>学生奖学金二等奖</strong>
-                    <span>2024 — 2025 学年综合表彰</span>
+                    <strong data-i18n="edu.honor2Title">学生奖学金二等奖</strong>
+                    <span data-i18n="edu.honor2Desc">2024 — 2025 学年综合表彰</span>
                   </div>
                 </div>
                 <div class="honor-card">
                   <span class="honor-icon" aria-hidden="true">★</span>
                   <div>
-                    <strong>系部优秀学生骨干</strong>
-                    <span>2023 — 2024 学年组织领导力表彰</span>
+                    <strong data-i18n="edu.honor3Title">系部优秀学生骨干</strong>
+                    <span data-i18n="edu.honor3Desc">2023 — 2024 学年组织领导力表彰</span>
                   </div>
                 </div>
               </div>
@@ -381,37 +397,37 @@
 
             <div class="leadership-box">
               <div class="showcase-label">
-                <span>校园职责与技术工作室</span>
+                <span data-i18n="edu.campusTitle">校园职责与技术工作室</span>
                 <small>LEADERSHIP &amp; BIM STUDIO</small>
               </div>
               <div class="campus-primary-grid">
                 <div class="campus-featured">
                   <div class="campus-featured-top">
-                    <strong>班长（大二-大四）</strong>
+                    <strong data-i18n="edu.campus1Title">班长（大二-大四）</strong>
                     <time>2022 — 2025</time>
                   </div>
-                  <p>统筹全班日常管理、跨部门师生协调与集体活动落地，锤炼出扎实的跨方沟通与项目推进力。</p>
+                  <p data-i18n="edu.campus1Desc">统筹全班日常管理、跨部门师生协调与集体活动落地，锤炼出扎实的跨方沟通与项目推进力。</p>
                 </div>
                 <div class="campus-featured">
                   <div class="campus-featured-top">
-                    <strong>广软 BIM 工作室核心成员</strong>
+                    <strong data-i18n="edu.campus2Title">广软 BIM 工作室核心成员</strong>
                     <time>2023 — 2024</time>
                   </div>
-                  <p>深耕 Revit 建筑信息模型协同技术与装配式建模实战，多次代表团队斩获全国及专项 BIM 竞赛奖项。</p>
+                  <p data-i18n="edu.campus2Desc">深耕 Revit 建筑信息模型协同技术与装配式建模实战，多次代表团队斩获全国及专项 BIM 竞赛奖项。</p>
                 </div>
                 <div class="campus-featured">
                   <div class="campus-featured-top">
-                    <strong>班级生活委员</strong>
+                    <strong data-i18n="edu.campus3Title">班级生活委员</strong>
                     <time>2021 — 2022</time>
                   </div>
-                  <p>负责班级日常事务服务、生活后勤统筹与班级活动物资协调，认真细致履行大一班委职责。</p>
+                  <p data-i18n="edu.campus3Desc">负责班级日常事务服务、生活后勤统筹与班级活动物资协调，认真细致履行大一班委职责。</p>
                 </div>
                 <div class="campus-featured">
                   <div class="campus-featured-top">
-                    <strong>学生自我管理服务工作站</strong>
+                    <strong data-i18n="edu.campus4Title">学生自我管理服务工作站</strong>
                     <time>2021 — 2022</time>
                   </div>
-                  <p>参与校园学生服务与自治管理工作，协助组织校内日常服务与跨院系同学联络协作。</p>
+                  <p data-i18n="edu.campus4Desc">参与校园学生服务与自治管理工作，协助组织校内日常服务与跨院系同学联络协作。</p>
                 </div>
               </div>
             </div>
@@ -429,11 +445,11 @@
           <div class="module-left-track">
             <aside class="module-left">
               <div class="dock-stage-headline" aria-hidden="true">
-                <span class="stage-eyebrow">02 / SELECTED PROJECTS</span>
-                <p class="stage-motto">让空间讲述故事</p>
-                <p class="stage-desc">商业展厅与校园改造真实落地<br>多项空间 / BIM 权威竞赛大奖<br>Vibe Coding 交互网页与客户端重构</p>
+                <span class="stage-eyebrow" data-i18n="proj.stageEyebrow">02 / SELECTED PROJECTS</span>
+                <p class="stage-motto" data-i18n="proj.stageMotto">让空间讲述故事</p>
+                <p class="stage-desc" data-i18n-html="proj.stageDesc">商业展厅与校园改造真实落地<br>多项空间 / BIM 权威竞赛大奖<br>Vibe Coding 交互网页与客户端重构</p>
                 <button type="button" class="stage-skip-btn" data-dock-skip>
-                  <span>继续下滑 · 浏览代表项目</span>
+                  <span data-i18n="proj.stageSkip">继续下滑 · 浏览代表项目</span>
                   <i>↓</i>
                 </button>
               </div>
@@ -443,10 +459,10 @@
                   <div class="left-card-bg" aria-hidden="true"></div>
                   <div class="dock-slot">
                     <div class="dock-actor">
-                      <div class="visual-box" data-lightbox-src="./assets/char-model.png" data-lightbox-caption="02 · 让空间讲述故事 — 精细拼装建筑模型与 BIM 建构">
+                      <div class="visual-box" data-lightbox-src="./assets/char-model.png" data-lightbox-caption="02 · 让空间讲述故事 — 精细拼装建筑模型与 BIM 建构" data-i18n-caption="proj.char">
                         <div class="char-stage char-stage--model" data-char-anim="model">
                           <div class="char-warm-backer" aria-hidden="true"></div>
-                          <img class="char-single-img char-motion--model" src="./assets/char-model.png" alt="站在工作台前精细拼装红砖与木质岭南庭院建筑模型的男孩子" width="700" height="938" loading="lazy" decoding="async">
+                          <img class="char-single-img char-motion--model" src="./assets/char-model.png" alt="站在工作台前精细拼装红砖与木质岭南庭院建筑模型的男孩子" data-i18n-alt="proj.char" width="700" height="938" loading="lazy" decoding="async">
                           <svg class="char-fx char-fx--model" viewBox="0 0 100 134" aria-hidden="true">
                             <g class="fx-bim-group">
                               <line class="fx-drop-guide" x1="66.5" y1="45" x2="66.5" y2="55" />
@@ -463,9 +479,9 @@
                 </div>
 
                 <div class="left-art-card">
-                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-projects.png" data-lightbox-caption="PLATE 02 · 岭南碉楼与下沉庭院展陈空间模型">
+                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-projects.png" data-lightbox-caption="PLATE 02 · 岭南碉楼与下沉庭院展陈空间模型" data-i18n-caption="proj.art">
                     <div class="char-warm-backer" aria-hidden="true"></div>
-                    <img class="compact-illus" src="./assets/illus-projects.png" alt="融合岭南碉楼元素与现代阶梯庭院的木质建筑模型水彩插画" width="760" height="1018" loading="lazy" decoding="async">
+                    <img class="compact-illus" src="./assets/illus-projects.png" alt="融合岭南碉楼元素与现代阶梯庭院的木质建筑模型水彩插画" data-i18n-alt="proj.art" width="760" height="1018" loading="lazy" decoding="async">
                   </div>
                 </div>
               </div>
@@ -475,153 +491,153 @@
           <div class="module-right">
             <header class="section-banner">
               <div class="banner-left">
-                <span class="chapter-chip">02 / SELECTED PROJECTS</span>
-                <h2>代表项目经历</h2>
+                <span class="chapter-chip" data-i18n="proj.chapterChip">02 / SELECTED PROJECTS</span>
+                <h2 data-i18n="proj.title">代表项目经历</h2>
               </div>
-              <p class="banner-summary">4 项权威竞赛获奖 + 2 项真实工程落地 + 3 项 Vibe Coding 实践项目 · 点击卡片查看详情或前后对比</p>
+              <p class="banner-summary" data-i18n="proj.bannerSummary">4 项权威竞赛获奖 + 2 项真实工程落地 + 3 项 Vibe Coding 实践项目 · 点击卡片查看详情或前后对比</p>
             </header>
 
-            <div class="project-filters" role="tablist" aria-label="按项目类型筛选">
-              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">全部精选 <span>09</span></button>
-              <button type="button" class="filter-btn" data-filter="spatial" role="tab" aria-selected="false">空间与展陈获奖 <span>02</span></button>
-              <button type="button" class="filter-btn" data-filter="bim" role="tab" aria-selected="false">BIM 建模获奖 <span>02</span></button>
-              <button type="button" class="filter-btn" data-filter="built" role="tab" aria-selected="false">真实项目落地 <span>02</span></button>
-              <button type="button" class="filter-btn" data-filter="digital" role="tab" aria-selected="false">数字交互 / Vibe Coding <span>03</span></button>
+            <div class="project-filters" role="tablist" aria-label="按项目类型筛选" data-i18n-aria="proj.filters">
+              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true"><span class="filter-label" data-i18n="proj.filterAll">全部精选</span> <span>09</span></button>
+              <button type="button" class="filter-btn" data-filter="spatial" role="tab" aria-selected="false"><span class="filter-label" data-i18n="proj.filterSpatial">空间与展陈获奖</span> <span>02</span></button>
+              <button type="button" class="filter-btn" data-filter="bim" role="tab" aria-selected="false"><span class="filter-label" data-i18n="proj.filterBim">BIM 建模获奖</span> <span>02</span></button>
+              <button type="button" class="filter-btn" data-filter="built" role="tab" aria-selected="false"><span class="filter-label" data-i18n="proj.filterBuilt">真实项目落地</span> <span>02</span></button>
+              <button type="button" class="filter-btn" data-filter="digital" role="tab" aria-selected="false"><span class="filter-label" data-i18n="proj.filterDigital">数字交互 / Vibe Coding</span> <span>03</span></button>
             </div>
 
             <div class="project-grid" id="projectGrid">
-              <article class="project-card" data-category="spatial" data-project-id="ncda" tabindex="0" role="button" aria-label="查看省赛二等奖项目详情：第十三届 NCDA 未来设计师大赛">
+              <article class="project-card" data-category="spatial" data-project-id="ncda" tabindex="0" role="button" aria-label="查看省赛二等奖项目详情：第十三届 NCDA 未来设计师大赛" data-i18n-aria="proj.p1Card">
                 <div class="project-top">
                   <span class="project-no">01 / EXHIBIT</span>
                   <span class="project-top-right">
                     <time class="project-date" datetime="2025-08">2025.08</time>
-                    <span class="project-badge project-badge--copper">省赛二等奖</span>
+                    <span class="project-badge project-badge--copper" data-i18n="proj.p1Badge">省赛二等奖</span>
                   </span>
                 </div>
-                <h3>第十三届 NCDA 全国高校数字艺术设计大赛</h3>
-                <p>以数字交互与空间叙事演绎<strong>江门岭南碉楼</strong>建筑特色与功能，打造沉浸式文化展陈。</p>
+                <h3 data-i18n="proj.p1Title">第十三届 NCDA 全国高校数字艺术设计大赛</h3>
+                <p data-i18n-html="proj.p1Desc">以数字交互与空间叙事演绎<strong>江门岭南碉楼</strong>建筑特色与功能，打造沉浸式文化展陈。</p>
                 <div class="project-foot">
-                  <span class="project-tags">文化展陈 · 互动空间</span>
-                  <span class="project-more">详情 ↗</span>
+                  <span class="project-tags" data-i18n="proj.p1Tags">文化展陈 · 互动空间</span>
+                  <span class="project-more" data-i18n="proj.moreDetail">详情 ↗</span>
                 </div>
               </article>
 
-              <article class="project-card project-card--highlight" data-category="spatial" data-project-id="icad" tabindex="0" role="button" aria-label="查看国际银奖项目详情：第四届 ICAD 国际当代青年美术设计大赛">
+              <article class="project-card project-card--highlight" data-category="spatial" data-project-id="icad" tabindex="0" role="button" aria-label="查看国际银奖项目详情：第四届 ICAD 国际当代青年美术设计大赛" data-i18n-aria="proj.p2Card">
                 <div class="project-top">
                   <span class="project-no">02 / URBAN</span>
                   <span class="project-top-right">
                     <time class="project-date" datetime="2024-08">2024.08</time>
-                    <span class="project-badge project-badge--gold">★ 国际银奖</span>
+                    <span class="project-badge project-badge--gold" data-i18n="proj.p2Badge">★ 国际银奖</span>
                   </span>
                 </div>
-                <h3>第四届 ICAD 国际当代青年美术设计大赛</h3>
-                <p>参与<strong>从化太平商业步行街</strong>改造，重塑沿街商业界面、人行动线与节点活力。</p>
+                <h3 data-i18n="proj.p2Title">第四届 ICAD 国际当代青年美术设计大赛</h3>
+                <p data-i18n-html="proj.p2Desc">参与<strong>从化太平商业步行街</strong>改造，重塑沿街商业界面、人行动线与节点活力。</p>
                 <div class="project-foot">
-                  <span class="project-tags">商业街更新 · 公共空间</span>
-                  <span class="project-more">详情 ↗</span>
+                  <span class="project-tags" data-i18n="proj.p2Tags">商业街更新 · 公共空间</span>
+                  <span class="project-more" data-i18n="proj.moreDetail">详情 ↗</span>
                 </div>
               </article>
 
-              <article class="project-card" data-category="bim" data-project-id="bim-master" tabindex="0" role="button" aria-label="查看全国二等奖项目详情：第七届建模大师杯全国 BIM 建模大赛">
+              <article class="project-card" data-category="bim" data-project-id="bim-master" tabindex="0" role="button" aria-label="查看全国二等奖项目详情：第七届建模大师杯全国 BIM 建模大赛" data-i18n-aria="proj.p3Card">
                 <div class="project-top">
                   <span class="project-no">03 / BIM</span>
                   <span class="project-top-right">
                     <time class="project-date" datetime="2024-06">2024.06</time>
-                    <span class="project-badge project-badge--copper">全国二等奖</span>
+                    <span class="project-badge project-badge--copper" data-i18n="proj.p3Badge">全国二等奖</span>
                   </span>
                 </div>
-                <h3>第七届“建模大师杯”全国 BIM 建模大赛</h3>
-                <p>围绕<strong>《新兴学校建设项目设计》</strong>及房建、装配式方向开展多专业 BIM 协同建模。</p>
+                <h3 data-i18n="proj.p3Title">第七届“建模大师杯”全国 BIM 建模大赛</h3>
+                <p data-i18n-html="proj.p3Desc">围绕<strong>《新兴学校建设项目设计》</strong>及房建、装配式方向开展多专业 BIM 协同建模。</p>
                 <div class="project-foot">
-                  <span class="project-tags">多专业 BIM · 装配式</span>
-                  <span class="project-more">详情 ↗</span>
+                  <span class="project-tags" data-i18n="proj.p3Tags">多专业 BIM · 装配式</span>
+                  <span class="project-more" data-i18n="proj.moreDetail">详情 ↗</span>
                 </div>
               </article>
 
-              <article class="project-card project-card--highlight" data-category="bim" data-project-id="villa-bim" tabindex="0" role="button" aria-label="查看一等奖项目详情：小别墅 BIM 建模大赛">
+              <article class="project-card project-card--highlight" data-category="bim" data-project-id="villa-bim" tabindex="0" role="button" aria-label="查看一等奖项目详情：小别墅 BIM 建模大赛" data-i18n-aria="proj.p4Card">
                 <div class="project-top">
                   <span class="project-no">04 / REVIT</span>
                   <span class="project-top-right">
                     <time class="project-date" datetime="2024-01">2024.01</time>
-                    <span class="project-badge project-badge--gold">★ 一等奖</span>
+                    <span class="project-badge project-badge--gold" data-i18n="proj.p4Badge">★ 一等奖</span>
                   </span>
                 </div>
-                <h3>小别墅 BIM 建模大赛</h3>
-                <p>运用 <strong>Revit</strong> 依平立剖图纸搭建高精度三维信息模型，严控标高、楼梯屋面与节点参数。</p>
+                <h3 data-i18n="proj.p4Title">小别墅 BIM 建模大赛</h3>
+                <p data-i18n-html="proj.p4Desc">运用 <strong>Revit</strong> 依平立剖图纸搭建高精度三维信息模型，严控标高、楼梯屋面与节点参数。</p>
                 <div class="project-foot">
-                  <span class="project-tags">Revit 建模 · 节点深化</span>
-                  <span class="project-more">详情 ↗</span>
+                  <span class="project-tags" data-i18n="proj.p4Tags">Revit 建模 · 节点深化</span>
+                  <span class="project-more" data-i18n="proj.moreDetail">详情 ↗</span>
                 </div>
               </article>
 
-              <article class="project-card" data-category="built" data-project-id="furniture-showroom" tabindex="0" role="button" aria-label="查看落地项目详情：家具厂展厅与办公区设计">
+              <article class="project-card" data-category="built" data-project-id="furniture-showroom" tabindex="0" role="button" aria-label="查看落地项目详情：家具厂展厅与办公区设计" data-i18n-aria="proj.p5Card">
                 <div class="project-top">
                   <span class="project-no">05 / RETAIL</span>
-                  <span class="project-badge project-badge--built">真实落地</span>
+                  <span class="project-badge project-badge--built" data-i18n="proj.p5Badge">真实落地</span>
                 </div>
-                <h3>家具厂展厅与办公区改造设计</h3>
-                <p>重构原始平面布局，统筹<strong>产品展陈动线与办公分区</strong>，完成三维建模与渲染落地。</p>
+                <h3 data-i18n="proj.p5Title">家具厂展厅与办公区改造设计</h3>
+                <p data-i18n-html="proj.p5Desc">重构原始平面布局，统筹<strong>产品展陈动线与办公分区</strong>，完成三维建模与渲染落地。</p>
                 <div class="project-foot">
-                  <span class="project-tags">商业展厅 · 建模渲染</span>
-                  <span class="project-more">详情 ↗</span>
+                  <span class="project-tags" data-i18n="proj.p5Tags">商业展厅 · 建模渲染</span>
+                  <span class="project-more" data-i18n="proj.moreDetail">详情 ↗</span>
                 </div>
               </article>
 
-              <article class="project-card" data-category="built" data-project-id="campus-plaza" tabindex="0" role="button" aria-label="查看落地改造项目详情：校园教学楼架空层广场改造">
+              <article class="project-card" data-category="built" data-project-id="campus-plaza" tabindex="0" role="button" aria-label="查看落地改造项目详情：校园教学楼架空层广场改造" data-i18n-aria="proj.p6Card">
                 <div class="project-top">
                   <span class="project-no">06 / CAMPUS</span>
-                  <span class="project-badge project-badge--built">真实落地</span>
+                  <span class="project-badge project-badge--built" data-i18n="proj.p6Badge">真实落地</span>
                 </div>
-                <h3>校园教学楼架空层广场改造</h3>
-                <p>针对明德广场与架空层存量公区翻新，<strong>精准建模还原现状</strong>并激活师生休憩展陈场景。</p>
+                <h3 data-i18n="proj.p6Title">校园教学楼架空层广场改造</h3>
+                <p data-i18n-html="proj.p6Desc">针对明德广场与架空层存量公区翻新，<strong>精准建模还原现状</strong>并激活师生休憩展陈场景。</p>
                 <div class="project-foot">
-                  <span class="project-tags">存量改造 · 现状还原</span>
-                  <span class="project-more">效果图 ↗</span>
+                  <span class="project-tags" data-i18n="proj.p6Tags">存量改造 · 现状还原</span>
+                  <span class="project-more" data-i18n="proj.moreRender">效果图 ↗</span>
                 </div>
               </article>
 
-              <article class="project-card project-card--digital" data-category="digital" data-project-id="archive404-vr" tabindex="0" role="button" aria-label="查看团队协作 WebXR 项目详情：第404号档案馆 VR 沉浸式虚拟艺术展厅">
+              <article class="project-card project-card--digital" data-category="digital" data-project-id="archive404-vr" tabindex="0" role="button" aria-label="查看团队协作 WebXR 项目详情：第404号档案馆 VR 沉浸式虚拟艺术展厅" data-i18n-aria="proj.p7Card">
                 <div class="project-top">
                   <span class="project-no">07 / WEBXR</span>
-                  <span class="project-badge project-badge--digital">团队 · WebXR</span>
+                  <span class="project-badge project-badge--digital" data-i18n="proj.p7Badge">团队 · WebXR</span>
                 </div>
-                <h3>《第404号档案馆 VR》虚拟艺术展厅</h3>
-                <p>ATB 团队协作，以 <strong>Vibe Coding + WebXR / 3DGS</strong> 打造四幕名画记忆展厅，支持 Meta Quest VR。</p>
+                <h3 data-i18n="proj.p7Title">《第404号档案馆 VR》虚拟艺术展厅</h3>
+                <p data-i18n-html="proj.p7Desc">ATB 团队协作，以 <strong>Vibe Coding + WebXR / 3DGS</strong> 打造四幕名画记忆展厅，支持 Meta Quest VR。</p>
                 <div class="project-foot">
-                  <span class="project-tags">虚拟策展 · 3DGS</span>
+                  <span class="project-tags" data-i18n="proj.p7Tags">虚拟策展 · 3DGS</span>
                   <span class="project-foot-actions">
-                    <a class="project-live-link" href="https://jianhaozhouglitch.github.io/Archive404-VR/" target="_blank" rel="noopener noreferrer" data-external-link>体验 ↗</a>
-                    <span class="project-more">详情 ↗</span>
+                    <a class="project-live-link" href="https://jianhaozhouglitch.github.io/Archive404-VR/" target="_blank" rel="noopener noreferrer" data-external-link data-i18n="proj.liveTry">体验 ↗</a>
+                    <span class="project-more" data-i18n="proj.moreDetail">详情 ↗</span>
                   </span>
                 </div>
               </article>
 
-              <article class="project-card project-card--digital" data-category="digital" data-project-id="blue-symbiosis" tabindex="0" role="button" aria-label="查看独立开发 Vibe Coding 项目详情：蔚蓝共生计划海洋环保文创交互网站">
+              <article class="project-card project-card--digital" data-category="digital" data-project-id="blue-symbiosis" tabindex="0" role="button" aria-label="查看独立开发 Vibe Coding 项目详情：蔚蓝共生计划海洋环保文创交互网站" data-i18n-aria="proj.p8Card">
                 <div class="project-top">
                   <span class="project-no">08 / WEB</span>
-                  <span class="project-badge project-badge--solo">独立 · Vibe Coding</span>
+                  <span class="project-badge project-badge--solo" data-i18n="proj.p8Badge">独立 · Vibe Coding</span>
                 </div>
-                <h3>《蔚蓝共生计划》海洋文创交互体验站</h3>
-                <p>ATB <strong>独立开发上线</strong>，自研 <strong>Canvas 分子显微镜、溯源地图、3D NFT 护照与护渔小游戏</strong>。</p>
+                <h3 data-i18n="proj.p8Title">《蔚蓝共生计划》海洋文创交互体验站</h3>
+                <p data-i18n-html="proj.p8Desc">ATB <strong>独立开发上线</strong>，自研 <strong>Canvas 分子显微镜、溯源地图、3D NFT 护照与护渔小游戏</strong>。</p>
                 <div class="project-foot">
-                  <span class="project-tags">独立全栈 · 商业叙事</span>
+                  <span class="project-tags" data-i18n="proj.p8Tags">独立全栈 · 商业叙事</span>
                   <span class="project-foot-actions">
-                    <a class="project-live-link" href="https://jianhaozhouglitch.github.io/Blue-symbiosis/" target="_blank" rel="noopener noreferrer" data-external-link>体验 ↗</a>
-                    <span class="project-more">详情 ↗</span>
+                    <a class="project-live-link" href="https://jianhaozhouglitch.github.io/Blue-symbiosis/" target="_blank" rel="noopener noreferrer" data-external-link data-i18n="proj.liveTry">体验 ↗</a>
+                    <span class="project-more" data-i18n="proj.moreDetail">详情 ↗</span>
                   </span>
                 </div>
               </article>
 
-              <article class="project-card project-card--digital" data-category="digital" data-project-id="moonlight-mod" tabindex="0" role="button" aria-label="查看个人兴趣 Vibe Coding 项目详情：Zhou's Moonlight 安卓远程串流客户端深度重构">
+              <article class="project-card project-card--digital" data-category="digital" data-project-id="moonlight-mod" tabindex="0" role="button" aria-label="查看个人兴趣 Vibe Coding 项目详情：Zhou's Moonlight 安卓远程串流客户端深度重构" data-i18n-aria="proj.p9Card">
                 <div class="project-top">
                   <span class="project-no">09 / ANDROID</span>
-                  <span class="project-badge project-badge--solo">个人 · 独立重构</span>
+                  <span class="project-badge project-badge--solo" data-i18n="proj.p9Badge">个人 · 独立重构</span>
                 </div>
-                <h3>《Zhou's Moonlight》安卓串流客户端重构</h3>
-                <p>用 <strong>Antigravity</strong> 改造开源 Moonlight，重构<strong>三星 One UI</strong> 界面并实现 <strong>1:1 Windows 触控板多指手势</strong>。</p>
+                <h3 data-i18n="proj.p9Title">《Zhou's Moonlight》安卓串流客户端重构</h3>
+                <p data-i18n-html="proj.p9Desc">用 <strong>Antigravity</strong> 改造开源 Moonlight，重构<strong>三星 One UI</strong> 界面并实现 <strong>1:1 Windows 触控板多指手势</strong>。</p>
                 <div class="project-foot">
-                  <span class="project-tags">Antigravity · One UI</span>
-                  <span class="project-more">对比图 ↗</span>
+                  <span class="project-tags" data-i18n="proj.p9Tags">Antigravity · One UI</span>
+                  <span class="project-more" data-i18n="proj.moreCompare">对比图 ↗</span>
                 </div>
               </article>
             </div>
@@ -639,11 +655,11 @@
           <div class="module-left-track">
             <aside class="module-left">
               <div class="dock-stage-headline" aria-hidden="true">
-                <span class="stage-eyebrow">03 / CORE CAPABILITIES</span>
-                <p class="stage-motto">以专业连接细节</p>
-                <p class="stage-desc">实地材质感知<br>CAD / SU / D5 / Revit 全栈工具链<br>BIM 一级认证</p>
+                <span class="stage-eyebrow" data-i18n="skills.stageEyebrow">03 / CORE CAPABILITIES</span>
+                <p class="stage-motto" data-i18n="skills.stageMotto">以专业连接细节</p>
+                <p class="stage-desc" data-i18n-html="skills.stageDesc">实地材质感知<br>CAD / SU / D5 / Revit 全栈工具链<br>BIM 一级认证</p>
                 <button type="button" class="stage-skip-btn" data-dock-skip>
-                  <span>继续下滑 · 查看软件与资质</span>
+                  <span data-i18n="skills.stageSkip">继续下滑 · 查看软件与资质</span>
                   <i>↓</i>
                 </button>
               </div>
@@ -653,10 +669,10 @@
                   <div class="left-card-bg" aria-hidden="true"></div>
                   <div class="dock-slot">
                     <div class="dock-actor">
-                      <div class="visual-box" data-lightbox-src="./assets/char-swatch.png" data-lightbox-caption="03 · 以专业连接细节 — 实地把控室内材质肌理与比例">
+                      <div class="visual-box" data-lightbox-src="./assets/char-swatch.png" data-lightbox-caption="03 · 以专业连接细节 — 实地把控室内材质肌理与比例" data-i18n-caption="skills.char">
                         <div class="char-stage char-stage--swatch" data-char-anim="swatch">
                           <div class="char-warm-backer" aria-hidden="true"></div>
-                          <img class="char-single-img char-motion--swatch" src="./assets/char-swatch.png" alt="手持洞石与木格栅材质样板、三角比例尺和绘图笔细细比对质感的男孩子" width="700" height="938" loading="lazy" decoding="async">
+                          <img class="char-single-img char-motion--swatch" src="./assets/char-swatch.png" alt="手持洞石与木格栅材质样板、三角比例尺和绘图笔细细比对质感的男孩子" data-i18n-alt="skills.char" width="700" height="938" loading="lazy" decoding="async">
                           <svg class="char-fx char-fx--swatch" viewBox="0 0 100 134" aria-hidden="true">
                             <g class="fx-compass-group" transform="translate(72.5, 30.5)">
                               <circle class="fx-compass-ring" cx="0" cy="0" r="15.5" />
@@ -675,9 +691,9 @@
                 </div>
 
                 <div class="left-art-card">
-                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-skills.png" data-lightbox-caption="PLATE 03 · 室内材质样板 — 洞石、木格栅、长虹玻璃与红陶砖">
+                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-skills.png" data-lightbox-caption="PLATE 03 · 室内材质样板 — 洞石、木格栅、长虹玻璃与红陶砖" data-i18n-caption="skills.art">
                     <div class="char-warm-backer" aria-hidden="true"></div>
-                    <img class="compact-illus" src="./assets/illus-skills.png" alt="室内设计师材质样板手绘插画：洞石、木格栅、长虹玻璃、红陶砖与亚麻" width="760" height="1018" loading="lazy" decoding="async">
+                    <img class="compact-illus" src="./assets/illus-skills.png" alt="室内设计师材质样板手绘插画：洞石、木格栅、长虹玻璃、红陶砖与亚麻" data-i18n-alt="skills.art" width="760" height="1018" loading="lazy" decoding="async">
                   </div>
                 </div>
               </div>
@@ -687,15 +703,15 @@
           <div class="module-right">
             <header class="section-banner">
               <div class="banner-left">
-                <span class="chapter-chip">03 / CORE CAPABILITIES</span>
-                <h2>核心技能与资质</h2>
+                <span class="chapter-chip" data-i18n="skills.chapterChip">03 / CORE CAPABILITIES</span>
+                <h2 data-i18n="skills.title">核心技能与资质</h2>
               </div>
-              <p class="banner-summary">商业空间主力工具链与 BIM 一级认证<br>Vibe Coding 数字交互拓展<br>粤 / 普 / 英大湾区三语沟通</p>
+              <p class="banner-summary" data-i18n-html="skills.bannerSummary">商业空间主力工具链与 BIM 一级认证<br>Vibe Coding 数字交互拓展<br>粤 / 普 / 英大湾区三语沟通</p>
             </header>
 
             <div class="core-tools-box">
               <div class="showcase-label">
-                <span>主力空间设计生产力工具</span>
+                <span data-i18n="skills.primaryTitle">主力空间设计生产力工具</span>
                 <small>PRIMARY DESIGN &amp; RENDER STACK</small>
               </div>
 
@@ -703,67 +719,67 @@
                 <div class="tool-card tool-card--prime">
                   <div class="tool-head">
                     <strong>AutoCAD</strong>
-                    <span>平面 / 施工制图</span>
+                    <span data-i18n="skills.t1Sub">平面 / 施工制图</span>
                   </div>
-                  <p>原始平面复核、商业动线布局与平立剖节点制图</p>
+                  <p data-i18n="skills.t1Desc">原始平面复核、商业动线布局与平立剖节点制图</p>
                 </div>
 
                 <div class="tool-card tool-card--prime">
                   <div class="tool-head">
                     <strong>SketchUp</strong>
-                    <span>快速空间建模</span>
+                    <span data-i18n="skills.t2Sub">快速空间建模</span>
                   </div>
-                  <p>46+ 商业饮品门店主力推敲建模与体块深化工具</p>
+                  <p data-i18n="skills.t2Desc">46+ 商业饮品门店主力推敲建模与体块深化工具</p>
                 </div>
 
                 <div class="tool-card tool-card--prime">
                   <div class="tool-head">
                     <strong>D5 Render</strong>
-                    <span>商业照片级渲染</span>
+                    <span data-i18n="skills.t3Sub">商业照片级渲染</span>
                   </div>
-                  <p>高真实感材质灯光表现，助力商业客户快速定稿</p>
+                  <p data-i18n="skills.t3Desc">高真实感材质灯光表现，助力商业客户快速定稿</p>
                 </div>
 
                 <div class="tool-card tool-card--prime">
                   <div class="tool-head">
                     <strong>Enscape</strong>
-                    <span>实时渲染表现</span>
+                    <span data-i18n="skills.t4Sub">实时渲染表现</span>
                   </div>
-                  <p>高频方案迭代与实时光影推敲，缩短沟通周期</p>
+                  <p data-i18n="skills.t4Desc">高频方案迭代与实时光影推敲，缩短沟通周期</p>
                 </div>
 
                 <div class="tool-card tool-card--prime">
                   <div class="tool-head">
                     <strong>Revit</strong>
-                    <span>BIM 信息建模</span>
+                    <span data-i18n="skills.t5Sub">BIM 信息建模</span>
                   </div>
-                  <p>持 BIM 一级证书，获全国及专项 BIM 大赛一/二等奖</p>
+                  <p data-i18n="skills.t5Desc">持 BIM 一级证书，获全国及专项 BIM 大赛一/二等奖</p>
                 </div>
 
                 <div class="tool-card tool-card--prime">
                   <div class="tool-head">
                     <strong>3ds Max</strong>
-                    <span>精细室内三维建模</span>
+                    <span data-i18n="skills.t6Sub">精细室内三维建模</span>
                   </div>
-                  <p>复杂商业展厅、定制家具造型与深化空间表现</p>
+                  <p data-i18n="skills.t6Desc">复杂商业展厅、定制家具造型与深化空间表现</p>
                 </div>
               </div>
 
               <div class="secondary-tools-bar">
                 <div class="sec-tool-group">
-                  <span class="sec-label">拓展渲染与快搭：</span>
+                  <span class="sec-label" data-i18n="skills.secLabel1">拓展渲染与快搭：</span>
                   <span class="sec-pill">Lumion</span>
-                  <span class="sec-pill">酷家乐</span>
+                  <span class="sec-pill" data-i18n="skills.secKjl">酷家乐</span>
                 </div>
                 <div class="sec-tool-group">
-                  <span class="sec-label">后期与方案汇报：</span>
+                  <span class="sec-label" data-i18n="skills.secLabel2">后期与方案汇报：</span>
                   <span class="sec-pill">Photoshop</span>
                   <span class="sec-pill">PowerPoint</span>
                   <span class="sec-pill">Word</span>
                   <span class="sec-pill">Excel</span>
                 </div>
                 <div class="sec-tool-group sec-tool-group--ai">
-                  <span class="sec-label">熟练使用多种 AI 工具：</span>
+                  <span class="sec-label" data-i18n="skills.secLabel3">熟练使用多种 AI 工具：</span>
                   <span class="sec-pill sec-pill--accent">Gemini</span>
                   <span class="sec-pill sec-pill--accent">Antigravity</span>
                   <span class="sec-pill sec-pill--accent">Antigravity IDE</span>
@@ -771,55 +787,55 @@
                   <span class="sec-pill sec-pill--accent">Codex</span>
                   <span class="sec-pill sec-pill--accent">DeepSeek</span>
                   <span class="sec-pill sec-pill--accent">Workbuddy</span>
-                  <span class="sec-note">等</span>
+                  <span class="sec-note" data-i18n="skills.secEtc">等</span>
                 </div>
                 <div class="sec-tool-group sec-tool-group--ai">
-                  <span class="sec-label">AI 协同与数字交互：</span>
-                  <span class="sec-pill sec-pill--accent">Vibe Coding（AI 协同开发）</span>
-                  <span class="sec-pill">HTML / CSS / JS 交互原型</span>
-                  <span class="sec-pill">WebXR / 3DGS 空间展示</span>
-                  <span class="sec-pill">GitHub Pages 部署</span>
+                  <span class="sec-label" data-i18n="skills.secLabel4">AI 协同与数字交互：</span>
+                  <span class="sec-pill sec-pill--accent" data-i18n="skills.secVibe">Vibe Coding（AI 协同开发）</span>
+                  <span class="sec-pill" data-i18n="skills.secProto">HTML / CSS / JS 交互原型</span>
+                  <span class="sec-pill" data-i18n="skills.secWebxr">WebXR / 3DGS 空间展示</span>
+                  <span class="sec-pill" data-i18n="skills.secPages">GitHub Pages 部署</span>
                 </div>
               </div>
             </div>
 
             <div class="credentials-split reveal">
               <article class="cred-card cred-card--dark">
-                <h3 class="cred-title">专业资质认证 <span>CERTIFICATIONS</span></h3>
+                <h3 class="cred-title" data-i18n-html="skills.credHeading">专业资质认证 <span>CERTIFICATIONS</span></h3>
                 <ul class="cred-list">
                   <li class="cred-item--featured">
-                    <span class="cred-seal">重点资质</span>
-                    <strong>BIM 一级证书</strong>
-                    <span>国家级建筑信息模型专业建模技能认证</span>
+                    <span class="cred-seal" data-i18n="skills.credSeal">重点资质</span>
+                    <strong data-i18n="skills.cred1Title">BIM 一级证书</strong>
+                    <span data-i18n="skills.cred1Desc">国家级建筑信息模型专业建模技能认证</span>
                   </li>
                   <li>
-                    <strong>计算机一级证书</strong>
-                    <span>信息处理与综合数字化办公能力认证</span>
+                    <strong data-i18n="skills.cred2Title">计算机一级证书</strong>
+                    <span data-i18n="skills.cred2Desc">信息处理与综合数字化办公能力认证</span>
                   </li>
                 </ul>
               </article>
 
               <article class="cred-card">
-                <h3 class="cred-title">大湾区三语沟通 <span>LANGUAGES</span></h3>
+                <h3 class="cred-title" data-i18n-html="skills.langHeading">大湾区三语沟通 <span>LANGUAGES</span></h3>
                 <ul class="lang-list">
                   <li>
                     <div class="lang-head">
-                      <strong>粤语</strong>
-                      <span class="lang-tag lang-tag--strong">精通 · 母语级</span>
+                      <strong data-i18n="skills.lang1Name">粤语</strong>
+                      <span class="lang-tag lang-tag--strong" data-i18n="skills.lang1Tag">精通 · 母语级</span>
                     </div>
                     <div class="lang-bar"><span style="--level: 98%"></span></div>
                   </li>
                   <li>
                     <div class="lang-head">
-                      <strong>普通话</strong>
-                      <span class="lang-tag">二级乙等 · 标准汇报</span>
+                      <strong data-i18n="skills.lang2Name">普通话</strong>
+                      <span class="lang-tag" data-i18n="skills.lang2Tag">二级乙等 · 标准汇报</span>
                     </div>
                     <div class="lang-bar"><span style="--level: 90%"></span></div>
                   </li>
                   <li>
                     <div class="lang-head">
-                      <strong>英语</strong>
-                      <span class="lang-tag">IELTS 5.5 · 港校全英环境</span>
+                      <strong data-i18n="skills.lang3Name">英语</strong>
+                      <span class="lang-tag" data-i18n="skills.lang3Tag">IELTS 5.5 · 港校全英环境</span>
                     </div>
                     <div class="lang-bar"><span style="--level: 70%"></span></div>
                   </li>
@@ -840,11 +856,11 @@
           <div class="module-left-track">
             <aside class="module-left">
               <div class="dock-stage-headline" aria-hidden="true">
-                <span class="stage-eyebrow">04 / WORK EXPERIENCE</span>
-                <p class="stage-motto">工位方案深化</p>
-                <p class="stage-desc">独立推进 46 家商业饮品门店平面规划、3D 建模与渲染落地</p>
+                <span class="stage-eyebrow" data-i18n="exp.stageEyebrow">04 / WORK EXPERIENCE</span>
+                <p class="stage-motto" data-i18n="exp.stageMotto">工位方案深化</p>
+                <p class="stage-desc" data-i18n="exp.stageDesc">独立推进 46 家商业饮品门店平面规划、3D 建模与渲染落地</p>
                 <button type="button" class="stage-skip-btn" data-dock-skip>
-                  <span>继续下滑 · 查看工作经历</span>
+                  <span data-i18n="exp.stageSkip">继续下滑 · 查看工作经历</span>
                   <i>↓</i>
                 </button>
               </div>
@@ -854,10 +870,10 @@
                   <div class="left-card-bg" aria-hidden="true"></div>
                   <div class="dock-slot">
                     <div class="dock-actor">
-                      <div class="visual-box" data-lightbox-src="./assets/char-desk.png" data-lightbox-caption="04 · 工作经历 — 坐在设计工位操作电脑进行 3D 建模与渲染深化">
+                      <div class="visual-box" data-lightbox-src="./assets/char-desk.png" data-lightbox-caption="04 · 工作经历 — 坐在设计工位操作电脑进行 3D 建模与渲染深化" data-i18n-caption="exp.char">
                         <div class="char-stage char-stage--desk" data-char-anim="desk">
                           <div class="char-warm-backer" aria-hidden="true"></div>
-                          <img class="char-single-img char-desk-img" src="./assets/char-desk.png" alt="坐在木质设计工位前操作电脑键盘鼠标、屏幕呈现3D室内线框模型的男孩子" width="700" height="938" loading="lazy" decoding="async">
+                          <img class="char-single-img char-desk-img" src="./assets/char-desk.png" alt="坐在木质设计工位前操作电脑键盘鼠标、屏幕呈现3D室内线框模型的男孩子" data-i18n-alt="exp.char" width="700" height="938" loading="lazy" decoding="async">
                           <svg class="char-fx char-fx--desk" viewBox="0 0 100 134" aria-hidden="true">
                             <polygon class="fx-screen-glow" points="79.5,27.9 94.0,23.8 90.0,49.0 76.5,47.0" />
                             <g class="fx-cad-lines">
@@ -885,9 +901,9 @@
                 </div>
 
                 <div class="left-art-card">
-                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-experience.png" data-lightbox-caption="PLATE 04 · 商业饮品空间轴测剖面 — 吧台动线与材质落地">
+                  <div class="visual-box left-art-box" data-lightbox-src="./assets/illus-experience.png" data-lightbox-caption="PLATE 04 · 商业饮品空间轴测剖面 — 吧台动线与材质落地" data-i18n-caption="exp.art">
                     <div class="char-warm-backer" aria-hidden="true"></div>
-                    <img class="compact-illus" src="./assets/illus-experience.png" alt="现代精品茶饮店商业空间轴测剖面水彩插画" width="760" height="1018" loading="lazy" decoding="async">
+                    <img class="compact-illus" src="./assets/illus-experience.png" alt="现代精品茶饮店商业空间轴测剖面水彩插画" data-i18n-alt="exp.art" width="760" height="1018" loading="lazy" decoding="async">
                   </div>
                 </div>
               </div>
@@ -897,10 +913,10 @@
           <div class="module-right">
             <header class="section-banner">
               <div class="banner-left">
-                <span class="chapter-chip">04 / WORK EXPERIENCE</span>
-                <h2>工作经历</h2>
+                <span class="chapter-chip" data-i18n="exp.chapterChip">04 / WORK EXPERIENCE</span>
+                <h2 data-i18n="exp.title">工作经历</h2>
               </div>
-              <p class="banner-summary">高频商业门店实战 · 独立负责从需求对接到建模渲染落地全流程</p>
+              <p class="banner-summary" data-i18n="exp.bannerSummary">高频商业门店实战 · 独立负责从需求对接到建模渲染落地全流程</p>
             </header>
 
             <article class="exp-spotlight">
@@ -908,62 +924,62 @@
                 <div>
                   <div class="exp-meta-line">
                     <time class="exp-period">2026.03 — 2026.07</time>
-                    <span class="exp-type-badge">商业连锁空间实战</span>
+                    <span class="exp-type-badge" data-i18n="exp.typeBadge">商业连锁空间实战</span>
                   </div>
-                  <h3 class="exp-company">广州合纵信息发展有限公司</h3>
-                  <p class="exp-role">室内设计师（商业饮品门店全案方向）</p>
+                  <h3 class="exp-company" data-i18n="exp.company">广州合纵信息发展有限公司</h3>
+                  <p class="exp-role" data-i18n="exp.role">室内设计师（商业饮品门店全案方向）</p>
                 </div>
 
-                <div class="exp-hero-stat" aria-label="累计完成46个饮品店设计项目全部落地">
-                  <strong><span data-count="46">46</span><em>个</em></strong>
-                  <span>饮品店项目 100% 落地</span>
+                <div class="exp-hero-stat" aria-label="累计完成46个饮品店设计项目全部落地" data-i18n-aria="exp.heroStat">
+                  <strong><span data-count="46">46</span><em data-i18n="exp.statUnit">个</em></strong>
+                  <span data-i18n="exp.statSub">饮品店项目 100% 落地</span>
                 </div>
               </div>
 
-              <p class="exp-highlight-copy">
+              <p class="exp-highlight-copy" data-i18n-html="exp.highlightCopy">
                 面向高节奏商业餐饮客户，独立负责门店从<strong>前期需求沟通、现场条件研判</strong>到<strong>平面动线规划、3D 建模渲染及多轮微调定稿</strong>的完整闭环，保障全部 46 个门店高效交付落地。
               </p>
 
               <div class="exp-key-tags">
-                <span>客户直接对接</span>
-                <span>吧台动线与坪效优化</span>
-                <span>SketchUp / 3ds Max 建模</span>
-                <span>D5 / Enscape 商业渲染</span>
-                <span>100% 方案落地率</span>
+                <span data-i18n="exp.tag1">客户直接对接</span>
+                <span data-i18n="exp.tag2">吧台动线与坪效优化</span>
+                <span data-i18n="exp.tag3">SketchUp / 3ds Max 建模</span>
+                <span data-i18n="exp.tag4">D5 / Enscape 商业渲染</span>
+                <span data-i18n="exp.tag5">100% 方案落地率</span>
               </div>
             </article>
 
-            <div class="workflow-grid" aria-label="核心工作闭环">
+            <div class="workflow-grid" aria-label="核心工作闭环" data-i18n-aria="exp.workflow">
               <div class="workflow-step">
                 <div class="step-head">
                   <span class="step-no">STEP 01</span>
-                  <h4>需求沟通与现场研判</h4>
+                  <h4 data-i18n="exp.step1Title">需求沟通与现场研判</h4>
                 </div>
-                <p>直接对接客户品牌诉求与预算，结合现场柱网、给排水及原始尺度确立<strong>可执行落地方向</strong>。</p>
+                <p data-i18n-html="exp.step1Desc">直接对接客户品牌诉求与预算，结合现场柱网、给排水及原始尺度确立<strong>可执行落地方向</strong>。</p>
               </div>
 
               <div class="workflow-step">
                 <div class="step-head">
                   <span class="step-no">STEP 02</span>
-                  <h4>吧台操作与客流动线规划</h4>
+                  <h4 data-i18n="exp.step2Title">吧台操作与客流动线规划</h4>
                 </div>
-                <p>围绕饮品出餐效率与点单取餐体验，科学切分<strong>水吧设备区、后厨储藏与客座停留区</strong>。</p>
+                <p data-i18n-html="exp.step2Desc">围绕饮品出餐效率与点单取餐体验，科学切分<strong>水吧设备区、后厨储藏与客座停留区</strong>。</p>
               </div>
 
               <div class="workflow-step">
                 <div class="step-head">
                   <span class="step-no">STEP 03</span>
-                  <h4>三维空间建模与照片级渲染</h4>
+                  <h4 data-i18n="exp.step3Title">三维空间建模与照片级渲染</h4>
                 </div>
-                <p>高效输出<strong>精准三维空间模型与材质灯光效果图</strong>，直观呈现门头视觉识别度与室内氛围。</p>
+                <p data-i18n-html="exp.step3Desc">高效输出<strong>精准三维空间模型与材质灯光效果图</strong>，直观呈现门头视觉识别度与室内氛围。</p>
               </div>
 
               <div class="workflow-step">
                 <div class="step-head">
                   <span class="step-no">STEP 04</span>
-                  <h4>高频反馈迭代与落地交付</h4>
+                  <h4 data-i18n="exp.step4Title">高频反馈迭代与落地交付</h4>
                 </div>
-                <p>快速响应客户修改意见与现场施工配合，精细调整立面与材质节点，达成 <strong>46 店全数落地</strong>。</p>
+                <p data-i18n-html="exp.step4Desc">快速响应客户修改意见与现场施工配合，精细调整立面与材质节点，达成 <strong>46 店全数落地</strong>。</p>
               </div>
             </div>
           </div>
@@ -978,28 +994,28 @@
       <div class="container">
         <div class="contact-card reveal">
           <div class="contact-copy">
-            <span class="contact-eyebrow">05 / READY FOR NEXT SPACE</span>
-            <h2 class="contact-title">期待加入您的团队，<br>共同打造下一个落地的理想空间</h2>
-            <p class="contact-note">
+            <span class="contact-eyebrow" data-i18n="contact.eyebrow">05 / READY FOR NEXT SPACE</span>
+            <h2 class="contact-title" data-i18n-html="contact.title">期待加入您的团队，<br>共同打造下一个落地的理想空间</h2>
+            <p class="contact-note" data-i18n-html="contact.note">
               目前正在积极寻找<strong>室内设计师 / 商业空间设计师</strong>岗位机会。如需查阅<strong>完整高清作品集 PDF、饮品店及展厅效果图集</strong>或预约面试沟通，欢迎随时来信联系。
             </p>
           </div>
 
           <div class="contact-panel">
             <div class="email-box">
-              <span class="email-label">DIRECT EMAIL · 联系邮箱</span>
+              <span class="email-label" data-i18n="contact.emailLabel">DIRECT EMAIL · 联系邮箱</span>
               <a class="email-address" href="mailto:jianhaozhou930@gmail.com">jianhaozhou930@gmail.com</a>
             </div>
             <div class="contact-buttons">
-              <a class="btn-copper" href="mailto:jianhaozhou930@gmail.com?subject=%E9%9D%A2%E8%AF%95%E9%82%80%E7%BA%A6%20-%20%E5%91%A8%E5%81%A5%E8%B1%AA%EF%BC%88%E5%AE%A4%E5%86%85%E8%AE%BE%E8%AE%A1%E5%B8%88%EF%BC%89">
-                <span>发送面试邀约邮件</span>
+              <a class="btn-copper" data-i18n-href="mailto.interview" href="mailto:jianhaozhou930@gmail.com?subject=%E9%9D%A2%E8%AF%95%E9%82%80%E7%BA%A6%20-%20%E5%91%A8%E5%81%A5%E8%B1%AA%EF%BC%88%E5%AE%A4%E5%86%85%E8%AE%BE%E8%AE%A1%E5%B8%88%EF%BC%89">
+                <span data-i18n="contact.btnInvite">发送面试邀约邮件</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
               </a>
               <button type="button" class="btn-dark-ghost" data-copy-email="jianhaozhou930@gmail.com">
-                <span>一键复制邮箱</span>
+                <span data-i18n="contact.btnCopy">一键复制邮箱</span>
               </button>
               <button type="button" class="btn-dark-ghost" data-print-cv>
-                <span>导出 / 打印 PDF 简历</span>
+                <span data-i18n="contact.btnPdf">导出 / 打印 PDF 简历</span>
               </button>
             </div>
           </div>
@@ -1007,12 +1023,12 @@
 
         <footer class="colophon">
           <div class="colophon-left">
-            <strong>周健豪</strong>
-            <span>室内设计师 · 46+ 商业空间落地实践</span>
+            <strong data-i18n="contact.footerName">周健豪</strong>
+            <span data-i18n="contact.footerRole">室内设计师 · 46+ 商业空间落地实践</span>
           </div>
           <div class="colophon-right">
-            <span>香港岭南大学 ATB 硕士在读 · 广州软件学院环境设计学士</span>
-            <a class="back-top" href="#home">返回顶部 ↑</a>
+            <span data-i18n="contact.footerEdu">香港岭南大学 ATB 硕士在读 · 广州软件学院环境设计学士</span>
+            <a class="back-top" href="#home" data-i18n="contact.backTop">返回顶部 ↑</a>
           </div>
         </footer>
       </div>
@@ -1029,21 +1045,21 @@
           <span class="modal-eyebrow" id="modalEyebrow">01 / EXHIBITION DESIGN</span>
           <span class="modal-badge" id="modalBadge">省赛二等奖</span>
         </div>
-        <button type="button" class="modal-close" id="modalClose" aria-label="关闭项目详情">✕</button>
+        <button type="button" class="modal-close" id="modalClose" aria-label="关闭项目详情" data-i18n-aria="modal.close">✕</button>
       </div>
       <h3 class="modal-title" id="modalTitle"></h3>
       <p class="modal-summary" id="modalSummary"></p>
 
       <div class="modal-grid">
         <div class="modal-block">
-          <h4>项目定位与设计要点</h4>
+          <h4 data-i18n="modal.pointsHeading">项目定位与设计要点</h4>
           <ul class="modal-points" id="modalPoints"></ul>
         </div>
         <div class="modal-block">
-          <h4>核心方法与软件应用</h4>
+          <h4 data-i18n="modal.toolsHeading">核心方法与软件应用</h4>
           <div class="modal-tools" id="modalTools"></div>
           <div class="modal-outcome-box">
-            <span>项目成果</span>
+            <span data-i18n="modal.outcomeLabel">项目成果</span>
             <strong id="modalOutcome"></strong>
           </div>
         </div>
@@ -1052,19 +1068,19 @@
       <div class="modal-media-section" id="modalMediaSection" hidden>
         <div class="modal-media-head">
           <h4 id="modalMediaHeading">荣誉证书与成果附件</h4>
-          <span>点击图片可全屏放大查看</span>
+          <span data-i18n="modal.mediaHint">点击图片可全屏放大查看</span>
         </div>
         <div class="modal-media-grid" id="modalMediaGrid"></div>
       </div>
 
       <div class="modal-foot">
         <div class="modal-nav-btns">
-          <button type="button" class="btn-ghost" id="modalPrev">← 上一个项目</button>
-          <button type="button" class="btn-ghost" id="modalNext">下一个项目 →</button>
+          <button type="button" class="btn-ghost" id="modalPrev" data-i18n="modal.prev">← 上一个项目</button>
+          <button type="button" class="btn-ghost" id="modalNext" data-i18n="modal.next">下一个项目 →</button>
         </div>
         <div class="modal-cta-group">
           <a class="modal-live-btn" id="modalLiveLink" target="_blank" rel="noopener noreferrer" hidden>在线体验项目 ↗</a>
-          <a class="modal-portfolio-link" href="mailto:jianhaozhou930@gmail.com?subject=%E7%B4%A2%E5%8F%96%E5%AE%8C%E6%95%B4%E4%BD%9C%E5%93%81%E9%9B%86%20-%20%E5%91%A8%E5%81%A5%E8%B1%AA">
+          <a class="modal-portfolio-link" data-i18n-href="mailto.portfolio" data-i18n="modal.portfolioLink" href="mailto:jianhaozhou930@gmail.com?subject=%E7%B4%A2%E5%8F%96%E5%AE%8C%E6%95%B4%E4%BD%9C%E5%93%81%E9%9B%86%20-%20%E5%91%A8%E5%81%A5%E8%B1%AA">
             邮件索取完整图纸与作品集 ↗
           </a>
         </div>
@@ -1074,8 +1090,8 @@
   </div>
 
   <!-- Illustration Lightbox Modal -->
-  <div class="lightbox-backdrop" id="lightboxModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="插画高清预览">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭预览">✕</button>
+  <div class="lightbox-backdrop" id="lightboxModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="插画高清预览" data-i18n-aria="lightbox.dialog">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭预览" data-i18n-aria="lightbox.close">✕</button>
     <figure class="lightbox-figure">
       <img id="lightboxImg" src="" alt="">
       <figcaption id="lightboxCaption"></figcaption>
@@ -1085,6 +1101,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./i18n.js" defer></script>
   <script src="./main.js" defer></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   /* ------------------------------------------------------------------------
      Project Data (Ordered 01 -> 09 Matching Project Card Grid Order)
      ------------------------------------------------------------------------ */
-  var PROJECTS = [
+  var DEFAULT_PROJECTS = [
     {
       id: "ncda",
       eyebrow: "01 / EXHIBITION DESIGN",
@@ -234,6 +234,17 @@
       ]
     }
   ];
+
+  var PROJECTS = DEFAULT_PROJECTS;
+
+  var uiText = {
+    toastCopied: "已复制邮箱：",
+    toastCopyFallback: "请手动复制邮箱：",
+    modalMediaDefaultHeading: "荣誉证书与成果附件",
+    modalMediaAriaPrefix: "点击放大查看：",
+    modalLiveDefaultLabel: "在线体验项目 ↗",
+    puzzleFinaleHudText: "周健豪 · 个人简历总览"
+  };
 
   /* ------------------------------------------------------------------------
      DOM References & Layout Cache
@@ -631,7 +642,7 @@
 
       g.font = "600 16px " + FONT_SERIF;
       g.fillStyle = "rgba(21, 32, 28, 0.28)";
-      g.fillText(piece.meta.label, piece.cx, piece.cy + 24);
+      g.fillText(piece.meta.label, piece.cx, piece.cy + 24, PZ_CW - 48);
     }
   }
 
@@ -753,27 +764,28 @@
     g.stroke();
 
     var blockTop = midY - 82;
+    var maxTextW = meta.img ? Math.max(150, sw - Math.min(116, sw * 0.36) - 14) : Math.max(165, sw - 126);
     g.textAlign = "left";
     g.textBaseline = "alphabetic";
 
     // Auto-fitted dark chapter chip
     g.font = "600 11px " + FONT_MONO;
-    var chipW = Math.ceil(g.measureText(meta.eyebrow).width) + 24;
+    var chipW = Math.min(Math.ceil(g.measureText(meta.eyebrow).width) + 24, sw - 8);
     drawRoundedRectPath(g, sx, blockTop, chipW, 23, 5);
     g.fillStyle = "#162621";
     g.fill();
     g.fillStyle = "#e8845d";
-    g.fillText(meta.eyebrow, sx + 11, blockTop + 15.5);
+    g.fillText(meta.eyebrow, sx + 11, blockTop + 15.5, chipW - 20);
 
     // Chapter serif title
     g.font = "700 23px " + FONT_SERIF;
     g.fillStyle = "#15201c";
-    g.fillText(meta.label, sx, blockTop + 60);
+    g.fillText(meta.label, sx, blockTop + 60, maxTextW);
 
     // Accent divider line
     g.beginPath();
     g.moveTo(sx, blockTop + 76);
-    g.lineTo(sx + 148, blockTop + 76);
+    g.lineTo(sx + Math.min(148, maxTextW), blockTop + 76);
     g.strokeStyle = meta.accent;
     g.globalAlpha = 0.75;
     g.lineWidth = 2;
@@ -783,11 +795,11 @@
     // Subtitle
     g.font = "500 11.8px " + FONT_SANS;
     g.fillStyle = "#33403b";
-    g.fillText(meta.sub, sx, blockTop + 102);
+    g.fillText(meta.sub, sx, blockTop + 102, maxTextW);
 
     // Auto-fitted highlight badge pill
     g.font = "600 11.5px " + FONT_SANS;
-    var badgeW = Math.ceil(g.measureText(meta.badge).width) + 28;
+    var badgeW = Math.min(Math.ceil(g.measureText(meta.badge).width) + 28, sw - 8);
     drawRoundedRectPath(g, sx, blockTop + 122, badgeW, 27, 13.5);
     g.fillStyle = "rgba(255, 255, 255, 0.80)";
     g.fill();
@@ -795,7 +807,7 @@
     g.lineWidth = 1;
     g.stroke();
     g.fillStyle = "#9f401d";
-    g.fillText(meta.badge, sx + 14, blockTop + 139.5);
+    g.fillText(meta.badge, sx + 14, blockTop + 139.5, badgeW - 24);
 
     // Inner bright bevel highlight
     g.strokeStyle = "rgba(255, 255, 255, 0.72)";
@@ -1503,7 +1515,7 @@
       if (puzzleHudCount && puzzleHudText && activeBridge) {
         var meta = PUZZLE_META[activeBridge.idx];
         var nextCount = isFinaleActive ? "6 / 6" : ((activeBridge.idx + 1) + " / 6");
-        var nextText = isFinaleActive ? "周健豪 · 个人简历总览" : meta.label;
+        var nextText = isFinaleActive ? uiText.puzzleFinaleHudText : meta.label;
         if (lastHudCount !== nextCount) {
           puzzleHudCount.textContent = nextCount;
           lastHudCount = nextCount;
@@ -2213,7 +2225,7 @@
     if (modalMediaSection && modalMediaGrid) {
       modalMediaGrid.innerHTML = "";
       if (modalMediaHeading) {
-        modalMediaHeading.textContent = p.mediaTitle || "荣誉证书与成果附件";
+        modalMediaHeading.textContent = p.mediaTitle || uiText.modalMediaDefaultHeading;
       }
       if (p.media && p.media.length) {
         p.media.forEach(function (item) {
@@ -2221,7 +2233,7 @@
           card.className = "modal-media-card";
           card.setAttribute("tabindex", "0");
           card.setAttribute("role", "button");
-          card.setAttribute("aria-label", "点击放大查看：" + (item.caption || item.alt || p.title));
+          card.setAttribute("aria-label", uiText.modalMediaAriaPrefix + (item.caption || item.alt || p.title));
 
           var img = document.createElement("img");
           img.src = item.src;
@@ -2271,7 +2283,7 @@
     if (modalLiveLink) {
       if (p.liveUrl) {
         modalLiveLink.href = p.liveUrl;
-        modalLiveLink.textContent = p.liveLabel || "在线体验项目 ↗";
+        modalLiveLink.textContent = p.liveLabel || uiText.modalLiveDefaultLabel;
         modalLiveLink.hidden = false;
       } else {
         modalLiveLink.removeAttribute("href");
@@ -2411,7 +2423,7 @@
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        showToast("已复制邮箱：" + text);
+        showToast(uiText.toastCopied + text);
       }).catch(function () {
         fallbackCopy(text);
       });
@@ -2430,12 +2442,211 @@
     ta.select();
     try {
       document.execCommand("copy");
-      showToast("已复制邮箱：" + text);
+      showToast(uiText.toastCopied + text);
     } catch (err) {
-      showToast("请手动复制邮箱：" + text);
+      showToast(uiText.toastCopyFallback + text);
     }
     document.body.removeChild(ta);
   }
+
+  /* ------------------------------------------------------------------------
+     9b. Trilingual Switcher Engine (zh-Hans / zh-Hant HK / English)
+     ------------------------------------------------------------------------ */
+  var I18N = window.CV_I18N || null;
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll("[data-lang-btn]"));
+  var currentLang = "zh-Hans";
+  var tcFontLoaded = false;
+
+  function ensureTraditionalFont() {
+    if (tcFontLoaded || !document.head || typeof document.createElement !== "function") return;
+    tcFontLoaded = true;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&display=swap";
+    link.onload = function () {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { runResizeImmediate(true); });
+      } else {
+        runResizeImmediate(true);
+      }
+    };
+    document.head.appendChild(link);
+  }
+
+  function detectInitialLang() {
+    if (!I18N) return "zh-Hans";
+    try {
+      if (window.location && window.location.search) {
+        var m = window.location.search.match(/[?&]lang=([^&#]+)/i);
+        if (m && m[1]) {
+          return I18N.normalize(decodeURIComponent(m[1]));
+        }
+      }
+    } catch (_) {}
+    try {
+      if (window.localStorage) {
+        var saved = window.localStorage.getItem("cv_lang");
+        if (saved) return I18N.normalize(saved);
+      }
+    } catch (_) {}
+    return I18N.defaultLang || "zh-Hans";
+  }
+
+  function applyLanguage(rawCode, opts) {
+    if (!I18N || !I18N.langs) return;
+    var options = opts || {};
+    var code = I18N.normalize(rawCode);
+    var pack = I18N.langs[code] || I18N.langs["zh-Hans"];
+    if (!pack) return;
+    currentLang = code;
+
+    if (code === "zh-Hant") {
+      ensureTraditionalFont();
+    }
+
+    if (document.documentElement) {
+      if (typeof document.documentElement.setAttribute === "function") {
+        document.documentElement.setAttribute("lang", pack.htmlLang || code);
+        document.documentElement.setAttribute("data-lang", code);
+      }
+    }
+
+    if (pack.meta) {
+      if (pack.meta.title) document.title = pack.meta.title;
+      var descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta && pack.meta.description) descMeta.setAttribute("content", pack.meta.description);
+      var ogTitleMeta = document.querySelector('meta[property="og:title"]');
+      if (ogTitleMeta && pack.meta.ogTitle) ogTitleMeta.setAttribute("content", pack.meta.ogTitle);
+      var ogDescMeta = document.querySelector('meta[property="og:description"]');
+      if (ogDescMeta && pack.meta.ogDescription) ogDescMeta.setAttribute("content", pack.meta.ogDescription);
+    }
+
+    if (pack.ui) {
+      uiText = {
+        toastCopied: pack.ui.toastCopied || uiText.toastCopied,
+        toastCopyFallback: pack.ui.toastCopyFallback || uiText.toastCopyFallback,
+        modalMediaDefaultHeading: pack.ui.modalMediaDefaultHeading || uiText.modalMediaDefaultHeading,
+        modalMediaAriaPrefix: pack.ui.modalMediaAriaPrefix || uiText.modalMediaAriaPrefix,
+        modalLiveDefaultLabel: pack.ui.modalLiveDefaultLabel || uiText.modalLiveDefaultLabel,
+        puzzleFinaleHudText: pack.ui.puzzleFinaleHudText || uiText.puzzleFinaleHudText
+      };
+    }
+
+    if (pack.fonts) {
+      if (pack.fonts.serif) FONT_SERIF = pack.fonts.serif;
+      if (pack.fonts.sans) FONT_SANS = pack.fonts.sans;
+    }
+
+    PROJECTS = (pack.projects && pack.projects.length) ? pack.projects : DEFAULT_PROJECTS;
+
+    if (pack.puzzle && pack.puzzle.length === PUZZLE_META.length) {
+      for (var pIdx = 0; pIdx < PUZZLE_META.length; pIdx++) {
+        var pm = pack.puzzle[pIdx];
+        if (!pm) continue;
+        if (pm.eyebrow) PUZZLE_META[pIdx].eyebrow = pm.eyebrow;
+        if (pm.label) PUZZLE_META[pIdx].label = pm.label;
+        if (pm.sub) PUZZLE_META[pIdx].sub = pm.sub;
+        if (pm.badge) PUZZLE_META[pIdx].badge = pm.badge;
+      }
+    }
+
+    if (pack.text) {
+      Array.prototype.slice.call(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (key && Object.prototype.hasOwnProperty.call(pack.text, key)) {
+          el.textContent = pack.text[key];
+        }
+      });
+    }
+
+    if (pack.html) {
+      Array.prototype.slice.call(document.querySelectorAll("[data-i18n-html]")).forEach(function (el) {
+        var key = el.getAttribute("data-i18n-html");
+        if (key && Object.prototype.hasOwnProperty.call(pack.html, key)) {
+          el.innerHTML = pack.html[key];
+        }
+      });
+    }
+
+    if (pack.aria) {
+      Array.prototype.slice.call(document.querySelectorAll("[data-i18n-aria]")).forEach(function (el) {
+        var key = el.getAttribute("data-i18n-aria");
+        if (key && Object.prototype.hasOwnProperty.call(pack.aria, key)) {
+          el.setAttribute("aria-label", pack.aria[key]);
+        }
+      });
+    }
+
+    if (pack.title) {
+      Array.prototype.slice.call(document.querySelectorAll("[data-i18n-title]")).forEach(function (el) {
+        var key = el.getAttribute("data-i18n-title");
+        if (key && Object.prototype.hasOwnProperty.call(pack.title, key)) {
+          el.setAttribute("title", pack.title[key]);
+        }
+      });
+    }
+
+    if (pack.alt) {
+      Array.prototype.slice.call(document.querySelectorAll("[data-i18n-alt]")).forEach(function (el) {
+        var key = el.getAttribute("data-i18n-alt");
+        if (key && Object.prototype.hasOwnProperty.call(pack.alt, key)) {
+          el.setAttribute("alt", pack.alt[key]);
+        }
+      });
+    }
+
+    if (pack.caption) {
+      Array.prototype.slice.call(document.querySelectorAll("[data-i18n-caption]")).forEach(function (el) {
+        var key = el.getAttribute("data-i18n-caption");
+        if (key && Object.prototype.hasOwnProperty.call(pack.caption, key)) {
+          el.setAttribute("data-lightbox-caption", pack.caption[key]);
+        }
+      });
+    }
+
+    if (pack.href) {
+      Array.prototype.slice.call(document.querySelectorAll("[data-i18n-href]")).forEach(function (el) {
+        var key = el.getAttribute("data-i18n-href");
+        if (key && Object.prototype.hasOwnProperty.call(pack.href, key)) {
+          el.setAttribute("href", pack.href[key]);
+        }
+      });
+    }
+
+    langBtns.forEach(function (btn) {
+      var match = btn.getAttribute("data-lang-btn") === code;
+      btn.classList.toggle("is-active", match);
+      btn.setAttribute("aria-pressed", match ? "true" : "false");
+    });
+
+    lastHudText = "";
+
+    if (projectModal && projectModal.classList.contains("is-open")) {
+      renderProjectModal(activeProjectIndex);
+    }
+
+    if (options.persist !== false) {
+      try {
+        if (window.localStorage) window.localStorage.setItem("cv_lang", code);
+      } catch (_) {}
+    }
+
+    if (options.syncLayout !== false) {
+      runResizeImmediate(true);
+    }
+  }
+
+  langBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var nextLang = btn.getAttribute("data-lang-btn");
+      if (!nextLang || nextLang === currentLang) return;
+      applyLanguage(nextLang, { persist: true, syncLayout: true });
+    });
+  });
+
+  window.setPortfolioLang = function (code) {
+    applyLanguage(code, { persist: true, syncLayout: true });
+  };
 
   Array.prototype.slice.call(document.querySelectorAll("[data-copy-email]")).forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -2543,6 +2754,18 @@
   // Re-render HiDPI puzzle piece typography & re-measure layout once web fonts finish loading
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () { runResizeImmediate(true); });
+  }
+
+  // Apply saved or URL-specified language before initial layout & HiDPI puzzle sprite build
+  var initialLang = detectInitialLang();
+  if (I18N && initialLang !== "zh-Hans") {
+    applyLanguage(initialLang, { persist: false, syncLayout: false });
+  } else {
+    langBtns.forEach(function (btn) {
+      var match = btn.getAttribute("data-lang-btn") === "zh-Hans";
+      btn.classList.toggle("is-active", match);
+      btn.setAttribute("aria-pressed", match ? "true" : "false");
+    });
   }
 
   rebuildAllMetrics();

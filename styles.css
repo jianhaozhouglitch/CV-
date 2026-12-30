@@ -59,6 +59,68 @@
   --radius-lg: 20px;
 }
 
+/* Language-Specific Editorial Typography Refinements */
+html[lang="zh-Hant"] {
+  --serif: "Noto Serif TC", "Noto Serif SC", "Cormorant Garamond", "PingFang HK", "Songti TC", "PMingLiU", Georgia, serif;
+  --sans: "Inter", "PingFang HK", "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html[lang="en"] {
+  --serif: "Cormorant Garamond", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html[lang="en"] body {
+  line-height: 1.60;
+}
+
+html[lang="en"] .brand-name {
+  letter-spacing: 0.02em;
+  font-size: 19px;
+}
+
+html[lang="en"] .main-nav {
+  gap: clamp(10px, 1.5vw, 22px);
+}
+
+html[lang="en"] .main-nav a {
+  letter-spacing: 0.01em;
+  font-size: 12.5px;
+}
+
+html[lang="en"] .stage-motto {
+  letter-spacing: 0.01em;
+  font-size: clamp(34px, 4.2vw, 54px);
+  line-height: 1.08;
+}
+
+html[lang="en"] .hero-name {
+  letter-spacing: -0.01em;
+}
+
+html[lang="en"] .section-banner h2 {
+  letter-spacing: 0.01em;
+}
+
+html[lang="en"] .project-card h3 {
+  font-size: 14.5px;
+  line-height: 1.32;
+}
+
+html[lang="en"] .project-card p {
+  font-size: 12px;
+  line-height: 1.52;
+}
+
+html[lang="en"] .kpi-num em {
+  margin-left: 5px;
+  font-size: 0.52em;
+}
+
+html[lang="en"] .contact-title {
+  letter-spacing: 0.005em;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -469,6 +531,54 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   pointer-events: none;
 }
 
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  min-width: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.lang-btn:hover {
+  color: var(--copper);
+  background: rgba(200, 90, 50, 0.08);
+}
+
+.lang-btn.is-active {
+  background: var(--dark-card);
+  color: var(--dark-ink);
+}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -595,7 +705,7 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   font-weight: 600;
 }
 
-.mobile-nav a span {
+.mobile-nav a > span:first-child {
   font-family: var(--mono);
   font-size: 11px;
   color: var(--copper);
@@ -608,7 +718,38 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   gap: 10px;
 }
 
-.mobile-drawer-actions button {
+.mobile-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid var(--line);
+}
+
+.mobile-lang-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.lang-switcher--drawer {
+  height: 36px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.lang-switcher--drawer .lang-btn {
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+.mobile-drawer-actions > button {
   width: 100%;
   height: 44px;
 }
@@ -2146,7 +2287,7 @@ body.is-scrolling .fx-drop-guide {
   transition: all 0.24s var(--ease-out-expo);
 }
 
-.filter-btn span {
+.filter-btn > span:last-child {
   font-family: var(--mono);
   font-size: 10.5px;
   opacity: 0.65;
@@ -2164,7 +2305,7 @@ body.is-scrolling .fx-drop-guide {
   color: var(--dark-ink);
 }
 
-.filter-btn.is-active span {
+.filter-btn.is-active > span:last-child {
   color: var(--copper-bright);
   opacity: 1;
 }
@@ -3215,6 +3356,13 @@ body.is-scrolling .fx-drop-guide {
 }
 
 @media (max-width: 1120px) {
+  .topbar {
+    gap: 12px;
+  }
+  .btn-ghost,
+  .btn-solid {
+    padding: 0 11px;
+  }
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3264,6 +3412,22 @@ body.is-scrolling .fx-drop-guide {
 }
 
 @media (max-width: 680px) {
+  .topbar {
+    gap: 10px;
+  }
+
+  .topbar .lang-switcher {
+    height: 30px;
+    padding: 2px;
+  }
+
+  .topbar .lang-btn {
+    height: 24px;
+    min-width: 24px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
   .drafting-axis {
     display: none;
   }
@@ -3387,6 +3551,23 @@ body.is-scrolling .fx-drop-guide {
   .hero-actions .btn-email-chip {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar {
+    padding: 0 14px;
+    gap: 8px;
+  }
+
+  html[lang="en"] .brand-name {
+    font-size: 15.5px;
+  }
+
+  .topbar .lang-btn {
+    min-width: 22px;
+    padding: 0 6px;
+    font-size: 10.5px;
   }
 }
 
