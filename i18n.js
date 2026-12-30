@@ -259,8 +259,8 @@
       },
       html: {
         "home.heroName": '周健豪 <span class="hero-en">JIANHAO ZHOU</span>',
-        "home.heroRole": "专注<strong>商业饮品空间</strong>与<strong>存量改造</strong> · 全流程方案落地设计师",
-        "home.heroLead": "贯通<strong>客户沟通 → 现场实测 → 平面动线 → 3D 建模与渲染定稿</strong>全链路。兼具 <strong>46 个商业饮品门店 100% 落地经验</strong>、<strong>商业展厅与公区改造实战</strong>及 <strong>BIM 一级正向建模能力</strong>，融合港校商业与设计视野，高效打造高坪效、强识别度的真实落地空间。",
+        "home.heroRole": "室内设计师 · <strong>商业门店落地</strong>与<strong>空间改造</strong>",
+        "home.heroLead": "本科读环境设计（室内方向），现于香港岭南大学读研。曾独立完成 <strong>46 家商业饮品店</strong>从需求沟通、平面布局到建模渲染的全程落地，也做过展厅办公与校园公区改造，持 <strong>BIM 一级证书</strong>，粤普英三语工作。对我来说，好方案不只是效果图好看，更要现场尺寸准、动线顺手、能踏实做出来。",
         "home.kpi1Sub": "商业饮品店 <strong>100% 落地</strong> · 独立推进平面规划、3D 建模与渲染定稿",
         "home.kpi2Sub": "小别墅 BIM <strong>一等奖</strong> · ICAD <strong>国际银奖</strong> · 全国/省赛二等奖",
         "home.kpi3Sub": "<strong>香港岭南大学 ATB</strong> · 广州软件学院环境设计学士（获<strong>优秀毕业设计</strong>）",
@@ -609,8 +609,8 @@
       },
       html: {
         "home.heroName": '周健豪 <span class="hero-en">JIANHAO ZHOU</span>',
-        "home.heroRole": "專注<strong>商業飲品空間</strong>與<strong>存量改造</strong> · 全流程方案落地設計師",
-        "home.heroLead": "貫通<strong>客戶溝通 → 現場實測 → 平面動線 → 3D 建模與渲染定稿</strong>全鏈路。兼具 <strong>46 個商業飲品門店 100% 落地經驗</strong>、<strong>商業展廳與公區改造實戰</strong>及 <strong>BIM 一級正向建模能力</strong>，融合港校商業與設計視野，高效打造高坪效、強識別度的真實落地空間。",
+        "home.heroRole": "室內設計師 · <strong>商業門店落地</strong>與<strong>空間改造</strong>",
+        "home.heroLead": "本科修讀環境設計（室內方向），現於香港嶺南大學讀研。曾獨立完成 <strong>46 間商業飲品店</strong>由需求溝通、平面佈局到建模渲染的全程落地，亦做過展廳辦公與校園公區改造，持 <strong>BIM 一級證書</strong>，可流暢以粵語、普通話及英語工作。對我而言，好方案不止於效果圖好看，更要現場尺寸準確、動線順手、能踏實做出來。",
         "home.kpi1Sub": "商業飲品店 <strong>100% 落地</strong> · 獨立推進平面規劃、3D 建模與渲染定稿",
         "home.kpi2Sub": "小別墅 BIM <strong>一等獎</strong> · ICAD <strong>國際銀獎</strong> · 全國／省賽二等獎",
         "home.kpi3Sub": "<strong>香港嶺南大學 ATB</strong> · 廣州軟件學院環境設計學士（獲<strong>優秀畢業設計</strong>）",
@@ -1089,8 +1089,8 @@
       },
       html: {
         "home.heroName": 'Jianhao Zhou <span class="hero-en">周健豪</span>',
-        "home.heroRole": "<strong>Commercial Beverage Spaces</strong> &amp; <strong>Adaptive Renovation</strong> · End-to-End Interior Designer",
-        "home.heroLead": "Bridging <strong>client briefs → site measurement → circulation planning → 3D modeling &amp; final renders</strong>. Combining <strong>46 built commercial beverage stores (100% delivery)</strong>, <strong>showroom &amp; public-space renovations</strong>, and <strong>BIM Level 1 precision modeling</strong>—bringing Hong Kong interdisciplinary business perspective to craft high-efficiency, buildable commercial interiors.",
+        "home.heroRole": "Interior Designer · <strong>Commercial Retail</strong> &amp; <strong>Spatial Renovation</strong>",
+        "home.heroLead": "Trained in Environmental Design (Interior) and currently pursuing my Master's at Lingnan University, Hong Kong. I have independently taken <strong>46 commercial beverage stores</strong> from client brief and floor planning through 3D modeling and rendering—every single one built—alongside showroom, office, and campus renovations. I hold a <strong>BIM Level 1 certificate</strong> and work fluently across Cantonese, Mandarin, and English. To me, good design isn't just about a pretty render; dimensions have to be exact, the flow has to work, and it has to get built right.",
         "home.kpi1Sub": "<strong>100% built</strong> commercial beverage stores · end-to-end layout, 3D modeling &amp; render sign-off",
         "home.kpi2Sub": "Villa BIM <strong>1st Prize</strong> · ICAD <strong>Int'l Silver</strong> · National &amp; Provincial 2nd Prizes",
         "home.kpi3Sub": "<strong>Lingnan Univ. HK (ATB)</strong> · B.A. Environmental Design, SEIG (<strong>Outstanding Thesis</strong>)",
