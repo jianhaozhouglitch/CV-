@@ -892,6 +892,9 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
   min-width: 0;
   padding-top: var(--dock-runway);
   min-height: calc(var(--dock-runway) + 100svh - 108px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .dock-section.is-dock-animating .module-right,
@@ -906,12 +909,6 @@ body.is-measuring .puzzle-stage-wrap > .section > .container {
 
 .dock-section.is-dock-animating .dock-actor {
   will-change: transform;
-}
-
-#home .module-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
 /* Fullscreen Opening Stage Headline (Controlled directly on compositor by JS — zero CSS var cascade!) */
@@ -2264,13 +2261,13 @@ body.is-scrolling .fx-drop-guide {
 }
 
 /* --------------------------------------------------------------------------
-   03 / Selected Projects (Compact 3x3 Architectural Bento Matrix)
+   03 / Selected Projects (Balanced 3x2 Architectural Bento Matrix)
    -------------------------------------------------------------------------- */
 .project-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 .filter-btn {
@@ -2313,7 +2310,7 @@ body.is-scrolling .fx-drop-guide {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 16px;
 }
 
 .project-grid.is-filtered-pair {
@@ -2324,8 +2321,8 @@ body.is-scrolling .fx-drop-guide {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 174px;
-  padding: 15px 16px 14px;
+  min-height: 204px;
+  padding: 18px 18px 15px;
   border-radius: var(--radius-md);
   background: var(--card);
   border: 1px solid rgba(255, 255, 255, 0.85);
@@ -2428,18 +2425,18 @@ body.is-scrolling .fx-drop-guide {
 
 .project-card h3 {
   font-family: var(--serif);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.38;
-  margin-bottom: 6px;
+  line-height: 1.4;
+  margin-bottom: 8px;
   color: var(--ink);
 }
 
 .project-card p {
-  font-size: 12px;
-  line-height: 1.62;
+  font-size: 12.5px;
+  line-height: 1.66;
   color: var(--muted);
-  margin-bottom: 11px;
+  margin-bottom: 14px;
   flex-grow: 1;
   display: -webkit-box;
   -webkit-line-clamp: 3;

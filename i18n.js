@@ -159,7 +159,6 @@
         "proj.stageSkip": "继续下滑 · 浏览代表项目",
         "proj.chapterChip": "02 / SELECTED PROJECTS",
         "proj.title": "代表项目经历",
-        "proj.bannerSummary": "4 项权威空间与 BIM 竞赛获奖 + 2 项真实工程改造落地 · 点击卡片查看详情、证书与效果图",
         "proj.filterAll": "全部精选",
         "proj.filterSpatial": "空间与展陈获奖",
         "proj.filterBim": "BIM 建模获奖",
@@ -273,6 +272,7 @@
         "edu.masterDesc": "融合艺术创意、商业运营思维与空间品牌体验，在港校全英跨学科环境中持续拓展<strong>商业空间策划</strong>、<strong>视觉叙事</strong>与大湾区国际化设计视野。",
 
         "proj.stageDesc": "商业展厅与校园改造真实落地<br>多项空间与展陈权威竞赛大奖<br>BIM 建筑信息模型国家级获奖",
+        "proj.bannerSummary": "4 项权威空间与 BIM 竞赛获奖 · 2 项真实工程落地<br>点击卡片查看项目详情、证书与效果图",
         "proj.p1Desc": "以数字交互与空间叙事演绎<strong>江门岭南碉楼</strong>建筑特色与功能，打造沉浸式文化展陈。",
         "proj.p2Desc": "参与<strong>从化太平商业步行街</strong>改造，重塑沿街商业界面、人行动线与节点活力。",
         "proj.p3Desc": "围绕<strong>《新兴学校建设项目设计》</strong>及房建、装配式方向开展多专业 BIM 协同建模。",
@@ -509,7 +509,6 @@
         "proj.stageSkip": "繼續下滑 · 瀏覽代表項目",
         "proj.chapterChip": "02 / SELECTED PROJECTS",
         "proj.title": "代表項目經歷",
-        "proj.bannerSummary": "4 項權威空間與 BIM 競賽獲獎 + 2 項真實工程改造落地 · 點擊卡片查看詳情、證書與效果圖",
         "proj.filterAll": "全部精選",
         "proj.filterSpatial": "空間與展陳獲獎",
         "proj.filterBim": "BIM 建模獲獎",
@@ -623,6 +622,7 @@
         "edu.masterDesc": "融合藝術創意、商業營運思維與空間品牌體驗，於港校全英跨學科環境中持續拓展<strong>商業空間策劃</strong>、<strong>視覺敘事</strong>與大灣區國際化設計視野。",
 
         "proj.stageDesc": "商業展廳與校園改造真實落地<br>多項空間與展陳權威競賽大獎<br>BIM 建築資訊模型國家級獲獎",
+        "proj.bannerSummary": "4 項權威空間與 BIM 競賽獲獎 · 2 項真實工程落地<br>點擊卡片查看項目詳情、證書與效果圖",
         "proj.p1Desc": "以數碼互動與空間敘事演繹<strong>江門嶺南碉樓</strong>建築特色與功能，打造沉浸式文化展陳。",
         "proj.p2Desc": "參與<strong>從化太平商業步行街</strong>改造，重塑沿街商業介面、人行動線與節點活力。",
         "proj.p3Desc": "圍繞<strong>《新興學校建設項目設計》</strong>及房建、裝配式方向開展多專業 BIM 協同建模。",
@@ -989,7 +989,6 @@
         "proj.stageSkip": "Scroll down · Selected Projects",
         "proj.chapterChip": "02 / SELECTED PROJECTS",
         "proj.title": "Selected Projects",
-        "proj.bannerSummary": "4 Spatial & BIM Competition Awards + 2 Built Renovations · Click any card for details, certificates & renders",
         "proj.filterAll": "All Works",
         "proj.filterSpatial": "Spatial Awards",
         "proj.filterBim": "BIM Awards",
@@ -1103,6 +1102,7 @@
         "edu.masterDesc": "Integrating creative design, business strategy, and spatial brand experience in an English-medium Hong Kong postgraduate environment—expanding <strong>commercial spatial planning</strong>, <strong>visual storytelling</strong>, and Greater Bay Area design perspective.",
 
         "proj.stageDesc": "Built Commercial Showroom &amp; Campus Upgrades<br>Spatial &amp; Exhibition Competition Awards<br>National &amp; Specialized BIM Honors",
+        "proj.bannerSummary": "4 Spatial &amp; BIM Competition Awards · 2 Built Projects<br>Click any card for details, certificates &amp; renders",
         "proj.p1Desc": "Translated <strong>Jiangmen Lingnan Diaolou</strong> heritage into an immersive digital-interactive cultural exhibition.",
         "proj.p2Desc": "Revitalized <strong>Conghua Taiping Pedestrian Street</strong>, upgrading storefronts, pedestrian flow, and civic nodes.",
         "proj.p3Desc": "Multi-discipline BIM modeling for <strong>Xinxing School Construction Design</strong> across building &amp; prefab scopes.",
